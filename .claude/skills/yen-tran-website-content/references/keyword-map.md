@@ -22,13 +22,22 @@ This is a maintained editorial registry, not a list of words to repeat. Before p
 
 ## Book pages added in November 2026
 
+`/pages/books/review-sach.html` is a noindex client-side redirect for old `?book=` links; do not add it back to the sitemap.
+
 The following pages were published and verified during the handover work. Keyword clusters describe editorial intent, not measured Search Console performance.
 
 | Primary group | Official page | Primary keyword cluster | Search intent | Preferred next step |
 |---|---|---|---|---|
-| Khám phá · sách | `/pages/books/khat-vong-tram-nam.html` | giới thiệu Khát vọng trăm năm | Understand the commemorative book and open the reader | Read online |
+| Khám phá · sách | `/pages/books/khat-vong-tram-nam.html` | sách Khát vọng trăm năm; Jay Van Andel, Rich DeVos | Understand the commemorative book and open the reader | Read online |
 | Khám phá · sách | `/pages/books/naval-ravikant.html` | Naval Ravikant – Để thịnh vượng và hạnh phúc | Understand the book and open its reading notes or reader | Read online |
 | Khám phá · sách | `/pages/books/procode.html` | review sách ProCode Eric Worre; supporting: 10 nguyên tắc ProCode, 5 trụ cột tiếp thị mạng lưới | Understand ProCode before reading the Vietnamese edition | Read online |
+| Khám phá · sách | `/pages/books/100m-offers.html` | review sách $100M Offers Alex Hormozi; supporting: phương trình giá trị, lời chào hàng Grand Slam | Understand the book before reading | Read online |
+| Khám phá · sách | `/pages/books/100m-leads.html` | review sách $100M Leads Alex Hormozi; supporting: 4 cách tìm khách hàng tiềm năng | Understand the book before reading | Read online |
+| Khám phá · sách | `/pages/books/100m-money-models.html` | review sách $100M Money Models; supporting: 4 loại đề nghị, mô hình doanh thu | Understand the book before reading | Read online |
+| Khám phá · sách | `/pages/books/nguoi-giau-co-nhat-thanh-babylon.html` | review sách Người giàu có nhất thành Babylon; supporting: 7 cách chữa túi tiền trống rỗng | Understand the book before reading | Read online |
+| Khám phá · sách | `/pages/books/bi-mat-kinh-doanh-theo-mang.html` | review sách Bí mật kinh doanh theo mạng / Network Marketing Secrets; supporting: 3 phễu bán hàng | Understand the book before reading | Read online |
+| Khám phá · sách | `/pages/books/cau-hoi-la-cau-tra-loi.html` | review sách Câu hỏi là câu trả lời Allan Pease | Understand the book before reading | Read online |
+| Khám phá · sách | `/pages/books/sach-ke-chuyen.html` | sách storytelling hay; sách kể chuyện, thuyết trình | Understand the book before reading | Read online |
 
 ## Adding a row
 
