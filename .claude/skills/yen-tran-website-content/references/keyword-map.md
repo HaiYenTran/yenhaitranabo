@@ -28,6 +28,7 @@ The following pages were published and verified during the handover work. Keywor
 |---|---|---|---|---|
 | Khám phá · sách | `/pages/books/khat-vong-tram-nam.html` | giới thiệu Khát vọng trăm năm | Understand the commemorative book and open the reader | Read online |
 | Khám phá · sách | `/pages/books/naval-ravikant.html` | Naval Ravikant – Để thịnh vượng và hạnh phúc | Understand the book and open its reading notes or reader | Read online |
+| Khám phá · sách | `/pages/books/procode.html` | review sách ProCode Eric Worre; supporting: 10 nguyên tắc ProCode, 5 trụ cột tiếp thị mạng lưới | Understand ProCode before reading the Vietnamese edition | Read online |
 
 ## Adding a row
 
