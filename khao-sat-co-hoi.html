@@ -40,7 +40,7 @@ footer{text-align:center;padding:30px 20px;border-top:1px solid var(--border);ba
 @media(max-width:560px){.hero{padding:48px 18px 58px}.wrap{padding:34px 18px 64px}.radio-grid{grid-template-columns:1fr}.step-label{font-size:8px}.scale{gap:3px}.scale .choice-box{padding:9px 0}.result-top,.result-body,.why-talk{padding:18px}.buttons{align-items:stretch}.back{padding:12px}}
 </style>
 
-  <link rel="stylesheet" href="/css/yen-site-system.css">
+  <link rel="stylesheet" href="/css/yen-site-system.css?v=20261130">
 
 
   <meta property="og:locale" content="vi_VN">
@@ -284,6 +284,6 @@ document.querySelectorAll('.max-three input').forEach(el=>el.addEventListener('c
 document.getElementById('surveyForm').addEventListener('submit',async function(e){e.preventDefault();if(!validate(4))return;const btn=this.querySelector('[type=submit]');btn.disabled=true;btn.textContent='Đang gửi kết quả…';try{const res=await fetch(this.action,{method:'POST',body:new FormData(this),headers:{Accept:'application/json'}});if(!res.ok)throw new Error();document.getElementById('section-4').classList.remove('active');document.getElementById('success').classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}catch(err){btn.disabled=false;btn.textContent='Gửi kết quả & đăng ký trao đổi';alert('Chưa thể gửi lúc này. Bạn vui lòng thử lại hoặc nhắn Zalo trực tiếp cho Yến.')}});
 </script>
 
-<script src="/js/yen-site-system.js" defer></script>
+<script src="/js/yen-site-system.js?v=20261130" defer></script>
 </body>
 </html>

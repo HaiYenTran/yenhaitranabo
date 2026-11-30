@@ -22,7 +22,7 @@
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.page{transition:none}}
   </style>
 
-  <link rel="stylesheet" href="/css/yen-site-system.css">
+  <link rel="stylesheet" href="/css/yen-site-system.css?v=20261130">
 
 
   <meta property="og:locale" content="vi_VN">
@@ -88,6 +88,6 @@
     prev.addEventListener('click',()=>showPage(current-1,true));next.addEventListener('click',()=>showPage(current+1));document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')showPage(current-1,true);if(e.key==='ArrowRight')showPage(current+1)});document.getElementById('pages').addEventListener('touchstart',e=>touchStart=e.changedTouches[0].clientX,{passive:true});document.getElementById('pages').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchStart;if(Math.abs(dx)>55)showPage(current+(dx<0?1:-1),dx>0)},{passive:true});showPage(0);
   </script>
 
-<script src="/js/yen-site-system.js" defer></script>
+<script src="/js/yen-site-system.js?v=20261130" defer></script>
 </body>
 </html>

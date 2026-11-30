@@ -31,7 +31,7 @@
 @media(max-width:720px){.grid,.content-grid,.reader-head{grid-template-columns:1fr;gap:30px}.hero{padding:45px 0}.cover{max-height:360px;width:auto;margin:auto}.content{padding:55px 0}.parts,.codes,.related{grid-template-columns:1fr}.page{grid-template-columns:30px 1fr}.page-content{padding:25px 20px}.pages{min-height:600px}.reader-controls{grid-template-columns:1fr 1fr}.progress{grid-column:1/-1;grid-row:1}.read{padding:28px 20px}}
 @media(prefers-reduced-motion:reduce){.page{transition:none}}
 </style>
-<link rel="stylesheet" href="/css/yen-site-system.css">
+<link rel="stylesheet" href="/css/yen-site-system.css?v=20261130">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Book","name":"ProCode – Xây dựng doanh nghiệp tiếp thị mạng lưới bền vững","alternateName":"ProCode: Building a Network Marketing Business That Lasts","author":{"@type":"Person","name":"Eric Worre"},"translator":{"@type":"Organization","name":"Team dịch X10.VN"},"inLanguage":"vi","numberOfPages":220,"image":"https://yenhaitran.com/assets/img/books/procode-cover.png","url":"https://yenhaitran.com/pages/books/procode.html","description":"Review sách ProCode của Eric Worre: 10 nguyên tắc thành công và 5 trụ cột của tiếp thị mạng lưới, kèm sổ tay đọc 5 trang và bản tiếng Việt 220 trang đọc online."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://yenhaitran.com/"},{"@type":"ListItem","position":2,"name":"Tủ sách","item":"https://yenhaitran.com/pages/books/tu-sach.html"},{"@type":"ListItem","position":3,"name":"Review sách ProCode","item":"https://yenhaitran.com/pages/books/procode.html"}]}]}</script>
 <style id="bq-style">
 .bq{padding:64px 0 8px}.bq-in{width:min(1080px,calc(100% - 32px));margin:auto}.bq-tag{color:#9b4d2e;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.bq h2{font-family:Lora,serif;color:#173f35;font-size:clamp(1.9rem,4vw,3rem);line-height:1.12;margin:8px 0 12px}.bq-lead{max-width:760px;color:#5f6964;margin:0}
@@ -254,6 +254,6 @@ prev.addEventListener('click',()=>showPage(current-1,true));next.addEventListene
 document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select,[contenteditable="true"]'))return;const r=document.getElementById('so-tay-doc').getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;if(e.key==='ArrowLeft')showPage(current-1,true);if(e.key==='ArrowRight')showPage(current+1)});
 document.getElementById('pages').addEventListener('touchstart',e=>touchStart=e.changedTouches[0].clientX,{passive:true});document.getElementById('pages').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchStart;if(Math.abs(dx)>55)showPage(current+(dx<0?1:-1),dx>0)},{passive:true});showPage(0);
 </script>
-<script src="/js/yen-site-system.js" defer></script>
+<script src="/js/yen-site-system.js?v=20261130" defer></script>
 </body>
 </html>
