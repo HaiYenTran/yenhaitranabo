@@ -57,6 +57,8 @@
   }
 
   var root = '/';
+  // Trang con của Sản phẩm số: không hiện menu/đường quay lại, chỉ giữ footer.
+  var focusMode = /\/pages\/digital\/(?!digital_index\.html$)[^/]+\.html$/i.test(path) || /\/khao-sat-co-hoi\.html$/i.test(path);
   var links = [
     ['Trang chủ', '/'],
     ['Sống khỏe', '/healthylifestyle.html'],
@@ -93,6 +95,9 @@
     if (/\/(?:pages\/(?:passive-income|stories)\/|(?:2024LOOKBACK|GUITOICUATUONGLAI_CHAP1|gui20namsauChap2|affiliate-dropii-mlm-amway-comparison|crador-leadership-blueprint|khao-sat-co-hoi)\.html$)/i.test(path)) {
       return { name: 'Góc chủ động & câu chuyện', href: '/passiveincome.html' };
     }
+    if (/\/pages\/books\/(?!tu-sach\.html$)[^/]+\.html$/i.test(path)) {
+      return { name: 'Tủ sách', href: '/pages/books/tu-sach.html' };
+    }
     if (/\/(?:pages\/(?:books|digital|showcase)\/|events(?:\/|\.html$)|video-ai\.html$)/i.test(path)) {
       return { name: 'Khám phá', href: '/kham-pha.html' };
     }
@@ -118,6 +123,7 @@
   }
 
   function buildGroupReturn(header) {
+    if (focusMode) return;
     var group = primaryGroup();
     if (!group || isGroupHome(group)) return;
     var returnBar = document.createElement('nav');
@@ -131,6 +137,11 @@
   function buildHeader() {
     var header = document.createElement('header');
     header.className = 'yt-site-header';
+    if (focusMode) {
+      header.innerHTML = '<div class="yt-nav"><span class="yt-brand">YẾN TRẦN</span></div>';
+      document.body.insertBefore(header, document.body.firstChild);
+      return header;
+    }
     header.innerHTML = '<nav class="yt-nav" aria-label="Điều hướng chính">' +
       '<a class="yt-brand" href="' + root + '">YẾN TRẦN</a>' +
       '<button class="yt-nav-toggle" type="button" aria-expanded="false" aria-controls="yt-nav-links" aria-label="Mở menu">☰</button>' +
@@ -195,6 +206,9 @@
     }
     if (/\/events\.html$/i.test(path)) {
       return { eyebrow: 'Bước tiếp theo · Đăng ký', title: 'Trao đổi trước khi tham dự', copy: 'Gửi thông tin ngắn để Yến phản hồi về nội dung, cách chuẩn bị và mức độ phù hợp của sự kiện với bạn.', label: 'Đăng ký trao đổi', href: '/contact.html?consult=direction' };
+    }
+    if (focusMode) {
+      return { eyebrow: 'Bước tiếp theo · Trao đổi', title: 'Bạn muốn áp dụng vào trường hợp của mình?', copy: 'Nhắn Yến vài thông tin ngắn về mục tiêu và tình trạng hiện tại qua Zalo. Yến sẽ đọc trước rồi phản hồi hướng phù hợp.', label: 'Nhắn Zalo cho Yến', zalo: true };
     }
     if (/\/pages\/digital\/(?!banh-xe-cuoc-doi|digital_index)/i.test(path)) {
       return { eyebrow: 'Bước tiếp theo · Trao đổi', title: 'Bạn muốn áp dụng vào trường hợp của mình?', copy: 'Gửi vài thông tin ngắn về mục tiêu và tình trạng hiện tại. Yến sẽ đọc trước rồi phản hồi hướng phù hợp.', label: 'Đăng ký tư vấn dinh dưỡng', href: '/contact.html?consult=nutrition' };
