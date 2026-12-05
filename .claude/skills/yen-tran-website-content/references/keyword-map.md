@@ -32,6 +32,7 @@ The following pages were published and verified during the handover work. Keywor
 | Khám phá · sách | `/pages/books/khat-vong-tram-nam.html` | sách Khát vọng trăm năm; Jay Van Andel, Rich DeVos | Understand the commemorative book and open the reader | Read online |
 | Khám phá · sách | `/pages/books/naval-ravikant.html` | Naval Ravikant – Để thịnh vượng và hạnh phúc | Understand the book and open its reading notes or reader | Read online |
 | Khám phá · sách | `/pages/books/procode.html` | review sách ProCode Eric Worre; supporting: 10 nguyên tắc ProCode, 5 trụ cột tiếp thị mạng lưới | Understand ProCode before reading the Vietnamese edition | Read online |
+| Khám phá · sách | `/pages/books/quy-tac-x10.html` | review sách Quy tắc X10 Grant Cardone; supporting: The 10X Rule, bốn cấp độ hành động | Understand the book before reading | Read online |
 | Khám phá · sách | `/pages/books/100m-offers.html` | review sách $100M Offers Alex Hormozi; supporting: phương trình giá trị, lời chào hàng Grand Slam | Understand the book before reading | Read online |
 | Khám phá · sách | `/pages/books/100m-leads.html` | review sách $100M Leads Alex Hormozi; supporting: 4 cách tìm khách hàng tiềm năng | Understand the book before reading | Read online |
 | Khám phá · sách | `/pages/books/100m-money-models.html` | review sách $100M Money Models; supporting: 4 loại đề nghị, mô hình doanh thu | Understand the book before reading | Read online |
