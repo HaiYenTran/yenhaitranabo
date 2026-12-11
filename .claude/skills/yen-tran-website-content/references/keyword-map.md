@@ -18,8 +18,8 @@ This is a maintained editorial registry, not a list of words to repeat. Before p
 | Khám phá · sách | `/pages/books/tu-sach.html` | tủ sách phát triển bản thân | Browse the book collection | Open one book review |
 | Khám phá · sách | `/pages/books/hanh-trinh-ve-phuong-dong.html` | review Hành trình về phương Đông | Understand the book before reading | Return to the bookshelf or read the resource |
 | Khám phá · sự kiện | `/events.html` | sự kiện Yến Trần | Discover current events | Open the relevant event/contact action |
-| Khám phá · Hiểu AI | `/pages/ai/hieu-ai.html` | học AI qua video; hiểu AI dễ hiểu | Browse curated YouTube videos about AI with Yến's notes | Watch a video or open Góc sáng tạo cùng AI |
-| Khám phá · Hiểu AI | `/video-ai.html` | video AI Yến Trần; góc sáng tạo cùng AI | Watch Yến's own AI-made videos (sub-page of Hiểu AI) | Open the YouTube channel |
+| Khám phá · Học AI | `/pages/ai/hoc-ai.html` | học AI qua video; hiểu AI dễ hiểu | Browse curated YouTube videos about AI with Yến's notes | Watch a video or open Góc sáng tạo cùng AI |
+| Khám phá · Học AI | `/video-ai.html` | video AI Yến Trần; góc sáng tạo cùng AI | Watch Yến's own AI-made videos (sub-page of Học AI) | Open the YouTube channel |
 | Góc chủ động & câu chuyện | `/passiveincome.html` | sống chủ động; tạo thêm nguồn thu | Explore choices for greater autonomy | Read a relevant story/resource |
 | Góc chủ động & câu chuyện | `/pages/stories/nhung-cau-chuyen.html` | câu chuyện truyền cảm hứng thực tế | Browse stories and interviews | Open one story |
 | Giới thiệu | `/gioi-thieu-yen-tran.html` | Yến Trần là ai | Learn about Yến | Continue to a relevant pillar |

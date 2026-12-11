@@ -99,7 +99,7 @@
       return { name: 'Tủ sách', href: '/pages/books/tu-sach.html' };
     }
     if (/\/video-ai\.html$/i.test(path)) {
-      return { name: 'Hiểu AI cùng Yến', href: '/pages/ai/hieu-ai.html' };
+      return { name: 'Học AI cùng Yến', href: '/pages/ai/hoc-ai.html' };
     }
     if (/\/(?:pages\/(?:books|digital|showcase|ai)\/|events(?:\/|\.html$))/i.test(path)) {
       return { name: 'Khám phá', href: '/kham-pha.html' };

@@ -1,5 +1,5 @@
 /*
- * DANH SÁCH VIDEO "HIỂU AI CÙNG YẾN"
+ * DANH SÁCH VIDEO "HỌC AI CÙNG YẾN"
  * ---------------------------------------------------------------
  * Muốn thêm video mới: copy một khối { ... } bên dưới, dán lên ĐẦU danh sách
  * (video mới nhất nằm trên cùng), rồi sửa nội dung. Nhớ giữ dấu phẩy giữa các khối.
