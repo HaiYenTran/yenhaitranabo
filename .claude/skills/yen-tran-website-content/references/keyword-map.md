@@ -12,6 +12,7 @@ This is a maintained editorial registry, not a list of words to repeat. Before p
 | Khám phá · sản phẩm số | `/pages/digital/digital_index.html` | sản phẩm số Yến Trần | Browse digital tools and resources | Choose one resource |
 | Khám phá · sản phẩm số | `/pages/digital/banh-xe-cuoc-doi.html` | bài trắc nghiệm bánh xe cuộc đời online | Complete a self-assessment | Send the result to Yến |
 | Khám phá · sản phẩm số | `/pages/digital/so-tay-buoi-sang-dinh-duong.html` | sổ tay buổi sáng dinh dưỡng; 10 lời khuyên buổi sáng | Read the Nutrilite–Viện Dinh dưỡng breakfast handbook | Open the PDF |
+| Khám phá · sản phẩm số | `/pages/digital/bang-theo-doi-buoi-sang-21-ngay.html` | bảng theo dõi thói quen buổi sáng 21 ngày | Download a printable/phone habit tracker | Download the tracker |
 | Khám phá · sản phẩm số | `/khao-sat-co-hoi.html` | khảo sát định hướng cá nhân | Reflect on personal direction | Send or discuss the result |
 | Khám phá · sách | `/pages/books/tu-sach.html` | tủ sách phát triển bản thân | Browse the book collection | Open one book review |
 | Khám phá · sách | `/pages/books/hanh-trinh-ve-phuong-dong.html` | review Hành trình về phương Đông | Understand the book before reading | Return to the bookshelf or read the resource |
