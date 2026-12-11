@@ -72,7 +72,7 @@
     if (href === '/') return path === '/' || path.endsWith('/index.html');
     if (href === '/healthylifestyle.html') return /health|breakfast|healthymeal|kiem-soat-can-nang|ffit/i.test(path);
     if (href === '/passiveincome.html') return !/tu-do-noi-tam-khong-de-hoan-canh-kiem-soat/i.test(path) && /passive|stories|nhung-cau-chuyen|khao-sat|ondinh|dam-bao/i.test(path);
-    if (href === '/kham-pha.html') return /kham-pha|digital|books|showcase|events|video-ai/i.test(path);
+    if (href === '/kham-pha.html') return /kham-pha|digital|books|showcase|events|video-ai|\/pages\/ai\//i.test(path);
     if (href === '/members.html') return /\/(?:members(?:-admin)?\.html|pages\/members\/)/i.test(path);
     return path === href;
   }
@@ -98,7 +98,10 @@
     if (/\/pages\/books\/(?!tu-sach\.html$)[^/]+\.html$/i.test(path)) {
       return { name: 'Tủ sách', href: '/pages/books/tu-sach.html' };
     }
-    if (/\/(?:pages\/(?:books|digital|showcase)\/|events(?:\/|\.html$)|video-ai\.html$)/i.test(path)) {
+    if (/\/video-ai\.html$/i.test(path)) {
+      return { name: 'Hiểu AI cùng Yến', href: '/pages/ai/hieu-ai.html' };
+    }
+    if (/\/(?:pages\/(?:books|digital|showcase|ai)\/|events(?:\/|\.html$))/i.test(path)) {
       return { name: 'Khám phá', href: '/kham-pha.html' };
     }
     return null;
@@ -188,7 +191,7 @@
   }
 
   function nextStepForPage() {
-    if (/\/video-ai\.html$/i.test(path)) {
+    if (/\/(?:video-ai\.html|pages\/ai\/[^/]+\.html)$/i.test(path)) {
       return { eyebrow: 'Bước tiếp theo · Xem thêm', title: 'Theo dõi những video tiếp theo của Yến', copy: 'Mở kênh MoMoShare Wellness để xem thêm video và nhận thông báo khi Yến đăng nội dung mới.', label: 'Mở kênh YouTube', href: 'https://www.youtube.com/@momosharewellness' };
     }
     var readerLink = document.querySelector('a[href*="pages/books/doc-sach.html"]');
