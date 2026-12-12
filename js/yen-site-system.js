@@ -2,6 +2,20 @@
   'use strict';
 
   var path = location.pathname.replace(/\/+$/, '') || '/';
+  var ZALO_URL = 'https://zalo.me/0858400957';
+  var PHONE = '0818848287';
+  var PHONE_DISPLAY = '0818 848 287';
+  var QUESTION_ENDPOINT = 'https://momoshare-contact.jennatranabo.workers.dev/';
+  // Dán link mời nhóm/kênh Telegram cộng đồng vào đây (vd. https://t.me/+abc...). Để trống thì không hiện lời mời.
+  var TELEGRAM_COMMUNITY_URL = 'https://t.me/+JrksIGBxtuQzMjI1';
+  var TELEGRAM_COMMUNITY_NAME = 'nhóm MoMoShare - Cô Rùa Công Sở';
+  var ICONS = {
+    zalo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg>',
+    call: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
+    ask: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>',
+    tg: '<svg viewBox="0 0 24 24" aria-hidden="true" class="yt-fill"><path d="M21.9 4.3 18.7 19.5c-.2 1-.9 1.3-1.8.8l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.4 13.2l-4.7-1.5c-1-.3-1-1 .2-1.5L20.4 3c.9-.3 1.6.2 1.5 1.3z"/></svg>'
+  };
+  var TOPICS = ['Cân nặng', 'Ăn uống', 'Giấc ngủ', 'Sách', 'Khác'];
 
   function analyticsProperties(extra) {
     return Object.assign({
@@ -53,6 +67,7 @@
 
   if (path.endsWith('/gioi-thieu-yen-tran.html') || path.endsWith('/pages/books/doc-sach.html')) {
     if (document.querySelector('[data-yt-zalo]')) buildZaloModal();
+    if (path.endsWith('/gioi-thieu-yen-tran.html')) buildContactDock();
     return;
   }
 
@@ -166,20 +181,9 @@
     return header;
   }
 
-  function openZalo() {
-    var modal = document.querySelector('.yt-zalo-modal');
-    if (!modal) return;
-    modal._returnFocus = document.activeElement;
-    modal.hidden = false;
-    document.body.style.overflow = 'hidden';
-    modal.querySelector('.yt-zalo-close').focus();
-  }
-  function closeZalo() {
-    var modal = document.querySelector('.yt-zalo-modal');
-    if (!modal) return;
-    modal.hidden = true;
-    document.body.style.overflow = '';
-    if (modal._returnFocus && typeof modal._returnFocus.focus === 'function') modal._returnFocus.focus();
+  function openZalo(event) {
+    if (event) event.preventDefault();
+    window.open(ZALO_URL, '_blank', 'noopener');
   }
 
   function buildFooter() {
@@ -219,37 +223,15 @@
     if (/\/pages\/digital\/digital_index\.html$/i.test(path) || /\/kham-pha\.html$/i.test(path)) {
       return { eyebrow: 'Bước tiếp theo · Dùng công cụ', title: 'Bắt đầu bằng một bức ảnh rõ hơn về hiện tại', copy: 'Chấm điểm tám lĩnh vực trong 5–7 phút để biết mình nên ưu tiên điều gì trước.', label: 'Làm Bánh xe cuộc đời', href: '/pages/digital/banh-xe-cuoc-doi.html' };
     }
-    return { eyebrow: 'Bước tiếp theo · Kết nối', title: 'Chia sẻ điều bạn muốn làm rõ', copy: 'Nhắn Yến một câu ngắn về điều bạn đang quan tâm. Yến sẽ đọc và phản hồi trong vòng 24 giờ.', label: 'Quét mã Zalo để liên hệ', zalo: true };
+    return { eyebrow: 'Bước tiếp theo · Kết nối', title: 'Chia sẻ điều bạn muốn làm rõ', copy: 'Nhắn Yến một câu ngắn về điều bạn đang quan tâm. Yến sẽ đọc và phản hồi trong vòng 24 giờ.', label: 'Nhắn Zalo cho Yến', zalo: true };
   }
 
+  // Zalo mở thẳng cửa sổ chat (không còn bước quét QR).
   function buildZaloModal() {
-    if (document.querySelector('.yt-zalo-modal')) return;
-
-    var modal = document.createElement('div');
-    modal.className = 'yt-zalo-modal';
-    modal.hidden = true;
-    modal.innerHTML = '<button class="yt-zalo-backdrop" type="button" aria-label="Đóng cửa sổ"></button>' +
-      '<section class="yt-zalo-dialog" role="dialog" aria-modal="true" aria-labelledby="yt-zalo-title">' +
-      '<button class="yt-zalo-close" type="button" aria-label="Đóng">×</button>' +
-      '<h2 id="yt-zalo-title">Kết nối với Yến qua Zalo</h2>' +
-      '<p>Đang dùng máy tính? Mở Zalo trên điện thoại và quét mã QR bên dưới.</p>' +
-      '<img loading="lazy" src="/assets/img/zalo-qr-yen-tran.png" alt="Mã QR Zalo cá nhân của Yến Trần" width="1260" height="1920">' +
-      '<a class="yt-zalo-direct" href="https://zalo.me/0858400957">Đang dùng điện thoại? Mở Zalo trực tiếp →</a>' +
-      '<span class="yt-zalo-note">Yến thường phản hồi trong vòng 24 giờ.</span></section>';
-    document.body.appendChild(modal);
-    document.querySelectorAll('[data-yt-zalo]').forEach(function (el) { el.addEventListener('click', openZalo); });
-    modal.querySelector('.yt-zalo-backdrop').addEventListener('click', closeZalo);
-    modal.querySelector('.yt-zalo-close').addEventListener('click', closeZalo);
-    document.addEventListener('keydown', function (event) {
-      if (modal.hidden) return;
-      if (event.key === 'Escape') closeZalo();
-      if (event.key === 'Tab') {
-        var focusable = Array.from(modal.querySelectorAll('button, a[href]')).filter(function (el) { return !el.disabled; });
-        var first = focusable[0];
-        var last = focusable[focusable.length - 1];
-        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-      }
+    document.querySelectorAll('[data-yt-zalo]').forEach(function (el) {
+      if (el._ytZaloBound) return;
+      el._ytZaloBound = true;
+      el.addEventListener('click', openZalo);
     });
   }
 
@@ -271,6 +253,148 @@
     if (document.querySelector('[data-yt-zalo]')) buildZaloModal();
   }
 
+
+  // ===== Thanh liên hệ nổi: Zalo · Gọi · Hỏi Yến =====
+
+  function buildContactDock() {
+    if (document.querySelector('.yt-dock')) return;
+    if (/\/(?:contact|members|members-login|members-admin)\.html$/i.test(path) || /\/pages\/(?:books\/doc-sach|members\/[^/]+)\.html$/i.test(path)) return;
+
+    var dock = document.createElement('nav');
+    dock.className = 'yt-dock';
+    dock.setAttribute('aria-label', 'Liên hệ nhanh với Yến');
+    dock.innerHTML =
+      '<a class="yt-dock-btn yt-dock-zalo" href="' + ZALO_URL + '" target="_blank" rel="noopener noreferrer" data-dock="zalo">' + ICONS.zalo + '<span class="yt-dock-short">Zalo</span><span class="yt-dock-long">Nhắn Zalo</span></a>' +
+      '<a class="yt-dock-btn yt-dock-call" href="tel:' + PHONE + '" data-dock="call">' + ICONS.call + '<span>Gọi Yến</span><small class="yt-dock-long">' + PHONE_DISPLAY + '</small></a>' +
+      '<button class="yt-dock-btn yt-dock-ask" type="button" data-dock="ask" aria-haspopup="dialog">' + ICONS.ask + '<span class="yt-dock-short">Hỏi Yến</span><span class="yt-dock-long">Đặt câu hỏi cho Yến</span></button>';
+    document.body.appendChild(dock);
+    document.body.classList.add('yt-has-dock');
+
+    dock.addEventListener('click', function (event) {
+      var btn = event.target.closest('[data-dock]');
+      if (!btn) return;
+      var kind = btn.getAttribute('data-dock');
+      trackAnalyticsEvent('contact_dock_click', { channel: kind });
+      if (kind === 'ask') openAsk(btn);
+    });
+  }
+
+  function buildAskSheet() {
+    var existing = document.querySelector('.yt-ask');
+    if (existing) return existing;
+    var wrap = document.createElement('div');
+    wrap.className = 'yt-ask';
+    wrap.hidden = true;
+    var hasGroup = !!TELEGRAM_COMMUNITY_URL;
+    wrap.innerHTML = '<button class="yt-ask-backdrop" type="button" tabindex="-1" aria-label="Đóng"></button>' +
+      '<section class="yt-ask-sheet" role="dialog" aria-modal="true" aria-labelledby="yt-ask-title">' +
+      '<button class="yt-ask-close" type="button" aria-label="Đóng">×</button>' +
+      '<form class="yt-ask-form" novalidate>' +
+      '<h2 id="yt-ask-title">Bạn muốn hỏi Yến điều gì?</h2>' +
+      '<p class="yt-ask-sub">Yến đọc từng câu và trả lời trong vòng 24 giờ.</p>' +
+      '<fieldset class="yt-ask-topics"><legend>Chủ đề</legend>' +
+      TOPICS.map(function (t, i) { return '<label><input type="radio" name="topic" value="' + t + '"' + (i === 0 ? ' checked' : '') + '><span>' + t + '</span></label>'; }).join('') +
+      '</fieldset>' +
+      '<label class="yt-ask-field"><span>Câu hỏi của bạn</span><textarea name="message" rows="3" maxlength="1500" required placeholder="Ví dụ: Mình làm văn phòng, chiều hay đói, nên ăn gì nhẹ…"></textarea></label>' +
+      '<label class="yt-ask-field"><span>Tên gọi</span><input name="name" type="text" maxlength="120" autocomplete="given-name" required placeholder="Yến nên gọi bạn là gì?"></label>' +
+      '<label class="yt-ask-field"><span>Zalo / SĐT để Yến trả lời</span><input name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" required placeholder="09xx xxx xxx"></label>' +
+      '<div class="yt-ask-hp" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>' +
+      (hasGroup ? '<label class="yt-ask-consent"><input type="checkbox" name="share" checked><span>Cho Yến dùng câu hỏi này (giấu tên) để trả lời chung trong nhóm Telegram, giúp người khác cùng thắc mắc.</span></label>' : '') +
+      '<p class="yt-ask-status" role="alert"></p>' +
+      '<button class="yt-ask-send" type="submit">Gửi câu hỏi cho Yến</button>' +
+      '<p class="yt-ask-privacy">Thông tin chỉ Yến đọc, không chia sẻ cho ai. <a href="/privacy.html">Chính sách bảo mật</a></p>' +
+      '</form>' +
+      '<div class="yt-ask-done" hidden tabindex="-1">' +
+      '<div class="yt-ask-check" aria-hidden="true">✓</div>' +
+      '<h2>Yến nhận được rồi nha!</h2>' +
+      '<p class="yt-ask-sub">Yến sẽ nhắn lại qua Zalo/điện thoại trong vòng 24 giờ.</p>' +
+      (hasGroup ? '<div class="yt-ask-tg"><strong>Trong lúc chờ, vào ' + TELEGRAM_COMMUNITY_NAME + ' trên Telegram</strong>' +
+        '<p>Yến chia sẻ mẹo ăn uống, vận động nhẹ và trả lời những câu hỏi hay (giấu tên) trong nhóm.</p>' +
+        '<a class="yt-ask-tg-btn" href="' + TELEGRAM_COMMUNITY_URL + '" target="_blank" rel="noopener noreferrer">' + ICONS.tg + 'Vào nhóm Telegram</a></div>' : '') +
+      '<button class="yt-ask-later" type="button">' + (hasGroup ? 'Để sau' : 'Đóng') + '</button>' +
+      '</div></section>';
+    document.body.appendChild(wrap);
+
+    var form = wrap.querySelector('.yt-ask-form');
+    var status = wrap.querySelector('.yt-ask-status');
+    var send = wrap.querySelector('.yt-ask-send');
+    var done = wrap.querySelector('.yt-ask-done');
+    var lastSent = 0;
+
+    wrap.querySelector('.yt-ask-backdrop').addEventListener('click', closeAsk);
+    wrap.querySelector('.yt-ask-close').addEventListener('click', closeAsk);
+    wrap.querySelector('.yt-ask-later').addEventListener('click', closeAsk);
+    var tgBtn = wrap.querySelector('.yt-ask-tg-btn');
+    if (tgBtn) tgBtn.addEventListener('click', function () { trackAnalyticsEvent('telegram_community_click', { source: 'ask_success' }); });
+    wrap.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') closeAsk();
+      if (event.key === 'Tab') {
+        var focusable = Array.from(wrap.querySelectorAll('.yt-ask-sheet button, .yt-ask-sheet a[href], .yt-ask-sheet input:not([tabindex="-1"]), .yt-ask-sheet textarea'))
+          .filter(function (el) { return !el.disabled && el.offsetParent !== null; });
+        if (!focusable.length) return;
+        var first = focusable[0], last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
+    });
+
+    form.addEventListener('input', function () { status.textContent = ''; });
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      status.textContent = '';
+      var data = new FormData(form);
+      var name = String(data.get('name') || '').trim();
+      var phone = String(data.get('phone') || '').trim();
+      var message = String(data.get('message') || '').trim();
+      if (!message) { status.textContent = 'Bạn nhập câu hỏi giúp Yến nha.'; form.message.focus(); return; }
+      if (!name) { status.textContent = 'Bạn cho Yến biết tên gọi nha.'; form.name.focus(); return; }
+      if (!/^[+0-9 .()-]{8,20}$/.test(phone)) { status.textContent = 'Số Zalo/điện thoại chưa đúng, bạn kiểm tra lại giúp Yến.'; form.phone.focus(); return; }
+      if (Date.now() - lastSent < 30000) { status.textContent = 'Bạn vừa gửi xong, đợi chút rồi gửi câu tiếp nha.'; return; }
+      var topic = String(data.get('topic') || 'Khác');
+      var extra = '\n\nTrang đang đọc: ' + location.pathname;
+      if (TELEGRAM_COMMUNITY_URL) extra += '\nCho phép dùng (giấu tên) trong nhóm: ' + (data.get('share') ? 'Có' : 'Không');
+      var payload = { type: 'Câu hỏi cho Yến · ' + topic, name: name, phone: phone, email: '', message: message + extra, website: String(data.get('website') || '') };
+      send.disabled = true;
+      send.textContent = 'Đang gửi…';
+      fetch(QUESTION_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+        .then(function (res) { return res.json().catch(function () { return {}; }).then(function (r) { if (!res.ok || !r.ok) throw new Error(r.error || ''); }); })
+        .then(function () {
+          lastSent = Date.now();
+          trackAnalyticsEvent('ask_question_success', { topic: topic });
+          form.reset();
+          form.hidden = true;
+          done.hidden = false;
+          done.focus();
+        })
+        .catch(function (err) {
+          status.innerHTML = (err && err.message ? err.message + ' ' : 'Chưa gửi được. ') + 'Bạn thử lại, hoặc <a href="' + ZALO_URL + '" target="_blank" rel="noopener noreferrer">nhắn Zalo cho Yến</a> nha.';
+        })
+        .then(function () { send.disabled = false; send.textContent = 'Gửi câu hỏi cho Yến'; });
+    });
+    return wrap;
+  }
+
+  function openAsk(trigger) {
+    var wrap = buildAskSheet();
+    wrap._returnFocus = trigger || document.activeElement;
+    wrap.querySelector('.yt-ask-form').hidden = false;
+    wrap.querySelector('.yt-ask-done').hidden = true;
+    wrap.hidden = false;
+    document.documentElement.classList.add('yt-ask-open');
+    requestAnimationFrame(function () { wrap.classList.add('is-open'); });
+    trackAnalyticsEvent('ask_question_open');
+    setTimeout(function () { var ta = wrap.querySelector('textarea'); if (ta) ta.focus(); }, 60);
+  }
+
+  function closeAsk() {
+    var wrap = document.querySelector('.yt-ask');
+    if (!wrap || wrap.hidden) return;
+    wrap.classList.remove('is-open');
+    document.documentElement.classList.remove('yt-ask-open');
+    wrap.hidden = true;
+    if (wrap._returnFocus && typeof wrap._returnFocus.focus === 'function') wrap._returnFocus.focus();
+  }
+
   function improveContent() {
     document.querySelectorAll('a[target="_blank"]').forEach(function (a) {
       var rel = new Set((a.getAttribute('rel') || '').split(/\s+/).filter(Boolean));
@@ -285,4 +409,5 @@
   applyDesignSystem();
   improveContent();
   buildJourney();
+  buildContactDock();
 })();

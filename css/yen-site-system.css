@@ -252,3 +252,67 @@ body.yt-unified .yt-content-card:hover {
   .yt-contact-strip { width: min(100% - 24px, 1080px); }
   .yt-zalo-dialog { padding: 26px 18px 22px; }
 }
+
+/* ===== Thanh liên hệ nổi: Zalo · Gọi · Hỏi Yến ===== */
+body.yt-has-dock { padding-bottom: 84px; }
+.yt-dock { position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 9985; display: flex; gap: 6px; padding: 6px; border: 1px solid var(--yt-line); border-radius: 18px; background: rgba(255, 253, 248, .97); box-shadow: 0 10px 30px rgba(23, 63, 53, .18); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.yt-dock-btn { flex: 1; min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 6px; white-space: nowrap; border: 0; border-radius: 13px; color: #fff !important; font: 800 .9rem/1 'Open Sans', sans-serif; text-decoration: none !important; cursor: pointer; transition: transform .15s ease, filter .15s ease; }
+.yt-dock-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.yt-dock-btn:focus-visible { outline: 3px solid var(--yt-gold); outline-offset: 2px; }
+.yt-dock-btn svg { width: 19px; height: 19px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.yt-dock-zalo { background: #0068ff; }
+.yt-dock-call { background: var(--yt-green); }
+.yt-dock-ask { flex: 1.2; background: var(--yt-rust); }
+.yt-dock-long { display: none; }
+.yt-dock-call small { font-weight: 600; font-size: .78rem; opacity: .88; }
+@media (min-width: 861px) {
+  body.yt-has-dock { padding-bottom: 0; }
+  .yt-dock { left: auto; right: 20px; bottom: 20px; flex-direction: column-reverse; align-items: flex-end; gap: 9px; padding: 0; border: 0; background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .yt-dock-btn { flex: none; min-height: 44px; padding: 0 18px 0 14px; border-radius: 999px; font-size: .84rem; box-shadow: 0 10px 24px rgba(23, 63, 53, .22); }
+  .yt-dock-short { display: none; }
+  .yt-dock-long { display: inline; }
+}
+@media (max-width: 340px) { .yt-dock-btn { font-size: .8rem; gap: 5px; padding: 0 6px; } }
+@media print { .yt-dock, .yt-ask { display: none !important; } }
+
+html.yt-ask-open, html.yt-ask-open body { overflow: hidden; }
+.yt-ask[hidden] { display: none; }
+.yt-ask { position: fixed; inset: 0; z-index: 10001; display: flex; align-items: flex-end; justify-content: center; }
+.yt-ask-backdrop { position: absolute; inset: 0; border: 0; background: rgba(8, 31, 24, .55); cursor: pointer; }
+.yt-ask-sheet { position: relative; width: min(480px, 100%); max-height: 92vh; overflow-y: auto; padding: 22px 20px calc(20px + env(safe-area-inset-bottom, 0px)); border-radius: 22px 22px 0 0; background: var(--yt-paper); color: var(--yt-ink); font-family: 'Open Sans', sans-serif; transform: translateY(24px); opacity: 0; transition: transform .22s ease, opacity .22s ease; }
+.yt-ask.is-open .yt-ask-sheet { transform: none; opacity: 1; }
+.yt-ask-sheet h2 { margin: 0 40px 4px 0; color: var(--yt-forest); font: 700 1.3rem/1.25 'Lora', serif; }
+.yt-ask-sub { margin: 0 0 12px; color: var(--yt-muted); font-size: .84rem; line-height: 1.5; }
+.yt-ask-close { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--yt-cream); color: var(--yt-forest); font-size: 1.3rem; cursor: pointer; }
+.yt-ask-topics { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; border: 0; }
+.yt-ask-topics legend, .yt-ask-field > span { display: block; margin: 10px 0 5px; padding: 0; font-size: .8rem; font-weight: 700; }
+.yt-ask-topics label { position: relative; }
+.yt-ask-topics input { position: absolute; opacity: 0; pointer-events: none; }
+.yt-ask-topics span { display: inline-block; padding: 8px 12px; border: 1px solid #d9d2c4; border-radius: 20px; background: #fff; font-size: .82rem; cursor: pointer; }
+.yt-ask-topics input:checked + span { border-color: var(--yt-forest); background: var(--yt-forest); color: #fff; }
+.yt-ask-topics input:focus-visible + span { outline: 3px solid var(--yt-gold); outline-offset: 2px; }
+.yt-ask-field { display: block; }
+.yt-ask-field input, .yt-ask-field textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #d9d2c4; border-radius: 10px; background: #fff; color: var(--yt-ink); font: 400 16px/1.4 'Open Sans', sans-serif; }
+.yt-ask-field textarea { min-height: 84px; resize: vertical; }
+.yt-ask-field input:focus, .yt-ask-field textarea:focus { outline: 2px solid var(--yt-green); outline-offset: 0; border-color: var(--yt-green); }
+.yt-ask-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.yt-ask-consent { display: flex; gap: 8px; margin: 12px 0 0; color: var(--yt-muted); font-size: .78rem; line-height: 1.45; align-items: flex-start; }
+.yt-ask-consent input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--yt-green); flex: none; }
+.yt-ask-status { min-height: 1em; margin: 10px 0; color: #a03b22; font-size: .82rem; }
+.yt-ask-status:empty { margin: 4px 0; }
+.yt-ask-status a { color: inherit; font-weight: 700; }
+.yt-ask-send { width: 100%; min-height: 50px; border: 0; border-radius: 12px; background: var(--yt-rust); color: #fff; font: 800 1rem/1 'Open Sans', sans-serif; cursor: pointer; }
+.yt-ask-send:disabled { opacity: .7; cursor: wait; }
+.yt-ask-send:focus-visible, .yt-ask-later:focus-visible, .yt-ask-tg-btn:focus-visible, .yt-ask-close:focus-visible { outline: 3px solid var(--yt-gold); outline-offset: 2px; }
+.yt-ask-privacy { margin: 10px 0 0; color: var(--yt-muted); font-size: .74rem; text-align: center; }
+.yt-ask-privacy a { color: var(--yt-green); }
+.yt-ask-done { text-align: center; padding: 6px 0 0; outline: none; }
+.yt-ask-done h2 { margin: 0 0 4px; }
+.yt-ask-check { width: 58px; height: 58px; margin: 4px auto 12px; display: grid; place-items: center; border-radius: 50%; background: var(--yt-green-soft); color: var(--yt-green); font-size: 1.7rem; font-weight: 800; }
+.yt-ask-tg { margin-top: 14px; padding: 14px; border: 1px solid #bfe0f3; border-radius: 14px; background: #eaf5fc; text-align: left; }
+.yt-ask-tg strong { color: #0b4f73; font-size: .92rem; }
+.yt-ask-tg p { margin: 5px 0 10px; color: #33515f; font-size: .82rem; line-height: 1.5; }
+.yt-ask-tg-btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; border-radius: 11px; background: #1c8ec4; color: #fff !important; font-weight: 800; text-decoration: none !important; }
+.yt-ask-tg-btn svg { width: 18px; height: 18px; fill: #fff; }
+.yt-ask-later { margin-top: 12px; min-height: 40px; padding: 0 12px; border: 0; background: none; color: var(--yt-muted); font: 600 .84rem 'Open Sans', sans-serif; text-decoration: underline; cursor: pointer; }
+@media (min-width: 861px) { .yt-ask { align-items: center; } .yt-ask-sheet { border-radius: 18px; padding-bottom: 22px; } }
