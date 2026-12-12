@@ -190,8 +190,11 @@
     var footer = document.createElement('footer');
     footer.className = 'yt-site-footer';
     footer.innerHTML = '<div class="yt-footer-inner"><span>© Yến Trần · Sống khỏe, sống chủ động</span>' +
-      '<span><a href="/healthylifestyle.html">Sống khỏe</a> · <a href="/passiveincome.html">Góc chủ động</a> · <a href="/kham-pha.html">Khám phá</a> · <a href="/contact.html">Liên hệ</a></span></div>';
+      '<span><a href="/healthylifestyle.html">Sống khỏe</a> · <a href="/passiveincome.html">Góc chủ động</a> · <a href="/kham-pha.html">Khám phá</a> · <a href="/contact.html">Liên hệ</a>' +
+      (TELEGRAM_COMMUNITY_URL ? ' · <a href="' + TELEGRAM_COMMUNITY_URL + '" target="_blank" rel="noopener noreferrer" data-telegram-footer>Nhóm Telegram</a>' : '') + '</span></div>';
     document.body.appendChild(footer);
+    var tg = footer.querySelector('[data-telegram-footer]');
+    if (tg) tg.addEventListener('click', function () { trackAnalyticsEvent('telegram_community_click', { source: 'footer' }); });
   }
 
   function nextStepForPage() {
