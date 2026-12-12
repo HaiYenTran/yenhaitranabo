@@ -237,6 +237,6 @@ prev.addEventListener('click',()=>showPage(current-1,true));next.addEventListene
 document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select,[contenteditable="true"]'))return;const r=document.getElementById('so-tay-doc').getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;if(e.key==='ArrowLeft')showPage(current-1,true);if(e.key==='ArrowRight')showPage(current+1)});
 document.getElementById('pages').addEventListener('touchstart',e=>touchStart=e.changedTouches[0].clientX,{passive:true});document.getElementById('pages').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchStart;if(Math.abs(dx)>55)showPage(current+(dx<0?1:-1),dx>0)},{passive:true});showPage(0);
 </script>
-<script src="/js/yen-site-system.js?v=20261212" defer></script>
+<script src="/js/yen-site-system.js?v=20261212b" defer></script>
 </body>
 </html>
