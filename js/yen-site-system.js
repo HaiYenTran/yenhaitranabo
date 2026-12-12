@@ -357,22 +357,29 @@
       var extra = '\n\nTrang đang đọc: ' + location.pathname;
       if (TELEGRAM_COMMUNITY_URL) extra += '\nCho phép dùng (giấu tên) trong nhóm: ' + (data.get('share') ? 'Có' : 'Không');
       var payload = { type: 'Câu hỏi cho Yến · ' + topic, name: name, phone: phone, email: '', message: message + extra, website: String(data.get('website') || '') };
+      // Hiện màn hình cảm ơn ngay; máy chủ gửi Telegram chạy nền (mất vài giây).
+      // Nếu gửi lỗi thì mở lại form, giữ nguyên nội dung và báo lỗi.
       send.disabled = true;
-      send.textContent = 'Đang gửi…';
-      fetch(QUESTION_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      lastSent = Date.now();
+      form.hidden = true;
+      done.hidden = false;
+      done.focus();
+      fetch(QUESTION_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), keepalive: true })
         .then(function (res) { return res.json().catch(function () { return {}; }).then(function (r) { if (!res.ok || !r.ok) throw new Error(r.error || ''); }); })
         .then(function () {
-          lastSent = Date.now();
           trackAnalyticsEvent('ask_question_success', { topic: topic });
           form.reset();
-          form.hidden = true;
-          done.hidden = false;
-          done.focus();
         })
         .catch(function (err) {
-          status.innerHTML = (err && err.message ? err.message + ' ' : 'Chưa gửi được. ') + 'Bạn thử lại, hoặc <a href="' + ZALO_URL + '" target="_blank" rel="noopener noreferrer">nhắn Zalo cho Yến</a> nha.';
+          lastSent = 0;
+          trackAnalyticsEvent('ask_question_error');
+          if (wrap.hidden) openAsk();
+          form.hidden = false;
+          done.hidden = true;
+          status.innerHTML = (err && err.message ? err.message + ' ' : 'Chưa gửi được câu hỏi. ') + 'Bạn bấm gửi lại, hoặc <a href="' + ZALO_URL + '" target="_blank" rel="noopener noreferrer">nhắn Zalo cho Yến</a> nha.';
+          send.focus();
         })
-        .then(function () { send.disabled = false; send.textContent = 'Gửi câu hỏi cho Yến'; });
+        .then(function () { send.disabled = false; });
     });
     return wrap;
   }
