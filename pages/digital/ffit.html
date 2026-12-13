@@ -71,6 +71,7 @@
     .gate{max-width:420px;margin:60px auto}
     .err{color:var(--rust);font-weight:700;min-height:1.4em}
     .list-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+    .req{color:var(--rust);margin-left:2px}.hint{font-size:12px;color:var(--muted);margin:3px 0 0}.glossary{font-size:13px;margin-top:12px}.glossary summary{cursor:pointer;font-weight:700;color:var(--green)}.glossary dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;margin:10px 0 0}.glossary dt{font-weight:700}.glossary dd{margin:0;color:var(--ink)}.unit{font-size:12px;color:var(--muted);margin-left:3px}.dose{display:flex;align-items:center}.dose input{min-width:52px;width:60px}.pnote td{border-bottom:1px solid var(--line);padding-top:0}.prow td{border-bottom:0}.suggest{background:#f1f6f2;border:1px solid #cfe0d5;border-radius:6px;padding:12px 14px;margin-top:14px;font-size:14px}.suggest ul{margin:6px 0 0;padding-left:18px}.chip.btnchip{background:#fff;border-style:dashed}.chip.btnchip:hover{background:var(--soft)}
     .x{background:none;border:0;color:var(--rust);font-size:20px;cursor:pointer;min-width:36px;min-height:36px}
     @media(max-width:760px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.span2{grid-column:1/-1}}
     @media print{.no-print{display:none!important}body{background:#fff}.panel{border:0}}
@@ -135,25 +136,27 @@
 
   <div class="panel">
     <h2 style="font-size:1.2rem">Thông tin khách</h2>
+    <p class="hint">Ô có dấu <span class="req">*</span> là bắt buộc để tạo link cho khách. Các ô còn lại có thì điền, không có thì bỏ trống.</p>
     <div class="fields" style="margin-top:12px">
-      <div class="span2"><label class="lb" for="fName">Họ tên</label><input id="fName" autocomplete="off"></div>
+      <div class="span2"><label class="lb" for="fName">Họ tên<span class="req">*</span></label><input id="fName" autocomplete="off"></div>
       <div><label class="lb" for="fPhone">Số điện thoại (chỉ chị thấy)</label><input id="fPhone" inputmode="tel" autocomplete="off"></div>
       <div><label class="lb" for="fMentor">Người tư vấn</label><input id="fMentor" value="Yến Trần"></div>
-      <div><label class="lb" for="fAge">Tuổi</label><input id="fAge" inputmode="numeric"></div>
-      <div><label class="lb" for="fGroup">Nhóm tham khảo</label><select id="fGroup"><option value="nu-tre">Nữ trẻ</option><option value="nu-lon">Nữ lớn tuổi</option><option value="nam">Nam</option></select></div>
-      <div><label class="lb" for="fHeight">Chiều cao (cm)</label><input id="fHeight" inputmode="decimal"></div>
+      <div><label class="lb" for="fAge">Tuổi<span class="req">*</span></label><input id="fAge" inputmode="numeric"></div>
+      <div><label class="lb" for="fGroup">Nhóm tham khảo<span class="req">*</span></label><select id="fGroup"><option value="nu-tre">Nữ trẻ</option><option value="nu-lon">Nữ lớn tuổi</option><option value="nam">Nam</option></select><p class="hint">Chọn bảng chỉ số tiêu chuẩn để so.</p></div>
+      <div><label class="lb" for="fHeight">Chiều cao (cm)<span class="req">*</span></label><input id="fHeight" inputmode="decimal"><p class="hint">Dùng để tự tính BMI.</p></div>
       <div><label class="lb" for="fStart">Ngày bắt đầu</label><input id="fStart" type="date"></div>
     </div>
   </div>
 
   <div class="panel">
-    <h2 style="font-size:1.2rem">Mục tiêu khi vào FFIT</h2>
+    <h2 style="font-size:1.2rem">Mục tiêu khi vào FFIT<span class="req">*</span></h2>
+    <p class="hint">Chọn ít nhất một mục tiêu. Các con số mong muốn không bắt buộc.</p>
     <div class="chips" id="goalChips" style="margin-top:12px"></div>
     <div class="fields" style="margin-top:12px">
       <div><label class="lb" for="gWeight">Cân nặng mong muốn (kg)</label><input id="gWeight" inputmode="decimal"></div>
       <div><label class="lb" for="gFat">% mỡ mong muốn</label><input id="gFat" inputmode="decimal"></div>
       <div><label class="lb" for="gWaist">Vòng eo mong muốn (cm)</label><input id="gWaist" inputmode="decimal"></div>
-      <div><label class="lb" for="gTime">Mốc thời gian</label><input id="gTime" placeholder="Ví dụ: 3 tháng"></div>
+      <div><label class="lb" for="gTime">Mốc thời gian</label><select id="gTime"><option value="">Chọn mốc</option><option>1 tháng</option><option>2 tháng</option><option>3 tháng</option><option>4 tháng</option><option>6 tháng</option><option>9 tháng</option><option>12 tháng</option></select></div>
       <div class="span4"><label class="lb" for="gWhy">Vì sao muốn thay đổi (lời của khách)</label><input id="gWhy"></div>
     </div>
   </div>
@@ -163,9 +166,26 @@
       <h2 style="font-size:1.2rem">Các lần cân đo</h2>
       <button class="btn ghost" id="addMeasure" type="button">+ Thêm lần cân</button>
     </div>
-    <p class="muted">BMI, khối lượng mỡ và eo/hông tự tính. Mỗi dòng là một lần cân.</p>
+    <p class="muted">Mỗi dòng là một lần cân. Bắt buộc<span class="req">*</span>: ngày, cân nặng, % mỡ, mỡ nội tạng. BMI, khối lượng mỡ và eo/hông tự tính.</p>
     <div class="tbl"><table id="mTable"></table></div>
     <div id="refBox" class="note"></div>
+    <details class="glossary">
+      <summary>Giải thích các chỉ số</summary>
+      <dl>
+        <dt>Cân nặng<span class="req">*</span></dt><dd>Số kg trên máy cân. Nên cân cùng giờ, cùng máy mỗi lần để dễ so.</dd>
+        <dt>% mỡ<span class="req">*</span></dt><dd>Phần trăm khối lượng mỡ so với tổng cân nặng, đọc trên máy cân.</dd>
+        <dt>Mỡ nội tạng<span class="req">*</span></dt><dd>Mức mỡ bao quanh các cơ quan trong ổ bụng. Máy cân báo theo thang điểm, không phải %.</dd>
+        <dt>% cơ xương</dt><dd>Tỉ lệ cơ bám xương so với cân nặng. Không phải máy nào cũng có.</dd>
+        <dt>Tuổi cơ thể</dt><dd>Máy cân ước tính dựa trên thành phần cơ thể, để so với tuổi thật.</dd>
+        <dt>BMR</dt><dd>Năng lượng tối thiểu cơ thể dùng khi nghỉ ngơi (kcal/ngày), máy cân ước tính.</dd>
+        <dt>Vòng eo</dt><dd>Đo bằng thước dây, giữ cùng một vị trí mỗi lần (ví dụ ngang rốn), thở ra nhẹ rồi đo.</dd>
+        <dt>Vòng hông</dt><dd>Đo chỗ mông nở nhất.</dd>
+        <dt>Vòng tay</dt><dd>Đo bắp tay chỗ to nhất, cùng một bên tay mỗi lần.</dd>
+        <dt>BMI</dt><dd>Tự tính: cân nặng chia bình phương chiều cao (m).</dd>
+        <dt>Khối lượng mỡ</dt><dd>Tự tính: cân nặng × % mỡ.</dd>
+        <dt>Eo/hông</dt><dd>Tự tính: vòng eo chia vòng hông.</dd>
+      </dl>
+    </details>
   </div>
 
   <div class="panel">
@@ -176,13 +196,17 @@
       <div><label class="lb" for="nKcal">Tổng năng lượng (kcal/ngày)</label><input id="nKcal" inputmode="numeric"></div>
       <div><label class="lb" for="nSplit">Chia bữa (sáng · trưa · tối)</label><input id="nSplit" placeholder="Ví dụ: 400 · 500 · 350"></div>
     </div>
+    <div class="suggest" id="suggestBox" aria-live="polite"></div>
     <div class="sec">Sản phẩm và cách dùng</div>
+    <div class="row" style="margin-bottom:8px"><button class="btn ghost" id="templateBtn" type="button">Điền thực đơn gợi ý FFIT</button><span class="muted">Liều mặc định 1, chị chỉnh lại theo từng khách.</span></div>
     <div class="tbl"><table id="pTable"></table></div>
     <div class="row" style="margin-top:10px">
       <select id="pAdd" aria-label="Thêm sản phẩm" style="max-width:320px"></select>
       <button class="btn ghost" id="pAddBtn" type="button">Thêm</button>
     </div>
     <div class="sec">Lưu ý từ mentor</div>
+    <p class="hint" style="margin-bottom:6px">Bấm để thêm nhanh lưu ý hay dùng:</p>
+    <div class="chips" id="noteChips" style="margin-bottom:8px"></div>
     <textarea id="nNote" rows="4" aria-label="Lưu ý từ mentor"></textarea>
   </div>
 
@@ -213,12 +237,25 @@
   var GATE = 'bea18cfa50c63990ae465d10aecd7cc2c8c62feaba5223160ef5bc4e88ee79af';
   var STORE = 'ffit-profiles-v1';
   // Giá lẻ (nghìn đồng) theo bảng "Giá sản phẩm" của Yến, đã đổi đúng cột ngày 13/12/2026.
+  // [tên, giá lẻ, đơn vị liều, chia buổi?, ghi chú mặc định]
   var PRODUCTS = [
-    ['Bodykey cafe', 1155], ['Bodykey sô-cô-la', 1010], ['Bodykey ngũ cốc', 1430], ['Bodykey trà sữa', 1010],
-    ['Protein trắng', 905], ['Protein trà xanh', 943], ['Protein sô-cô-la', 1005], ['Omega 3', 858],
-    ['Double X khay', 1469], ['Double X không khay', 1390], ['Greentrim', 923], ['CB plus', 901],
-    ['Probiotic', 1041], ['Xơ', 770], ['CoQ10', 1168], ['Bình lắc', 231]
+    ['Bodykey cafe', 1155, 'gói'], ['Bodykey sô-cô-la', 1010, 'gói'], ['Bodykey ngũ cốc', 1430, 'gói'], ['Bodykey trà sữa', 1010, 'gói'],
+    ['Protein trắng', 905, 'muỗng'], ['Protein trà xanh', 943, 'muỗng'], ['Protein sô-cô-la', 1005, 'muỗng'], ['Omega 3', 858, 'viên'],
+    ['Double X khay', 1469, 'viên'], ['Double X không khay', 1390, 'viên'], ['Greentrim', 923, 'viên'], ['CB plus', 901, 'viên', true, 'Uống trước bữa có tinh bột 15 phút'],
+    ['Probiotic', 1041, 'gói'], ['Xơ', 770, 'gói'], ['CoQ10', 1168, 'viên'], ['Bình lắc', 231, 'cái', false]
   ];
+  var UNITS = ['gói', 'muỗng', 'viên', 'cái'];
+  // Thực đơn gợi ý theo trang "Hướng dẫn dùng sản phẩm" (tài liệu F.fit). Liều mặc định 1.
+  var TEMPLATE = [
+    ['Bodykey cafe', 1, '', 1], ['Protein trắng', 1, '', 1], ['Xơ', 1, '', ''], ['Probiotic', 1, '', ''],
+    ['Double X không khay', 1, '', 1], ['Greentrim', 1, '', 1], ['Omega 3', 1, '', 1], ['CB plus', '', 1, ''], ['Bình lắc']
+  ];
+  // Hàm lượng đạm theo tài liệu F.fit: Bodykey 17 g/gói, Protein 8 g/muỗng.
+  var PROTEIN_G = { 'Bodykey': 17, 'Protein': 8 };
+  var NOTE_TIPS = ['Uống đủ 2 lít nước mỗi ngày.', 'Bữa phụ 10h sáng và 4h chiều dùng protein lót dạ.', 'Bữa trưa theo quy tắc bàn tay.', 'Ưu tiên món hấp, luộc.', 'Hạn chế trái cây, nước ngọt, nước trái cây, bánh kẹo, cafe sữa, bia rượu, đồ hộp, đồ chế biến sẵn, đồ chiên xào.', 'Không tự ý đổi thực đơn, có gì nhắn mentor trước.', 'Pha bữa FFIT: 100 ml nước nguội lắc tan bột trước, rồi thêm 200–300 ml nước nóng hoặc lạnh.'];
+  function findProduct(name) { for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i][0] === name) return PRODUCTS[i]; return null; }
+  function newItem(def) { return { name: def[0], price: String(def[1]), unit: def[2] || 'gói', noSession: def[3] === false, note: def[4] || '', am: '', noon: '', pm: '', qty: '1' }; }
+  function doseText(v, unit) { if (v == null || v === '') return ''; return /^\s*[\d.,\/]+\s*$/.test(String(v)) ? String(v).trim() + ' ' + (unit || '') : String(v); }
   var GOALS = ['Giảm mỡ', 'Giảm cân', 'Tăng cơ', 'Giữ cân', 'Giảm vòng eo', 'Giảm mỡ nội tạng', 'Lấy lại vóc dáng sau sinh', 'Cải thiện tuổi cơ thể'];
   // Chỉ số tiêu chuẩn tham khảo, trang 2 Fitbook.
   var REF = {
@@ -227,7 +264,7 @@
     'nu-lon': { label: 'Nữ lớn tuổi', bmi: 22, fat: 24, visceral: 6, muscle: 28 }
   };
   var MFIELDS = [
-    ['date', 'Ngày', 'date'], ['weight', 'Cân nặng (kg)'], ['fat', '% mỡ'], ['visceral', 'Mỡ nội tạng'],
+    ['date', 'Ngày', 'date', 1], ['weight', 'Cân nặng (kg)', '', 1], ['fat', '% mỡ', '', 1], ['visceral', 'Mỡ nội tạng', '', 1],
     ['muscle', '% cơ xương'], ['bodyAge', 'Tuổi cơ thể'], ['bmr', 'BMR (kcal)'],
     ['waist', 'Eo (cm)'], ['hip', 'Hông (cm)'], ['arm', 'Tay (cm)']
   ];
@@ -341,7 +378,8 @@
         h += '<div class="tbl"><table><tr><th>Sản phẩm</th><th>Sáng</th><th>Trưa</th><th>Tối</th><th>SL</th><th>Thành tiền</th></tr>';
         prods.forEach(function (x) {
           var t = (num(x.price) || 0) * (num(x.qty) || 0); total += t;
-          h += '<tr><td>' + esc(x.name) + '</td><td>' + esc(x.am) + '</td><td>' + esc(x.noon) + '</td><td>' + esc(x.pm) + '</td><td>' + esc(x.qty) + '</td><td>' + (t ? money(t) : '') + '</td></tr>';
+          var ses = x.noSession ? '<td colspan="3" class="muted">Không chia buổi</td>' : ['am', 'noon', 'pm'].map(function (k) { return '<td>' + esc(doseText(x[k], x.unit)) + '</td>'; }).join('');
+          h += '<tr><td><b>' + esc(x.name) + '</b>' + (x.note ? '<br><small class="muted">' + esc(x.note) + '</small>' : '') + '</td>' + ses + '<td>' + esc(x.qty) + '</td><td>' + (t ? money(t) : '') + '</td></tr>';
         });
         h += '<tr><td colspan="5" style="text-align:right"><b>Tổng</b></td><td><b>' + money(total) + '</b></td></tr></table></div>';
       }
@@ -390,7 +428,7 @@
   function fillForm(p) {
     $('fName').value = p.name || ''; $('fPhone').value = p.phone || ''; $('fMentor').value = p.mentor || 'Yến Trần';
     $('fAge').value = p.age || ''; $('fGroup').value = p.group || 'nu-tre'; $('fHeight').value = p.height || ''; $('fStart').value = p.start || '';
-    var g = p.goal || {}; $('gWeight').value = g.weight || ''; $('gFat').value = g.fat || ''; $('gWaist').value = g.waist || ''; $('gTime').value = g.time || ''; $('gWhy').value = g.why || '';
+    var g = p.goal || {}; $('gWeight').value = g.weight || ''; $('gFat').value = g.fat || ''; $('gWaist').value = g.waist || ''; var gt = $('gTime'); if (g.time && !Array.from(gt.options).some(function (o) { return o.value === g.time; })) { var o = document.createElement('option'); o.textContent = g.time; gt.appendChild(o); } gt.value = g.time || ''; $('gWhy').value = g.why || '';
     $('goalChips').innerHTML = GOALS.map(function (x, i) { return '<label class="chip"><input type="checkbox" value="' + esc(x) + '"' + ((p.goals || []).indexOf(x) > -1 ? ' checked' : '') + '>' + esc(x) + '</label>'; }).join('');
     var n = p.nutrition || {}; $('nNeed').value = n.need || '1.2'; $('nKcal').value = n.kcal || ''; $('nSplit').value = n.split || ''; $('nNote').value = n.note || '';
     $('consent').checked = !!p.consent;
@@ -409,7 +447,7 @@
   }
 
   function renderMeasures() {
-    var h = '<tr>' + MFIELDS.map(function (f) { return '<th>' + f[1] + '</th>'; }).join('') + '<th>BMI</th><th>KL mỡ</th><th>Eo/hông</th><th></th></tr>';
+    var h = '<tr>' + MFIELDS.map(function (f) { return '<th>' + f[1] + (f[3] ? '<span class="req">*</span>' : '') + '</th>'; }).join('') + '<th>BMI</th><th>KL mỡ</th><th>Eo/hông</th><th></th></tr>';
     cur.measures.forEach(function (m, i) {
       h += '<tr>' + MFIELDS.map(function (f) {
         return '<td><input data-m="' + i + '" data-k="' + f[0] + '" ' + (f[2] === 'date' ? 'type="date" style="min-width:140px"' : 'inputmode="decimal"') + ' value="' + esc(m[f[0]] || '') + '" aria-label="' + esc(f[1]) + ' lần ' + (i + 1) + '"></td>';
@@ -421,16 +459,49 @@
 
   function renderProducts() {
     var ps = cur.nutrition.products || [];
-    var h = '<tr><th>Sản phẩm</th><th>Sáng</th><th>Trưa</th><th>Tối</th><th>SL</th><th>Giá lẻ (nghìn)</th><th>Thành tiền</th><th></th></tr>';
+    var h = '<tr><th>Sản phẩm</th><th>Đơn vị</th><th>Sáng</th><th>Trưa</th><th>Tối</th><th>SL</th><th>Giá lẻ (nghìn)</th><th>Thành tiền</th><th></th></tr>';
     ps.forEach(function (x, i) {
-      h += '<tr><td><input data-p="' + i + '" data-k="name" value="' + esc(x.name) + '" aria-label="Tên sản phẩm" style="min-width:150px"></td>' +
-        ['am', 'noon', 'pm'].map(function (k) { return '<td><input data-p="' + i + '" data-k="' + k + '" value="' + esc(x[k] || '') + '" placeholder="1 gói" aria-label="Liều ' + k + '"></td>'; }).join('') +
+      var unit = x.unit || 'gói';
+      h += '<tr class="prow"><td><input data-p="' + i + '" data-k="name" value="' + esc(x.name) + '" aria-label="Tên sản phẩm" style="min-width:150px"></td>' +
+        '<td><select data-p="' + i + '" data-k="unit" aria-label="Đơn vị" style="min-width:84px">' + UNITS.map(function (u) { return '<option' + (u === unit ? ' selected' : '') + '>' + u + '</option>'; }).join('') + '</select></td>' +
+        ['am', 'noon', 'pm'].map(function (k) {
+          if (x.noSession) return '<td class="muted" title="Không chia buổi">–</td>';
+          return '<td><span class="dose"><input data-p="' + i + '" data-k="' + k + '" inputmode="decimal" value="' + esc(x[k] || '') + '" aria-label="Liều ' + ({ am: 'sáng', noon: 'trưa', pm: 'tối' })[k] + '"><span class="unit" data-unit="' + i + '">' + esc(unit) + '</span></span></td>';
+        }).join('') +
         '<td><input data-p="' + i + '" data-k="qty" inputmode="numeric" value="' + esc(x.qty || '') + '" aria-label="Số lượng" style="min-width:50px"></td>' +
         '<td><input data-p="' + i + '" data-k="price" inputmode="numeric" value="' + esc(x.price || '') + '" aria-label="Giá lẻ"></td>' +
-        '<td data-auto="pt' + i + '"></td><td><button class="x" type="button" data-delp="' + i + '" aria-label="Xóa sản phẩm">×</button></td></tr>';
+        '<td data-auto="pt' + i + '"></td><td><button class="x" type="button" data-delp="' + i + '" aria-label="Xóa sản phẩm">×</button></td></tr>' +
+        '<tr class="pnote"><td colspan="9"><input data-p="' + i + '" data-k="note" value="' + esc(x.note || '') + '" placeholder="Ghi chú cho ' + esc(x.name || 'sản phẩm này') + ' (không bắt buộc)" aria-label="Ghi chú sản phẩm"></td></tr>';
     });
-    h += '<tr><td colspan="6" style="text-align:right"><b>Tổng</b></td><td><b id="pTotal"></b></td><td></td></tr>';
+    h += '<tr><td colspan="7" style="text-align:right"><b>Tổng</b></td><td><b id="pTotal"></b></td><td></td></tr>';
     $('pTable').innerHTML = h;
+  }
+
+  function proteinFromPlan() {
+    var g = 0;
+    (cur.nutrition.products || []).forEach(function (x) {
+      var per = /bodykey/i.test(x.name) ? PROTEIN_G.Bodykey : /^protein/i.test(x.name) ? PROTEIN_G.Protein : 0;
+      if (!per || x.noSession) return;
+      ['am', 'noon', 'pm'].forEach(function (k) { var d = num(x[k]); if (d) g += d * per; });
+    });
+    return g;
+  }
+
+  function renderSuggest() {
+    var rows = sorted(cur), last = rows[rows.length - 1] || {}, ref = REF[$('fGroup').value] || REF['nu-tre'];
+    var w = num(last.weight), f = num($('nNeed').value), tips = [];
+    var fat = num(last.fat), vis = num(last.visceral), mus = num(last.muscle), bmr = num(last.bmr);
+    if (fat != null) tips.push('% mỡ ' + fmt(fat) + '% ' + (fat > ref.fat ? 'cao hơn' : 'không cao hơn') + ' mức tham khảo ' + ref.fat + '% (' + ref.label + ').');
+    if (vis != null) tips.push('Mỡ nội tạng ' + fmt(vis) + ' ' + (vis > ref.visceral ? 'cao hơn' : 'không cao hơn') + ' mức tham khảo ' + ref.visceral + '.');
+    if (mus != null) tips.push('% cơ xương ' + fmt(mus) + '% ' + (mus < ref.muscle ? 'thấp hơn' : 'không thấp hơn') + ' mức tham khảo ' + ref.muscle + '%.');
+    var need = fat != null && fat > ref.fat ? 'Giảm mỡ' : mus != null && mus < ref.muscle ? 'Tăng cơ' : fat != null ? 'Giữ cân' : '';
+    if (need) tips.push('Theo các số trên, nhu cầu gần với <b>' + need + '</b>. Chị chọn lại ở ô Nhu cầu nếu thấy khác.');
+    if (w && f) {
+      var target = Math.round(w * f), have = Math.round(proteinFromPlan());
+      tips.push('Đạm cần khoảng <b>' + target + ' g/ngày</b>. Sản phẩm trong thực đơn đang cho khoảng <b>' + have + ' g</b> (Bodykey 17 g/gói, Protein 8 g/muỗng)' + (target > have ? ', phần còn lại khoảng ' + (target - have) + ' g lấy từ bữa ăn.' : '.'));
+    }
+    if (bmr) tips.push('BMR lần cân gần nhất: ' + fmt(bmr, 0) + ' kcal, tham khảo khi đặt tổng năng lượng.');
+    $('suggestBox').innerHTML = '<b>Gợi ý từ chỉ số</b>' + (tips.length ? '<ul>' + tips.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' : '<p class="muted" style="margin:6px 0 0">Nhập cân nặng, % mỡ, mỡ nội tạng ở lần cân gần nhất để tui gợi ý.</p>') + '<p class="hint">Gợi ý chỉ để chị tham khảo, chị quyết định theo từng khách.</p>';
   }
 
   function calc() {
@@ -450,9 +521,10 @@
       var c = document.querySelector('[data-auto="pt' + i + '"]'); if (c) c.textContent = t ? money(t) : '';
     });
     if ($('pTotal')) $('pTotal').textContent = money(total);
+    renderSuggest();
   }
 
-  function openProfile(p) { cur = JSON.parse(JSON.stringify(p)); cur.nutrition = cur.nutrition || { products: [] }; cur.nutrition.products = cur.nutrition.products || []; cur.measures = cur.measures && cur.measures.length ? cur.measures : [{ date: today() }]; fillForm(cur); show('editView'); }
+  function openProfile(p) { cur = JSON.parse(JSON.stringify(p)); cur.nutrition = cur.nutrition || { products: [] }; cur.nutrition.products = cur.nutrition.products || []; cur.nutrition.products.forEach(function (x) { if (!x.unit) { var d = findProduct(x.name); x.unit = d ? d[2] : 'gói'; if (d && d[3] === false) x.noSession = true; } }); cur.measures = cur.measures && cur.measures.length ? cur.measures : [{ date: today() }]; fillForm(cur); show('editView'); }
 
   function save(quiet) {
     readForm();
@@ -483,15 +555,30 @@
     $('mTable').addEventListener('input', function (e) { var t = e.target; if (t.dataset.m == null) return; cur.measures[+t.dataset.m][t.dataset.k] = t.value; calc(); });
     $('mTable').addEventListener('click', function (e) { var b = e.target.closest('[data-delm]'); if (!b) return; cur.measures.splice(+b.dataset.delm, 1); if (!cur.measures.length) cur.measures.push({ date: today() }); renderMeasures(); calc(); });
     $('pAddBtn').onclick = function () {
-      var v = pAdd.value, x = v === 'custom' ? { name: '', price: '' } : { name: PRODUCTS[+v][0], price: String(PRODUCTS[+v][1]) };
-      x.qty = '1'; cur.nutrition.products.push(x); renderProducts(); calc();
+      var v = pAdd.value, x = v === 'custom' ? newItem(['', '', 'gói']) : newItem(PRODUCTS[+v]);
+      cur.nutrition.products.push(x); renderProducts(); calc();
     };
-    $('pTable').addEventListener('input', function (e) { var t = e.target; if (t.dataset.p == null) return; cur.nutrition.products[+t.dataset.p][t.dataset.k] = t.value; calc(); });
+    function onP(e) { var t = e.target; if (t.dataset.p == null) return; cur.nutrition.products[+t.dataset.p][t.dataset.k] = t.value; if (t.dataset.k === 'unit') document.querySelectorAll('[data-unit="' + t.dataset.p + '"]').forEach(function (u) { u.textContent = t.value; }); calc(); }
+    $('pTable').addEventListener('input', onP); $('pTable').addEventListener('change', onP);
+    $('templateBtn').onclick = function () {
+      var ps = cur.nutrition.products, added = 0;
+      TEMPLATE.forEach(function (t) {
+        if (ps.some(function (x) { return x.name === t[0]; })) return;
+        var x = newItem(findProduct(t[0])); x.am = String(t[1] || ''); x.noon = String(t[2] || ''); x.pm = String(t[3] || ''); ps.push(x); added++;
+      });
+      renderProducts(); calc(); $('saveMsg').textContent = added ? 'Đã thêm ' + added + ' sản phẩm theo thực đơn gợi ý. Chị chỉnh liều cho khách nha.' : 'Thực đơn đã có đủ sản phẩm gợi ý.';
+    };
+    $('noteChips').innerHTML = NOTE_TIPS.map(function (t, i) { return '<button type="button" class="chip btnchip" data-tip="' + i + '">+ ' + esc(t.length > 48 ? t.slice(0, 46) + '…' : t) + '</button>'; }).join('');
+    $('noteChips').onclick = function (e) { var b = e.target.closest('[data-tip]'); if (!b) return; var t = NOTE_TIPS[+b.dataset.tip], n = $('nNote'); if (n.value.indexOf(t) > -1) return; n.value = (n.value.trim() ? n.value.replace(/\s+$/, '') + '\n' : '') + t; };
     $('pTable').addEventListener('click', function (e) { var b = e.target.closest('[data-delp]'); if (!b) return; cur.nutrition.products.splice(+b.dataset.delp, 1); renderProducts(); calc(); });
     ['fHeight', 'fGroup', 'nNeed'].forEach(function (id) { $(id).addEventListener('input', calc); $(id).addEventListener('change', calc); });
 
     $('linkBtn').onclick = async function () {
       if (!save(true)) return;
+      var miss = [], lm = sorted(cur)[cur.measures.length - 1] || {};
+      if (!cur.age) miss.push('tuổi'); if (!cur.height) miss.push('chiều cao'); if (!(cur.goals || []).length) miss.push('mục tiêu');
+      if (!lm.date) miss.push('ngày cân'); if (!lm.weight) miss.push('cân nặng'); if (!lm.fat) miss.push('% mỡ'); if (!lm.visceral) miss.push('mỡ nội tạng');
+      if (miss.length) { $('saveMsg').textContent = 'Đã lưu. Còn thiếu ô bắt buộc để tạo link: ' + miss.join(', ') + '.'; window.scrollTo(0, 0); return; }
       if (!cur.consent) { $('saveMsg').textContent = 'Chị đánh dấu ô khách đã đồng ý trước khi tạo link nha.'; $('consent').focus(); return; }
       var code = await encode(publicCopy(cur));
       $('shareLink').value = location.origin + location.pathname + '#p=' + code;
