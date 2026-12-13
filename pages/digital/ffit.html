@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <script>
+    // Hồ sơ khách nằm sau dấu # (không gửi lên máy chủ). Đọc xong thì xóa khỏi thanh địa chỉ
+    // để không lọt vào analytics, ảnh chụp màn hình hay lịch sử chia sẻ lại.
+    (function () {
+      var h = location.hash;
+      if (h.indexOf('#p=') === 0) {
+        try { sessionStorage.setItem('ffit-view', h.slice(3)); } catch (e) {}
+        window.__ffitPayload = h.slice(3);
+        history.replaceState(null, '', location.pathname + '#xem');
+      } else if (h === '#xem') {
+        try { window.__ffitPayload = sessionStorage.getItem('ffit-view'); } catch (e) {}
+      }
+    })();
+  </script>
+  <title>Tool FFIT – Hồ sơ vóc dáng | Yến Trần</title>
+  <meta name="description" content="Công cụ ghi chỉ số cân đo, mục tiêu và chế độ dinh dưỡng cho học viên FFIT của Yến Trần.">
+  <meta name="theme-color" content="#173f35">
+  <link rel="stylesheet" href="/css/yen-site-system.css?v=20261212">
+  <style>
+    :root{--forest:#173f35;--green:#2d6a4f;--soft:#dfece4;--cream:#f7f2e8;--paper:#fffdf8;--ink:#26332e;--muted:#5d6a64;--gold:#c99b55;--rust:#a75d3b;--line:rgba(38,51,46,.16)}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:'Open Sans',system-ui,sans-serif;font-size:15px;line-height:1.55}
+    h1,h2,h3{font-family:Lora,Georgia,serif;margin:0;color:var(--forest)}
+    a{color:var(--green)}
+    .wrap{width:min(1080px,calc(100% - 28px));margin:0 auto}
+    .top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:12px;flex-wrap:wrap}
+    .brand{font:700 1.2rem Lora,Georgia,serif;color:var(--forest);text-decoration:none}
+    .panel{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:16px}
+    .hidden{display:none!important}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;background:var(--green);color:#fff;border:0;border-radius:4px;padding:8px 16px;font:700 14px 'Open Sans',sans-serif;cursor:pointer;text-decoration:none}
+    .btn:hover{background:var(--forest)}
+    .btn.ghost{background:#fff;color:var(--green);border:1px solid var(--green)}
+    .btn.ghost:hover{background:var(--soft)}
+    .btn.danger{background:#fff;color:var(--rust);border:1px solid var(--rust)}
+    .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chip:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+    input,select,textarea{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:4px;padding:8px 10px;width:100%;background:#fff;color:var(--ink)}
+    label.lb{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:3px}
+    .fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .span2{grid-column:span 2}.span4{grid-column:1/-1}
+    .auto{background:var(--soft);border-radius:4px;padding:9px 10px;font-weight:700;color:var(--green);min-height:42px}
+    .sec{font-weight:800;font-size:12px;letter-spacing:.06em;color:var(--rust);margin:18px 0 8px;text-transform:uppercase}
+    .chips{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{position:relative;border:1px solid var(--line);border-radius:20px;padding:7px 13px;font-size:14px;background:#fff;cursor:pointer;user-select:none}
+    .chip input{position:absolute;opacity:0;width:1px;height:1px}
+    .chip:has(input:checked){background:var(--forest);color:#fff;border-color:var(--forest)}
+    .tbl{width:100%;overflow-x:auto}
+    table{width:100%;border-collapse:collapse;font-size:14px}
+    th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+    th{color:var(--muted);font-size:12px;font-weight:700;white-space:nowrap}
+    td input,td select{padding:6px 7px;font-size:15px;min-width:64px}
+    .tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:700;background:var(--soft);color:var(--green);margin:1px}
+    .note{background:#fff8ea;border-left:3px solid var(--gold);padding:9px 12px;font-size:13px;color:#5c4824;margin-top:12px}
+    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .between{justify-content:space-between}
+    .muted{color:var(--muted);font-size:13px}
+    .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+    .kpi{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px}
+    .kpi small{display:block;color:var(--muted);font-size:12px}
+    .kpi strong{font-size:22px;color:var(--forest)}
+    .kpi em{display:block;font-style:normal;font-size:12px;font-weight:700;color:var(--green)}
+    .chart{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px;margin-top:12px}
+    .share{background:var(--soft);border-radius:6px;padding:12px;margin-top:14px}
+    .share textarea{font-family:ui-monospace,monospace;font-size:12px}
+    .gate{max-width:420px;margin:60px auto}
+    .err{color:var(--rust);font-weight:700;min-height:1.4em}
+    .list-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+    .x{background:none;border:0;color:var(--rust);font-size:20px;cursor:pointer;min-width:36px;min-height:36px}
+    @media(max-width:760px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.span2{grid-column:1/-1}}
+    @media print{.no-print{display:none!important}body{background:#fff}.panel{border:0}}
+  </style>
+</head>
+<body>
+<div class="wrap top no-print">
+  <a class="brand" href="/pages/digital/digital_index.html">Yến Trần.</a>
+  <span class="muted" id="modeLabel">Tool FFIT</span>
+</div>
+
+<main class="wrap">
+
+<!-- ========== CỔNG MẬT KHẨU (mentor) ========== -->
+<section id="gate" class="panel gate hidden">
+  <h1 style="font-size:1.5rem">Tool FFIT</h1>
+  <p class="muted">Khu vực dành cho mentor. Khách xem hồ sơ bằng link riêng, không cần mật khẩu.</p>
+  <form id="gateForm">
+    <label class="lb" for="gatePw">Mật khẩu</label>
+    <input id="gatePw" type="password" autocomplete="current-password" required>
+    <p class="err" id="gateErr" role="alert"></p>
+    <button class="btn" type="submit">Vào tool</button>
+  </form>
+</section>
+
+<!-- ========== DANH SÁCH HỒ SƠ ========== -->
+<section id="listView" class="hidden">
+  <div class="panel">
+    <div class="row between">
+      <h1 style="font-size:1.6rem">Hồ sơ FFIT</h1>
+      <button class="btn" id="newBtn" type="button">+ Khách mới</button>
+    </div>
+    <input id="search" type="search" placeholder="Tìm theo tên hoặc số điện thoại…" aria-label="Tìm hồ sơ" style="margin-top:14px">
+    <div id="list"></div>
+  </div>
+  <div class="panel">
+    <h2 style="font-size:1.1rem">Sao lưu</h2>
+    <p class="muted">Hồ sơ đang lưu trong trình duyệt của máy này. Đổi máy hoặc xóa dữ liệu trình duyệt là mất, nên chị tải bản sao lưu thường xuyên. Muốn đưa hồ sơ sang máy khác thì nhập file sao lưu, hoặc dán link của khách vào ô bên dưới.</p>
+    <div class="row">
+      <button class="btn ghost" id="exportBtn" type="button">Tải file sao lưu</button>
+      <label class="btn ghost" for="importFile">Nhập file sao lưu</label>
+      <input id="importFile" type="file" accept="application/json,.json" class="hidden">
+    </div>
+    <div class="row" style="margin-top:10px">
+      <input id="importLink" placeholder="Dán link hồ sơ khách để lấy lại vào máy này" aria-label="Link hồ sơ khách" style="flex:1;min-width:200px">
+      <button class="btn ghost" id="importLinkBtn" type="button">Lấy lại</button>
+    </div>
+    <p class="err" id="listMsg" role="status"></p>
+  </div>
+</section>
+
+<!-- ========== FORM HỒ SƠ ========== -->
+<section id="editView" class="hidden">
+  <div class="row between no-print" style="margin-bottom:12px">
+    <button class="btn ghost" id="backBtn" type="button">← Danh sách</button>
+    <div class="row">
+      <button class="btn danger" id="delBtn" type="button">Xóa hồ sơ</button>
+      <button class="btn" id="saveBtn" type="button">Lưu</button>
+    </div>
+  </div>
+  <p class="err" id="saveMsg" role="status"></p>
+
+  <div class="panel">
+    <h2 style="font-size:1.2rem">Thông tin khách</h2>
+    <div class="fields" style="margin-top:12px">
+      <div class="span2"><label class="lb" for="fName">Họ tên</label><input id="fName" autocomplete="off"></div>
+      <div><label class="lb" for="fPhone">Số điện thoại (chỉ chị thấy)</label><input id="fPhone" inputmode="tel" autocomplete="off"></div>
+      <div><label class="lb" for="fMentor">Người tư vấn</label><input id="fMentor" value="Yến Trần"></div>
+      <div><label class="lb" for="fAge">Tuổi</label><input id="fAge" inputmode="numeric"></div>
+      <div><label class="lb" for="fGroup">Nhóm tham khảo</label><select id="fGroup"><option value="nu-tre">Nữ trẻ</option><option value="nu-lon">Nữ lớn tuổi</option><option value="nam">Nam</option></select></div>
+      <div><label class="lb" for="fHeight">Chiều cao (cm)</label><input id="fHeight" inputmode="decimal"></div>
+      <div><label class="lb" for="fStart">Ngày bắt đầu</label><input id="fStart" type="date"></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2 style="font-size:1.2rem">Mục tiêu khi vào FFIT</h2>
+    <div class="chips" id="goalChips" style="margin-top:12px"></div>
+    <div class="fields" style="margin-top:12px">
+      <div><label class="lb" for="gWeight">Cân nặng mong muốn (kg)</label><input id="gWeight" inputmode="decimal"></div>
+      <div><label class="lb" for="gFat">% mỡ mong muốn</label><input id="gFat" inputmode="decimal"></div>
+      <div><label class="lb" for="gWaist">Vòng eo mong muốn (cm)</label><input id="gWaist" inputmode="decimal"></div>
+      <div><label class="lb" for="gTime">Mốc thời gian</label><input id="gTime" placeholder="Ví dụ: 3 tháng"></div>
+      <div class="span4"><label class="lb" for="gWhy">Vì sao muốn thay đổi (lời của khách)</label><input id="gWhy"></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="row between">
+      <h2 style="font-size:1.2rem">Các lần cân đo</h2>
+      <button class="btn ghost" id="addMeasure" type="button">+ Thêm lần cân</button>
+    </div>
+    <p class="muted">BMI, khối lượng mỡ và eo/hông tự tính. Mỗi dòng là một lần cân.</p>
+    <div class="tbl"><table id="mTable"></table></div>
+    <div id="refBox" class="note"></div>
+  </div>
+
+  <div class="panel">
+    <h2 style="font-size:1.2rem">Tư vấn chế độ dinh dưỡng</h2>
+    <div class="fields" style="margin-top:12px">
+      <div><label class="lb" for="nNeed">Nhu cầu cơ thể</label><select id="nNeed"><option value="1.2">Giảm mỡ (1,2 g/kg)</option><option value="2.0">Tăng cơ (2,0 g/kg)</option><option value="1.0">Giữ cân (1,0 g/kg)</option></select></div>
+      <div><span class="lb">Protein/ngày · tự tính</span><div class="auto" id="nProtein">–</div></div>
+      <div><label class="lb" for="nKcal">Tổng năng lượng (kcal/ngày)</label><input id="nKcal" inputmode="numeric"></div>
+      <div><label class="lb" for="nSplit">Chia bữa (sáng · trưa · tối)</label><input id="nSplit" placeholder="Ví dụ: 400 · 500 · 350"></div>
+    </div>
+    <div class="sec">Sản phẩm và cách dùng</div>
+    <div class="tbl"><table id="pTable"></table></div>
+    <div class="row" style="margin-top:10px">
+      <select id="pAdd" aria-label="Thêm sản phẩm" style="max-width:320px"></select>
+      <button class="btn ghost" id="pAddBtn" type="button">Thêm</button>
+    </div>
+    <div class="sec">Lưu ý từ mentor</div>
+    <textarea id="nNote" rows="4" aria-label="Lưu ý từ mentor"></textarea>
+  </div>
+
+  <div class="panel no-print">
+    <h2 style="font-size:1.2rem">Gửi hồ sơ cho khách</h2>
+    <label class="row" style="margin-top:10px;font-size:14px"><input type="checkbox" id="consent" style="width:auto"> Khách đã đồng ý cho tui lưu chỉ số và gửi hồ sơ online.</label>
+    <div class="row" style="margin-top:12px">
+      <button class="btn" id="linkBtn" type="button">Tạo link cho khách</button>
+      <button class="btn ghost" id="previewBtn" type="button">Xem như khách</button>
+    </div>
+    <div class="share hidden" id="shareBox">
+      <label class="lb" for="shareLink">Link riêng (dữ liệu nằm trong link, không lưu trên máy chủ)</label>
+      <textarea id="shareLink" rows="3" readonly></textarea>
+      <div class="row" style="margin-top:8px"><button class="btn" id="copyBtn" type="button">Copy link gửi Zalo</button><span class="muted" id="copyMsg" role="status"></span></div>
+      <p class="muted" style="margin-top:8px">Mỗi lần cân mới, chị bấm tạo lại và gửi link mới. Ai có link là xem được, nên chỉ gửi riêng cho khách.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TRANG KHÁCH XEM ========== -->
+<section id="clientView" class="hidden"></section>
+
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var GATE = 'bea18cfa50c63990ae465d10aecd7cc2c8c62feaba5223160ef5bc4e88ee79af';
+  var STORE = 'ffit-profiles-v1';
+  // Giá lẻ (nghìn đồng) theo bảng "Giá sản phẩm" của Yến, đã đổi đúng cột ngày 13/12/2026.
+  var PRODUCTS = [
+    ['Bodykey cafe', 1155], ['Bodykey sô-cô-la', 1010], ['Bodykey ngũ cốc', 1430], ['Bodykey trà sữa', 1010],
+    ['Protein trắng', 905], ['Protein trà xanh', 943], ['Protein sô-cô-la', 1005], ['Omega 3', 858],
+    ['Double X khay', 1469], ['Double X không khay', 1390], ['Greentrim', 923], ['CB plus', 901],
+    ['Probiotic', 1041], ['Xơ', 770], ['CoQ10', 1168], ['Bình lắc', 231]
+  ];
+  var GOALS = ['Giảm mỡ', 'Giảm cân', 'Tăng cơ', 'Giữ cân', 'Giảm vòng eo', 'Giảm mỡ nội tạng', 'Lấy lại vóc dáng sau sinh', 'Cải thiện tuổi cơ thể'];
+  // Chỉ số tiêu chuẩn tham khảo, trang 2 Fitbook.
+  var REF = {
+    'nam': { label: 'Nam', bmi: 22, fat: 19, visceral: 6, muscle: 37 },
+    'nu-tre': { label: 'Nữ trẻ', bmi: 20, fat: 22, visceral: 4, muscle: 28 },
+    'nu-lon': { label: 'Nữ lớn tuổi', bmi: 22, fat: 24, visceral: 6, muscle: 28 }
+  };
+  var MFIELDS = [
+    ['date', 'Ngày', 'date'], ['weight', 'Cân nặng (kg)'], ['fat', '% mỡ'], ['visceral', 'Mỡ nội tạng'],
+    ['muscle', '% cơ xương'], ['bodyAge', 'Tuổi cơ thể'], ['bmr', 'BMR (kcal)'],
+    ['waist', 'Eo (cm)'], ['hip', 'Hông (cm)'], ['arm', 'Tay (cm)']
+  ];
+
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function num(v) { if (v == null || v === '') return null; var n = parseFloat(String(v).replace(',', '.')); return isFinite(n) ? n : null; }
+  function fmt(n, d) { if (n == null) return '–'; return n.toLocaleString('vi-VN', { maximumFractionDigits: d == null ? 1 : d }); }
+  function money(k) { return fmt(k * 1000, 0) + 'đ'; }
+  function fdate(s) { if (!s) return ''; var p = s.split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : s; }
+  function today() { var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
+  function uid() { var a = new Uint8Array(8); crypto.getRandomValues(a); return Array.from(a, function (b) { return b.toString(16).padStart(2, '0'); }).join(''); }
+
+  function bmi(p, m) { var h = num(p.height), w = num(m.weight); return h && w ? w / Math.pow(h / 100, 2) : null; }
+  function fatKg(m) { var w = num(m.weight), f = num(m.fat); return w && f != null ? w * f / 100 : null; }
+  function whr(m) { var a = num(m.waist), b = num(m.hip); return a && b ? a / b : null; }
+  function sorted(p) { return (p.measures || []).slice().sort(function (a, b) { return (a.date || '').localeCompare(b.date || ''); }); }
+
+  // ---------- Lưu trữ cục bộ ----------
+  function load() { try { return JSON.parse(localStorage.getItem(STORE)) || []; } catch (e) { return []; } }
+  function persist(all) { localStorage.setItem(STORE, JSON.stringify(all)); }
+
+  // ---------- Mã hóa link ----------
+  function b64u(bytes) { var s = ''; for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function unb64u(str) { str = str.replace(/-/g, '+').replace(/_/g, '/'); while (str.length % 4) str += '='; var s = atob(str), out = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) out[i] = s.charCodeAt(i); return out; }
+  async function streamBytes(bytes, Ctor) { var cs = new Ctor('deflate-raw'); var res = new Response(new Blob([bytes]).stream().pipeThrough(cs)); return new Uint8Array(await res.arrayBuffer()); }
+  async function encode(obj) {
+    var raw = new TextEncoder().encode(JSON.stringify(obj));
+    if (window.CompressionStream) { try { return 'z' + b64u(await streamBytes(raw, CompressionStream)); } catch (e) {} }
+    return 'j' + b64u(raw);
+  }
+  async function decode(str) {
+    var kind = str.charAt(0), bytes = unb64u(str.slice(1));
+    if (kind === 'z') bytes = await streamBytes(bytes, DecompressionStream);
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+  function publicCopy(p) {
+    // Không đưa số điện thoại và ghi chú nội bộ vào link của khách.
+    return { v: 1, name: p.name, age: p.age, group: p.group, height: p.height, start: p.start, mentor: p.mentor,
+      goals: p.goals, goal: p.goal, measures: sorted(p), nutrition: p.nutrition, updated: p.updated };
+  }
+
+  // ================= TRANG KHÁCH =================
+  function sparkline(rows, key, color, unit) {
+    var pts = rows.map(function (m) { return { d: m.date, v: num(m[key]) }; }).filter(function (x) { return x.v != null; });
+    if (pts.length < 2) return '';
+    var vals = pts.map(function (x) { return x.v; }), lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+    if (hi === lo) { hi += 1; lo -= 1; }
+    var W = 320, H = 130, L = 30, R = 24, T = 24, B = 26;
+    var xy = pts.map(function (x, i) { return [L + (W - L - R) * (pts.length === 1 ? 0 : i / (pts.length - 1)), T + (H - T - B) * (1 - (x.v - lo) / (hi - lo))]; });
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Biểu đồ ' + esc(unit) + ' qua các lần cân">';
+    svg += '<polyline fill="none" stroke="' + color + '" stroke-width="3" stroke-linejoin="round" points="' + xy.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '"/>';
+    xy.forEach(function (p, i) {
+      svg += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="4" fill="' + color + '"/>';
+      svg += '<text x="' + p[0].toFixed(1) + '" y="' + (p[1] - 8).toFixed(1) + '" font-size="11" text-anchor="middle" fill="#26332e">' + fmt(pts[i].v) + '</text>';
+      if (i === 0 || i === xy.length - 1 || pts.length <= 5) svg += '<text x="' + p[0].toFixed(1) + '" y="' + (H - 6) + '" font-size="10" text-anchor="middle" fill="#5d6a64">' + esc(fdate(pts[i].d).slice(0, 5)) + '</text>';
+    });
+    return '<div class="chart"><small class="muted" style="font-weight:700">' + esc(unit) + ' qua ' + pts.length + ' lần cân</small>' + svg + '</div>';
+  }
+  function delta(first, last, key, unit) {
+    var a = num(first && first[key]), b = num(last && last[key]);
+    if (a == null || b == null || first === last) return '';
+    var d = b - a; return (d > 0 ? '+' : d < 0 ? '−' : '±') + fmt(Math.abs(d)) + (unit || '') + ' so với lần đầu';
+  }
+  function renderClient(p, isPreview) {
+    var rows = sorted(p), first = rows[0], last = rows[rows.length - 1] || {};
+    var ref = REF[p.group] || REF['nu-tre'];
+    var g = p.goal || {}, n = p.nutrition || {};
+    var h = '';
+    if (isPreview) h += '<div class="row no-print" style="margin-bottom:12px"><button class="btn ghost" type="button" id="exitPreview">← Quay lại sửa hồ sơ</button></div>';
+    h += '<div class="panel" style="background:var(--forest);color:#fff"><h1 style="color:#fff;font-size:1.5rem">Hồ sơ FFIT của ' + esc(p.name || 'bạn') + '</h1>';
+    h += '<p style="margin:4px 0 0;opacity:.85;font-size:14px">Mentor: ' + esc(p.mentor || 'Yến Trần') + (last.date ? ' · cập nhật ' + esc(fdate(last.date)) : '') + '</p></div>';
+
+    h += '<div class="panel"><h2 style="font-size:1.15rem">Mục tiêu</h2><p style="margin:8px 0 0">';
+    h += (p.goals || []).map(function (x) { return '<span class="tag">' + esc(x) + '</span>'; }).join(' ') || '<span class="muted">Chưa ghi mục tiêu</span>';
+    var gl = [];
+    if (g.weight) gl.push('cân nặng ' + esc(g.weight) + ' kg');
+    if (g.fat) gl.push('mỡ ' + esc(g.fat) + '%');
+    if (g.waist) gl.push('vòng eo ' + esc(g.waist) + ' cm');
+    if (gl.length || g.time) h += '<br>Mong muốn: ' + gl.join(', ') + (g.time ? ' · trong ' + esc(g.time) : '');
+    if (g.why) h += '<br><span class="muted">“' + esc(g.why) + '”</span>';
+    h += '</p></div>';
+
+    if (rows.length) {
+      h += '<div class="panel"><h2 style="font-size:1.15rem">Chỉ số lần gần nhất</h2><div class="kpis" style="margin-top:10px">';
+      h += kpi('Cân nặng', last.weight, 'kg', delta(first, last, 'weight', ' kg') || (g.weight ? 'mục tiêu ' + esc(g.weight) + ' kg' : ''));
+      h += kpi('% mỡ', last.fat, '%', delta(first, last, 'fat', '%') || (g.fat ? 'mục tiêu ' + esc(g.fat) + '%' : ''));
+      h += kpi('Mỡ nội tạng', last.visceral, '', 'tham khảo: ' + ref.visceral);
+      h += kpi('Vòng eo', last.waist, 'cm', delta(first, last, 'waist', ' cm'));
+      h += kpi('% cơ xương', last.muscle, '%', 'tham khảo: ' + ref.muscle + '%');
+      h += kpi('Tuổi cơ thể', last.bodyAge, '', delta(first, last, 'bodyAge', ''));
+      h += kpi('BMI', bmi(p, last) != null ? bmi(p, last).toFixed(1) : null, '', 'tham khảo: ' + ref.bmi);
+      h += kpi('Khối lượng mỡ', fatKg(last) != null ? fatKg(last).toFixed(1) : null, 'kg', '');
+      h += '</div>';
+      h += sparkline(rows, 'weight', '#2d6a4f', 'Cân nặng (kg)') + sparkline(rows, 'fat', '#a75d3b', '% mỡ') + sparkline(rows, 'waist', '#c99b55', 'Vòng eo (cm)');
+      h += '<div class="sec">Lịch sử cân đo</div><div class="tbl"><table><tr><th>Ngày</th><th>Cân</th><th>% mỡ</th><th>Mỡ NT</th><th>% cơ</th><th>Tuổi CT</th><th>Eo</th><th>Hông</th><th>Tay</th></tr>';
+      rows.slice().reverse().forEach(function (m) {
+        h += '<tr><td>' + esc(fdate(m.date)) + '</td>' + ['weight', 'fat', 'visceral', 'muscle', 'bodyAge', 'waist', 'hip', 'arm'].map(function (k) { return '<td>' + esc(m[k] || '–') + '</td>'; }).join('') + '</tr>';
+      });
+      h += '</table></div></div>';
+    }
+
+    var prods = (n.products || []).filter(function (x) { return x.name; });
+    if (prods.length || n.kcal || n.note) {
+      h += '<div class="panel"><h2 style="font-size:1.15rem">Chế độ dinh dưỡng</h2>';
+      var w = num(last.weight), f = num(n.need);
+      var needLabel = { '1.2': 'Giảm mỡ', '2.0': 'Tăng cơ', '1.0': 'Giữ cân' }[n.need] || '';
+      h += '<p style="margin:8px 0">' + (needLabel ? 'Nhu cầu: <b>' + needLabel + '</b>' : '') + (w && f ? ' · protein khoảng <b>' + Math.round(w * f) + ' g/ngày</b>' : '') + (n.kcal ? ' · năng lượng khoảng <b>' + esc(n.kcal) + ' kcal/ngày</b>' : '') + (n.split ? ' (' + esc(n.split) + ')' : '') + '</p>';
+      if (prods.length) {
+        var total = 0;
+        h += '<div class="tbl"><table><tr><th>Sản phẩm</th><th>Sáng</th><th>Trưa</th><th>Tối</th><th>SL</th><th>Thành tiền</th></tr>';
+        prods.forEach(function (x) {
+          var t = (num(x.price) || 0) * (num(x.qty) || 0); total += t;
+          h += '<tr><td>' + esc(x.name) + '</td><td>' + esc(x.am) + '</td><td>' + esc(x.noon) + '</td><td>' + esc(x.pm) + '</td><td>' + esc(x.qty) + '</td><td>' + (t ? money(t) : '') + '</td></tr>';
+        });
+        h += '<tr><td colspan="5" style="text-align:right"><b>Tổng</b></td><td><b>' + money(total) + '</b></td></tr></table></div>';
+      }
+      if (n.note) h += '<div class="sec">Lưu ý từ mentor</div><p style="white-space:pre-line;margin:0">' + esc(n.note) + '</p>';
+      h += '</div>';
+    }
+    h += '<p class="note">Chỉ số tiêu chuẩn là mức tham khảo theo Fitbook, không thay cho chẩn đoán hay tư vấn của bác sĩ. Kết quả mỗi người mỗi khác. Có gì chưa rõ, bạn nhắn trực tiếp mentor của mình nha.</p>';
+    h += '<p class="muted no-print" style="margin:16px 0 40px">Hồ sơ này nằm trong chính đường link bạn nhận được, không lưu trên máy chủ. Bạn lưu link lại để mở xem khi cần.</p>';
+    $('clientView').innerHTML = h;
+    if (isPreview) $('exitPreview').onclick = function () { show('editView'); };
+    show('clientView');
+    document.title = 'Hồ sơ FFIT – ' + (p.name || '') + ' | Yến Trần';
+  }
+  function kpi(label, v, unit, sub) {
+    return '<div class="kpi"><small>' + esc(label) + '</small><strong>' + (v == null || v === '' ? '–' : esc(v)) + '</strong> ' + esc(v == null || v === '' ? '' : unit) + (sub ? '<em>' + sub + '</em>' : '') + '</div>';
+  }
+
+  function show(id) {
+    ['gate', 'listView', 'editView', 'clientView'].forEach(function (x) { $(x).classList.toggle('hidden', x !== id); });
+    window.scrollTo(0, 0);
+  }
+
+  // ================= MENTOR =================
+  var all = [], cur = null;
+
+  function renderList() {
+    var q = ($('search').value || '').toLowerCase().trim();
+    var items = all.filter(function (p) { return !q || (p.name || '').toLowerCase().indexOf(q) > -1 || (p.phone || '').indexOf(q) > -1; })
+      .sort(function (a, b) { return (b.updated || '').localeCompare(a.updated || ''); });
+    if (!items.length) { $('list').innerHTML = '<p class="muted" style="margin-top:14px">' + (all.length ? 'Không tìm thấy hồ sơ.' : 'Chưa có hồ sơ nào. Bấm “+ Khách mới” để bắt đầu.') + '</p>'; return; }
+    $('list').innerHTML = items.map(function (p) {
+      var r = sorted(p), first = r[0], last = r[r.length - 1];
+      var d = first && last && first !== last && num(first.weight) != null && num(last.weight) != null ? (num(last.weight) - num(first.weight)) : null;
+      return '<div class="list-item"><div><b>' + esc(p.name || '(chưa có tên)') + '</b>' + (p.age ? ' <span class="muted">· ' + esc(p.age) + ' tuổi</span>' : '') +
+        '<br>' + (p.goals || []).slice(0, 3).map(function (g) { return '<span class="tag">' + esc(g) + '</span>'; }).join(' ') +
+        '<br><span class="muted">' + (last ? 'Cân gần nhất ' + esc(fdate(last.date)) + ' · lần ' + r.length : 'Chưa có lần cân') + (d != null ? ' · ' + (d > 0 ? '+' : d < 0 ? '−' : '±') + fmt(Math.abs(d)) + ' kg' : '') + '</span></div>' +
+        '<button class="btn ghost" type="button" data-open="' + esc(p.id) + '">Mở</button></div>';
+    }).join('');
+  }
+
+  function blank() {
+    return { id: uid(), name: '', phone: '', mentor: 'Yến Trần', age: '', group: 'nu-tre', height: '', start: today(), goals: [], goal: {},
+      measures: [{ date: today() }], nutrition: { need: '1.2', products: [] }, consent: false, updated: '' };
+  }
+
+  function fillForm(p) {
+    $('fName').value = p.name || ''; $('fPhone').value = p.phone || ''; $('fMentor').value = p.mentor || 'Yến Trần';
+    $('fAge').value = p.age || ''; $('fGroup').value = p.group || 'nu-tre'; $('fHeight').value = p.height || ''; $('fStart').value = p.start || '';
+    var g = p.goal || {}; $('gWeight').value = g.weight || ''; $('gFat').value = g.fat || ''; $('gWaist').value = g.waist || ''; $('gTime').value = g.time || ''; $('gWhy').value = g.why || '';
+    $('goalChips').innerHTML = GOALS.map(function (x, i) { return '<label class="chip"><input type="checkbox" value="' + esc(x) + '"' + ((p.goals || []).indexOf(x) > -1 ? ' checked' : '') + '>' + esc(x) + '</label>'; }).join('');
+    var n = p.nutrition || {}; $('nNeed').value = n.need || '1.2'; $('nKcal').value = n.kcal || ''; $('nSplit').value = n.split || ''; $('nNote').value = n.note || '';
+    $('consent').checked = !!p.consent;
+    $('shareBox').classList.add('hidden'); $('saveMsg').textContent = '';
+    renderMeasures(); renderProducts(); calc();
+  }
+
+  function readForm() {
+    cur.name = $('fName').value.trim(); cur.phone = $('fPhone').value.trim(); cur.mentor = $('fMentor').value.trim();
+    cur.age = $('fAge').value.trim(); cur.group = $('fGroup').value; cur.height = $('fHeight').value.trim(); cur.start = $('fStart').value;
+    cur.goals = Array.from($('goalChips').querySelectorAll('input:checked')).map(function (i) { return i.value; });
+    cur.goal = { weight: $('gWeight').value.trim(), fat: $('gFat').value.trim(), waist: $('gWaist').value.trim(), time: $('gTime').value.trim(), why: $('gWhy').value.trim() };
+    cur.nutrition.need = $('nNeed').value; cur.nutrition.kcal = $('nKcal').value.trim(); cur.nutrition.split = $('nSplit').value.trim(); cur.nutrition.note = $('nNote').value;
+    cur.consent = $('consent').checked;
+    // Bảng cân đo và sản phẩm đã cập nhật trực tiếp qua sự kiện input.
+  }
+
+  function renderMeasures() {
+    var h = '<tr>' + MFIELDS.map(function (f) { return '<th>' + f[1] + '</th>'; }).join('') + '<th>BMI</th><th>KL mỡ</th><th>Eo/hông</th><th></th></tr>';
+    cur.measures.forEach(function (m, i) {
+      h += '<tr>' + MFIELDS.map(function (f) {
+        return '<td><input data-m="' + i + '" data-k="' + f[0] + '" ' + (f[2] === 'date' ? 'type="date" style="min-width:140px"' : 'inputmode="decimal"') + ' value="' + esc(m[f[0]] || '') + '" aria-label="' + esc(f[1]) + ' lần ' + (i + 1) + '"></td>';
+      }).join('') + '<td class="auto-cell" data-auto="bmi' + i + '"></td><td data-auto="fk' + i + '"></td><td data-auto="whr' + i + '"></td>' +
+        '<td><button class="x" type="button" data-delm="' + i + '" aria-label="Xóa lần cân ' + (i + 1) + '">×</button></td></tr>';
+    });
+    $('mTable').innerHTML = h;
+  }
+
+  function renderProducts() {
+    var ps = cur.nutrition.products || [];
+    var h = '<tr><th>Sản phẩm</th><th>Sáng</th><th>Trưa</th><th>Tối</th><th>SL</th><th>Giá lẻ (nghìn)</th><th>Thành tiền</th><th></th></tr>';
+    ps.forEach(function (x, i) {
+      h += '<tr><td><input data-p="' + i + '" data-k="name" value="' + esc(x.name) + '" aria-label="Tên sản phẩm" style="min-width:150px"></td>' +
+        ['am', 'noon', 'pm'].map(function (k) { return '<td><input data-p="' + i + '" data-k="' + k + '" value="' + esc(x[k] || '') + '" placeholder="1 gói" aria-label="Liều ' + k + '"></td>'; }).join('') +
+        '<td><input data-p="' + i + '" data-k="qty" inputmode="numeric" value="' + esc(x.qty || '') + '" aria-label="Số lượng" style="min-width:50px"></td>' +
+        '<td><input data-p="' + i + '" data-k="price" inputmode="numeric" value="' + esc(x.price || '') + '" aria-label="Giá lẻ"></td>' +
+        '<td data-auto="pt' + i + '"></td><td><button class="x" type="button" data-delp="' + i + '" aria-label="Xóa sản phẩm">×</button></td></tr>';
+    });
+    h += '<tr><td colspan="6" style="text-align:right"><b>Tổng</b></td><td><b id="pTotal"></b></td><td></td></tr>';
+    $('pTable').innerHTML = h;
+  }
+
+  function calc() {
+    var p = { height: $('fHeight').value };
+    cur.measures.forEach(function (m, i) {
+      var c = document.querySelector('[data-auto="bmi' + i + '"]'); if (c) c.textContent = bmi(p, m) != null ? bmi(p, m).toFixed(1) : '–';
+      c = document.querySelector('[data-auto="fk' + i + '"]'); if (c) c.textContent = fatKg(m) != null ? fatKg(m).toFixed(1) + ' kg' : '–';
+      c = document.querySelector('[data-auto="whr' + i + '"]'); if (c) c.textContent = whr(m) != null ? whr(m).toFixed(2) : '–';
+    });
+    var ref = REF[$('fGroup').value];
+    $('refBox').textContent = 'Chỉ số tiêu chuẩn tham khảo theo Fitbook (' + ref.label + '): BMI ' + ref.bmi + ' · tỉ lệ mỡ ' + ref.fat + '% · mỡ nội tạng ' + ref.visceral + ' · tỉ lệ cơ ' + ref.muscle + '%.';
+    var last = sorted(cur)[cur.measures.length - 1] || {}, w = num(last.weight), f = num($('nNeed').value);
+    $('nProtein').textContent = w && f ? '≈ ' + Math.round(w * f) + ' g (theo ' + fmt(w) + ' kg)' : 'Nhập cân nặng';
+    var total = 0;
+    (cur.nutrition.products || []).forEach(function (x, i) {
+      var t = (num(x.price) || 0) * (num(x.qty) || 0); total += t;
+      var c = document.querySelector('[data-auto="pt' + i + '"]'); if (c) c.textContent = t ? money(t) : '';
+    });
+    if ($('pTotal')) $('pTotal').textContent = money(total);
+  }
+
+  function openProfile(p) { cur = JSON.parse(JSON.stringify(p)); cur.nutrition = cur.nutrition || { products: [] }; cur.nutrition.products = cur.nutrition.products || []; cur.measures = cur.measures && cur.measures.length ? cur.measures : [{ date: today() }]; fillForm(cur); show('editView'); }
+
+  function save(quiet) {
+    readForm();
+    if (!cur.name) { $('saveMsg').textContent = 'Chị nhập tên khách trước nha.'; $('fName').focus(); return false; }
+    cur.measures = cur.measures.filter(function (m) { return MFIELDS.some(function (f) { return f[0] !== 'date' && m[f[0]]; }) || m === cur.measures[cur.measures.length - 1]; });
+    cur.updated = new Date().toISOString();
+    var i = all.findIndex(function (x) { return x.id === cur.id; });
+    if (i > -1) all[i] = JSON.parse(JSON.stringify(cur)); else all.push(JSON.parse(JSON.stringify(cur)));
+    try { persist(all); } catch (e) { $('saveMsg').textContent = 'Không lưu được trên trình duyệt này.'; return false; }
+    if (!quiet) $('saveMsg').textContent = 'Đã lưu lúc ' + new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) + '.';
+    return true;
+  }
+
+  function bindMentor() {
+    var pAdd = $('pAdd');
+    pAdd.innerHTML = PRODUCTS.map(function (x, i) { return '<option value="' + i + '">' + esc(x[0]) + ' · ' + money(x[1]) + '</option>'; }).join('') + '<option value="custom">Sản phẩm khác…</option>';
+
+    $('newBtn').onclick = function () { openProfile(blank()); $('fName').focus(); };
+    $('search').oninput = renderList;
+    $('list').onclick = function (e) { var b = e.target.closest('[data-open]'); if (!b) return; var p = all.find(function (x) { return x.id === b.dataset.open; }); if (p) openProfile(p); };
+    $('backBtn').onclick = function () { if ($('fName').value.trim()) save(true); renderList(); show('listView'); };
+    $('saveBtn').onclick = function () { save(); };
+    $('delBtn').onclick = function () {
+      if (!window.confirm('Xóa hẳn hồ sơ ' + (cur.name || '') + ' khỏi máy này?')) return;
+      all = all.filter(function (x) { return x.id !== cur.id; }); persist(all); renderList(); show('listView');
+    };
+    $('addMeasure').onclick = function () { cur.measures.push({ date: today() }); renderMeasures(); calc(); };
+    $('mTable').addEventListener('input', function (e) { var t = e.target; if (t.dataset.m == null) return; cur.measures[+t.dataset.m][t.dataset.k] = t.value; calc(); });
+    $('mTable').addEventListener('click', function (e) { var b = e.target.closest('[data-delm]'); if (!b) return; cur.measures.splice(+b.dataset.delm, 1); if (!cur.measures.length) cur.measures.push({ date: today() }); renderMeasures(); calc(); });
+    $('pAddBtn').onclick = function () {
+      var v = pAdd.value, x = v === 'custom' ? { name: '', price: '' } : { name: PRODUCTS[+v][0], price: String(PRODUCTS[+v][1]) };
+      x.qty = '1'; cur.nutrition.products.push(x); renderProducts(); calc();
+    };
+    $('pTable').addEventListener('input', function (e) { var t = e.target; if (t.dataset.p == null) return; cur.nutrition.products[+t.dataset.p][t.dataset.k] = t.value; calc(); });
+    $('pTable').addEventListener('click', function (e) { var b = e.target.closest('[data-delp]'); if (!b) return; cur.nutrition.products.splice(+b.dataset.delp, 1); renderProducts(); calc(); });
+    ['fHeight', 'fGroup', 'nNeed'].forEach(function (id) { $(id).addEventListener('input', calc); $(id).addEventListener('change', calc); });
+
+    $('linkBtn').onclick = async function () {
+      if (!save(true)) return;
+      if (!cur.consent) { $('saveMsg').textContent = 'Chị đánh dấu ô khách đã đồng ý trước khi tạo link nha.'; $('consent').focus(); return; }
+      var code = await encode(publicCopy(cur));
+      $('shareLink').value = location.origin + location.pathname + '#p=' + code;
+      $('shareBox').classList.remove('hidden'); $('copyMsg').textContent = ''; $('saveMsg').textContent = 'Đã lưu và tạo link.';
+    };
+    $('copyBtn').onclick = async function () {
+      try { await navigator.clipboard.writeText($('shareLink').value); $('copyMsg').textContent = 'Đã copy.'; }
+      catch (e) { $('shareLink').select(); $('copyMsg').textContent = 'Chị bấm giữ để copy.'; }
+    };
+    $('previewBtn').onclick = function () { readForm(); renderClient(publicCopy(cur), true); };
+
+    $('exportBtn').onclick = function () {
+      var blob = new Blob([JSON.stringify({ app: 'ffit', v: 1, exported: new Date().toISOString(), profiles: all }, null, 1)], { type: 'application/json' });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ffit-sao-luu-' + today() + '.json'; a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    };
+    $('importFile').onchange = function () {
+      var f = this.files[0]; if (!f) return;
+      f.text().then(function (t) {
+        var d = JSON.parse(t); if (!d || d.app !== 'ffit' || !Array.isArray(d.profiles)) throw new Error('bad');
+        var added = 0, updated = 0;
+        d.profiles.forEach(function (p) { if (!p || !p.id) return; var i = all.findIndex(function (x) { return x.id === p.id; }); if (i > -1) { if ((p.updated || '') > (all[i].updated || '')) { all[i] = p; updated++; } } else { all.push(p); added++; } });
+        persist(all); renderList(); $('listMsg').textContent = 'Đã nhập: thêm ' + added + ', cập nhật ' + updated + ' hồ sơ.';
+      }).catch(function () { $('listMsg').textContent = 'File này không phải bản sao lưu FFIT.'; });
+      this.value = '';
+    };
+    $('importLinkBtn').onclick = async function () {
+      var v = $('importLink').value.trim(), k = v.indexOf('#p=');
+      if (k < 0) { $('listMsg').textContent = 'Link chưa đúng, cần có đoạn #p= ở cuối.'; return; }
+      try {
+        var p = await decode(v.slice(k + 3)); p.id = uid(); p.phone = ''; p.consent = true; p.updated = new Date().toISOString();
+        all.push(p); persist(all); renderList(); $('importLink').value = ''; $('listMsg').textContent = 'Đã lấy lại hồ sơ ' + (p.name || '') + '.';
+      } catch (e) { $('listMsg').textContent = 'Không đọc được link này.'; }
+    };
+  }
+
+  async function sha(v) { var d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('yenhaitran-ffit:' + v)); return Array.from(new Uint8Array(d), function (b) { return b.toString(16).padStart(2, '0'); }).join(''); }
+
+  function startMentor() { $('modeLabel').textContent = 'Tool FFIT · mentor'; all = load(); bindMentor(); renderList(); show('listView'); }
+
+  async function init() {
+    if (window.__ffitPayload) {
+      $('modeLabel').textContent = 'Hồ sơ FFIT';
+      try { renderClient(await decode(window.__ffitPayload), false); }
+      catch (e) { $('clientView').innerHTML = '<div class="panel"><h1 style="font-size:1.4rem">Link chưa mở được</h1><p>Link có thể bị cắt mất một đoạn khi copy. Bạn nhờ mentor gửi lại link nha.</p></div>'; show('clientView'); }
+      return;
+    }
+    if (sessionStorage.getItem('ffit-ok') === '1') { startMentor(); return; }
+    show('gate');
+    $('gateForm').onsubmit = async function (e) {
+      e.preventDefault();
+      if ((await sha($('gatePw').value.trim().toLowerCase())) === GATE) { sessionStorage.setItem('ffit-ok', '1'); startMentor(); }
+      else { $('gateErr').textContent = 'Mật khẩu chưa đúng.'; }
+    };
+    $('gatePw').focus();
+  }
+  init();
+})();
+</script>
+</body>
+</html>
