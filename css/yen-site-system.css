@@ -308,7 +308,6 @@ body.yt-has-dock { padding-bottom: 84px; }
 .yt-dock-call { background: var(--yt-green); }
 .yt-dock-ask { flex: 1.2; background: var(--yt-rust); }
 .yt-dock-long { display: none; }
-.yt-dock-call small { font-weight: 600; font-size: .78rem; opacity: .88; }
 @media (min-width: 861px) {
   body.yt-has-dock { padding-bottom: 0; }
   .yt-dock { left: auto; right: 20px; bottom: 20px; flex-direction: column-reverse; align-items: flex-end; gap: 9px; padding: 0; border: 0; background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
@@ -317,7 +316,23 @@ body.yt-has-dock { padding-bottom: 84px; }
   .yt-dock-long { display: inline; }
 }
 @media (max-width: 340px) { .yt-dock-btn { font-size: .8rem; gap: 5px; padding: 0 6px; } }
-@media print { .yt-dock, .yt-ask { display: none !important; } }
+@media print { .yt-dock, .yt-ask, .yt-call { display: none !important; } }
+
+/* Popup "Gọi Yến" trên máy tính */
+.yt-call[hidden] { display: none; }
+.yt-call { position: fixed; inset: 0; z-index: 10001; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.yt-call-backdrop { position: absolute; inset: 0; border: 0; background: rgba(8, 31, 24, .55); cursor: pointer; }
+.yt-call-box { position: relative; width: min(360px, 100%); padding: 26px 22px 18px; border-radius: 20px; background: var(--yt-paper); color: var(--yt-ink); font-family: 'Open Sans', sans-serif; text-align: center; box-shadow: 0 20px 50px rgba(8, 31, 24, .3); transform: translateY(12px); opacity: 0; transition: transform .2s ease, opacity .2s ease; }
+.yt-call.is-open .yt-call-box { transform: none; opacity: 1; }
+.yt-call-box h2 { margin: 0 36px 4px; color: var(--yt-forest); font: 700 1.3rem/1.25 'Lora', serif; }
+.yt-call-sub { margin: 0 0 12px; color: var(--yt-muted); font-size: .84rem; line-height: 1.5; }
+.yt-call-number { margin: 0 0 16px; color: var(--yt-forest); font: 800 1.7rem/1.2 'Open Sans', sans-serif; letter-spacing: .03em; user-select: all; }
+.yt-call-close { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--yt-cream); color: var(--yt-forest); font-size: 1.3rem; cursor: pointer; }
+.yt-call-actions { display: grid; gap: 8px; }
+.yt-call-copy { min-height: 48px; border: 0; border-radius: 12px; background: var(--yt-green); color: #fff; font: 800 1rem/1 'Open Sans', sans-serif; cursor: pointer; }
+.yt-call-tel { display: inline-block; padding: 6px; color: var(--yt-green) !important; font-size: .82rem; }
+.yt-call-status { min-height: 1.2em; margin: 8px 0 0; color: var(--yt-green); font-size: .82rem; font-weight: 700; }
+.yt-call-copy:focus-visible, .yt-call-close:focus-visible, .yt-call-tel:focus-visible { outline: 3px solid var(--yt-gold); outline-offset: 2px; }
 
 html.yt-ask-open, html.yt-ask-open body { overflow: hidden; }
 .yt-ask[hidden] { display: none; }
