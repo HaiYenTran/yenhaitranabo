@@ -1,0 +1,37 @@
+name: Đồng bộ playlist Học AI
+
+on:
+  schedule:
+    - cron: '0 23 * * *' # 6 giờ sáng giờ Việt Nam mỗi ngày
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-hoc-ai-playlists
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Lấy video mới từ playlist
+        run: node scripts/sync-hoc-ai-playlists.mjs
+      - name: Kiểm tra trang
+        run: node scripts/prepublish-qa.js
+      - name: Lưu thay đổi
+        run: |
+          if git diff --quiet -- js/hoc-ai-videos.js; then
+            echo "Không có video mới."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898599+github-actions[bot]@users.noreply.github.com"
+          git add js/hoc-ai-videos.js
+          git commit -m "Học AI: thêm video mới từ playlist YouTube"
+          git push
