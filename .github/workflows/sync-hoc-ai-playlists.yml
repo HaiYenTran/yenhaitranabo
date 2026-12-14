@@ -4,8 +4,6 @@ on:
   schedule:
     - cron: '0 23 * * *' # 6 giờ sáng giờ Việt Nam mỗi ngày
   workflow_dispatch:
-  push: # TAM de chay thu tren nhanh PR, go truoc khi merge
-    branches: [claude/project-thread-9llwpq]
 
 permissions:
   contents: write
