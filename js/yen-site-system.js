@@ -166,6 +166,11 @@
   function buildHeader() {
     var header = document.createElement('header');
     header.className = 'yt-site-header';
+    if (focusMode) {
+      header.innerHTML = '<div class="yt-nav"><span class="yt-brand">YẾN TRẦN</span></div>';
+      document.body.insertBefore(header, document.body.firstChild);
+      return header;
+    }
     header.innerHTML = '<nav class="yt-nav" aria-label="Điều hướng chính">' +
       '<a class="yt-brand" href="' + root + '">YẾN TRẦN</a>' +
       '<button class="yt-nav-toggle" type="button" aria-expanded="false" aria-controls="yt-nav-links" aria-label="Mở menu">☰</button>' +
