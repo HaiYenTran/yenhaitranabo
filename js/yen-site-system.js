@@ -78,7 +78,13 @@
     ['Trang chủ', '/'],
     ['Sống khỏe', '/healthylifestyle.html'],
     ['Góc chủ động & câu chuyện', '/passiveincome.html'],
-    ['Khám phá', '/kham-pha.html'],
+    ['Khám phá', '/kham-pha.html', [
+      ['Tủ sách', '/pages/books/tu-sach.html'],
+      ['Sản phẩm số', '/pages/digital/digital_index.html'],
+      ['Sự kiện', '/events.html'],
+      ['Học AI cùng Yến', '/pages/ai/hoc-ai.html'],
+      ['Blog Công nghệ', '/pages/tech/blog-cong-nghe.html']
+    ]],
     ['Thành viên', '/members.html'],
     ['Liên hệ', '/contact.html']
   ];
@@ -87,7 +93,7 @@
     if (href === '/') return path === '/' || path.endsWith('/index.html');
     if (href === '/healthylifestyle.html') return /health|breakfast|healthymeal|kiem-soat-can-nang|ffit/i.test(path);
     if (href === '/passiveincome.html') return !/tu-do-noi-tam-khong-de-hoan-canh-kiem-soat/i.test(path) && /passive|stories|nhung-cau-chuyen|khao-sat|ondinh|dam-bao/i.test(path);
-    if (href === '/kham-pha.html') return /kham-pha|digital|books|showcase|events|video-ai|\/pages\/ai\//i.test(path);
+    if (href === '/kham-pha.html') return /kham-pha|digital|books|showcase|events|video-ai|\/pages\/(?:ai|tech)\//i.test(path);
     if (href === '/members.html') return /\/(?:members(?:-admin)?\.html|pages\/members\/)/i.test(path);
     return path === href;
   }
@@ -116,7 +122,10 @@
     if (/\/video-ai\.html$/i.test(path)) {
       return { name: 'Học AI cùng Yến', href: '/pages/ai/hoc-ai.html' };
     }
-    if (/\/(?:pages\/(?:books|digital|showcase|ai)\/|events(?:\/|\.html$))/i.test(path)) {
+    if (/\/pages\/tech\/(?!blog-cong-nghe\.html$)[^/]+\.html$/i.test(path)) {
+      return { name: 'Blog Công nghệ', href: '/pages/tech/blog-cong-nghe.html' };
+    }
+    if (/\/(?:pages\/(?:books|digital|showcase|ai|tech)\/|events(?:\/|\.html$))/i.test(path)) {
       return { name: 'Khám phá', href: '/kham-pha.html' };
     }
     return null;
@@ -167,6 +176,18 @@
       links.map(function (item, index) {
         var current = isCurrent(item[1]) ? ' aria-current="page"' : '';
         var cls = item[1] === '/contact.html' ? ' class="yt-contact-link"' : (item[1] === '/members.html' ? ' class="yt-member-link"' : '');
+        if (item[2]) {
+          var subId = 'yt-subnav-' + index;
+          return '<div class="yt-nav-group">' +
+            '<a' + current + ' href="' + item[1] + '">' + item[0] + '</a>' +
+            '<button class="yt-subnav-toggle" type="button" aria-expanded="false" aria-controls="' + subId + '" aria-label="Mở mục con của ' + item[0] + '"><span aria-hidden="true">▾</span></button>' +
+            '<div class="yt-subnav" id="' + subId + '">' +
+            item[2].map(function (sub) {
+              var subDir = sub[1].indexOf('/pages/') === 0 ? sub[1].replace(/[^/]+\.html$/, '') : null;
+              var subCurrent = (path === sub[1] || (subDir && path.indexOf(subDir) === 0)) ? ' aria-current="page"' : '';
+              return '<a' + subCurrent + ' href="' + sub[1] + '">' + sub[0] + '</a>';
+            }).join('') + '</div></div>';
+        }
         return '<a' + cls + current + ' href="' + item[1] + '">' + item[0] + '</a>';
       }).join('') + '</div></nav>';
     document.body.insertBefore(header, document.body.firstChild);
@@ -178,6 +199,33 @@
       toggle.setAttribute('aria-label', open ? 'Đóng menu' : 'Mở menu');
     });
     header.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { header.setAttribute('data-open', 'false'); }); });
+    function closeSubnavs(except) {
+      header.querySelectorAll('.yt-nav-group[data-sub-open="true"]').forEach(function (group) {
+        if (group === except) return;
+        group.setAttribute('data-sub-open', 'false');
+        group.querySelector('.yt-subnav-toggle').setAttribute('aria-expanded', 'false');
+      });
+    }
+    header.querySelectorAll('.yt-nav-group').forEach(function (group) {
+      var subToggle = group.querySelector('.yt-subnav-toggle');
+      subToggle.addEventListener('click', function (event) {
+        event.stopPropagation();
+        var open = group.getAttribute('data-sub-open') !== 'true';
+        closeSubnavs(group);
+        group.setAttribute('data-sub-open', String(open));
+        subToggle.setAttribute('aria-expanded', String(open));
+      });
+      group.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && group.getAttribute('data-sub-open') === 'true') {
+          closeSubnavs();
+          subToggle.focus();
+        }
+      });
+      group.addEventListener('focusout', function (event) {
+        if (!group.contains(event.relatedTarget) && window.matchMedia('(min-width: 861px)').matches) closeSubnavs();
+      });
+    });
+    document.addEventListener('click', function (event) { if (!header.contains(event.target)) closeSubnavs(); });
     return header;
   }
 
@@ -207,6 +255,9 @@
     }
     if (/\/(?:pages\/(?:health|breakfast)\/|healthylifestyle\.html$|healthymeal\.html$|nutrilite-|protein-thuc-vat|omega-3|vitamin-c)/i.test(path)) {
       return { eyebrow: 'Bước tiếp theo · Tự đánh giá', title: 'Nhìn toàn cảnh trước khi chọn điều cần đổi', copy: 'Dùng Bánh xe cuộc đời để xác định lĩnh vực đang cần ưu tiên thay vì thay đổi quá nhiều thứ cùng lúc.', label: 'Làm Bánh xe cuộc đời', href: '/pages/digital/banh-xe-cuoc-doi.html' };
+    }
+    if (/\/pages\/tech\//i.test(path)) {
+      return { eyebrow: 'Bước tiếp theo · Làm rõ hướng đi', title: 'Bạn đang chuẩn bị gì cho 3–5 năm tới?', copy: 'Trả lời chuỗi câu hỏi ngắn để nhìn rõ mong muốn, nguồn lực và một bước thử nghiệm phù hợp cho hướng đi thứ hai của bạn.', label: 'Nhìn lại định hướng cá nhân', href: '/khao-sat-co-hoi.html' };
     }
     if (/\/(?:pages\/(?:stories|passive-income)\/|passiveincome\.html$|khao-sat-co-hoi\.html$|2024LOOKBACK|GUITOICUATUONGLAI|gui20namsau|affiliate-|crador-)/i.test(path)) {
       return { eyebrow: 'Bước tiếp theo · Làm rõ hướng đi', title: 'Biến điều vừa đọc thành câu trả lời của riêng bạn', copy: 'Trả lời chuỗi câu hỏi ngắn để nhìn rõ mong muốn, nguồn lực và bước thử nghiệm phù hợp trong giai đoạn hiện tại.', label: 'Nhìn lại định hướng cá nhân', href: '/khao-sat-co-hoi.html' };

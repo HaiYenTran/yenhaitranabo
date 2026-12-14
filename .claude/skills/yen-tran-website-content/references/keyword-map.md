@@ -20,6 +20,8 @@ This is a maintained editorial registry, not a list of words to repeat. Before p
 | Khám phá · sự kiện | `/events.html` | sự kiện Yến Trần | Discover current events | Open the relevant event/contact action |
 | Khám phá · Học AI | `/pages/ai/hoc-ai.html` | học AI qua video; hiểu AI dễ hiểu | Browse curated YouTube videos about AI with Yến's notes | Watch a video or open Góc sáng tạo cùng AI |
 | Khám phá · Học AI | `/video-ai.html` | video AI Yến Trần; góc sáng tạo cùng AI | Watch Yến's own AI-made videos (sub-page of Học AI) | Open the YouTube channel |
+| Khám phá · Blog Công nghệ | `/pages/tech/blog-cong-nghe.html` | blog công nghệ Yến Trần; AI và công việc | Browse Yến's articles on AI, work and self-development | Read the newest article |
+| Khám phá · Blog Công nghệ | `/pages/tech/ai-thay-doi-cong-viec-ke-hoach-b.html` | AI thay đổi công việc; AI Agent là gì; kế hoạch B; giá trị nghề IT thời AI | Understand how AI shifts where value is created and why to build a plan B | Nhìn lại định hướng cá nhân (`/khao-sat-co-hoi.html`) |
 | Góc chủ động & câu chuyện | `/passiveincome.html` | sống chủ động; tạo thêm nguồn thu | Explore choices for greater autonomy | Read a relevant story/resource |
 | Góc chủ động & câu chuyện | `/pages/stories/nhung-cau-chuyen.html` | câu chuyện truyền cảm hứng thực tế | Browse stories and interviews | Open one story |
 | Giới thiệu | `/gioi-thieu-yen-tran.html` | Yến Trần là ai | Learn about Yến | Continue to a relevant pillar |
