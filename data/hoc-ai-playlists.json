@@ -1,0 +1,10 @@
+{
+  "_ghi_chu": "Danh sách playlist YouTube tự đồng bộ vào mục Học AI cùng Yến (js/hoc-ai-videos.js). Mỗi ngày GitHub Action đọc playlist, video nào chưa có thì thêm lên đầu danh sách. Muốn theo dõi thêm playlist: thêm một khối { id, topic, name }.",
+  "playlists": [
+    {
+      "id": "PLLsJ8gvCz8e0",
+      "name": "(Claude by Anthropic): Hiểu AI là gì",
+      "topic": "AI là gì"
+    }
+  ]
+}
