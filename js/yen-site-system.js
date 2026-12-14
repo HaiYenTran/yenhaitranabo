@@ -3,8 +3,10 @@
 
   var path = location.pathname.replace(/\/+$/, '') || '/';
   var ZALO_URL = 'https://zalo.me/0858400957';
-  var PHONE = '0818848287';
-  var PHONE_DISPLAY = '0818 848 287';
+  // Số gọi ghép từ nhiều phần để bot cào HTML/JS khó nhặt nguyên số; chỉ hiện khi người dùng bấm "Gọi Yến".
+  var PHONE_PARTS = ['0818', '848', '287'];
+  var PHONE = PHONE_PARTS.join('');
+  var PHONE_DISPLAY = PHONE_PARTS.join(' ');
   var QUESTION_ENDPOINT = 'https://momoshare-contact.jennatranabo.workers.dev/';
   // Dán link mời nhóm/kênh Telegram cộng đồng vào đây (vd. https://t.me/+abc...). Để trống thì không hiện lời mời.
   var TELEGRAM_COMMUNITY_URL = 'https://t.me/+JrksIGBxtuQzMjI1';
@@ -319,7 +321,7 @@
     dock.setAttribute('aria-label', 'Liên hệ nhanh với Yến');
     dock.innerHTML =
       '<a class="yt-dock-btn yt-dock-zalo" href="' + ZALO_URL + '" target="_blank" rel="noopener noreferrer" data-dock="zalo">' + ICONS.zalo + '<span class="yt-dock-short">Zalo</span><span class="yt-dock-long">Nhắn Zalo</span></a>' +
-      '<a class="yt-dock-btn yt-dock-call" href="tel:' + PHONE + '" data-dock="call">' + ICONS.call + '<span>Gọi Yến</span><small class="yt-dock-long">' + PHONE_DISPLAY + '</small></a>' +
+      '<button class="yt-dock-btn yt-dock-call" type="button" data-dock="call">' + ICONS.call + '<span>Gọi Yến</span></button>' +
       '<button class="yt-dock-btn yt-dock-ask" type="button" data-dock="ask" aria-haspopup="dialog">' + ICONS.ask + '<span class="yt-dock-short">Hỏi Yến</span><span class="yt-dock-long">Đặt câu hỏi cho Yến</span></button>';
     document.body.appendChild(dock);
     document.body.classList.add('yt-has-dock');
@@ -330,7 +332,83 @@
       var kind = btn.getAttribute('data-dock');
       trackAnalyticsEvent('contact_dock_click', { channel: kind });
       if (kind === 'ask') openAsk(btn);
+      if (kind === 'call') {
+        // Điện thoại: mở trình gọi ngay. Máy tính: hiện popup có số + nút sao chép.
+        if (canCallDirectly()) location.href = 'tel:' + PHONE;
+        else openCall(btn);
+      }
     });
+  }
+
+  function canCallDirectly() {
+    var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches && window.matchMedia('(hover: none)').matches;
+    var mobileUA = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+    return !!(coarse || mobileUA);
+  }
+
+  function buildCallSheet() {
+    var existing = document.querySelector('.yt-call');
+    if (existing) return existing;
+    var wrap = document.createElement('div');
+    wrap.className = 'yt-call';
+    wrap.hidden = true;
+    wrap.innerHTML = '<button class="yt-call-backdrop" type="button" tabindex="-1" aria-label="Đóng"></button>' +
+      '<section class="yt-call-box" role="dialog" aria-modal="true" aria-labelledby="yt-call-title">' +
+      '<button class="yt-call-close" type="button" aria-label="Đóng">×</button>' +
+      '<h2 id="yt-call-title">Gọi cho Yến</h2>' +
+      '<p class="yt-call-sub">Bạn gọi hoặc nhắn số này bằng điện thoại nha.</p>' +
+      '<p class="yt-call-number"></p>' +
+      '<div class="yt-call-actions">' +
+      '<button class="yt-call-copy" type="button">Sao chép số</button>' +
+      '<a class="yt-call-tel">Gọi bằng ứng dụng máy tính</a>' +
+      '</div>' +
+      '<p class="yt-call-status" role="status" aria-live="polite"></p>' +
+      '</section>';
+    document.body.appendChild(wrap);
+    wrap.querySelector('.yt-call-number').textContent = PHONE_DISPLAY;
+    wrap.querySelector('.yt-call-tel').setAttribute('href', 'tel:' + PHONE);
+    var status = wrap.querySelector('.yt-call-status');
+    wrap.querySelector('.yt-call-backdrop').addEventListener('click', closeCall);
+    wrap.querySelector('.yt-call-close').addEventListener('click', closeCall);
+    wrap.querySelector('.yt-call-copy').addEventListener('click', function () {
+      var done = function () { status.textContent = 'Đã sao chép số ' + PHONE_DISPLAY + '.'; trackAnalyticsEvent('contact_call_copy'); };
+      var fallback = function () {
+        var range = document.createRange();
+        range.selectNodeContents(wrap.querySelector('.yt-call-number'));
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+        try { document.execCommand('copy') ? done() : (status.textContent = 'Bạn bôi đen số ở trên để sao chép nha.'); }
+        catch (e) { status.textContent = 'Bạn bôi đen số ở trên để sao chép nha.'; }
+      };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(PHONE).then(done, fallback);
+      else fallback();
+    });
+    wrap.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') closeCall();
+      if (event.key === 'Tab') {
+        var focusable = Array.from(wrap.querySelectorAll('.yt-call-box button, .yt-call-box a[href]'));
+        var first = focusable[0], last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
+    });
+    return wrap;
+  }
+
+  function openCall(trigger) {
+    var wrap = buildCallSheet();
+    wrap._returnFocus = trigger || document.activeElement;
+    wrap.querySelector('.yt-call-status').textContent = '';
+    wrap.hidden = false;
+    requestAnimationFrame(function () { wrap.classList.add('is-open'); });
+    setTimeout(function () { wrap.querySelector('.yt-call-copy').focus(); }, 40);
+  }
+
+  function closeCall() {
+    var wrap = document.querySelector('.yt-call');
+    if (!wrap || wrap.hidden) return;
+    wrap.classList.remove('is-open');
+    wrap.hidden = true;
+    if (wrap._returnFocus && typeof wrap._returnFocus.focus === 'function') wrap._returnFocus.focus();
   }
 
   function buildAskSheet() {
