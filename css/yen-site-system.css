@@ -83,6 +83,44 @@ body.yt-unified > footer:not(.yt-site-footer) { display: none !important; }
 .yt-nav-links .yt-contact-link { background: var(--yt-forest); color: white !important; padding-inline: 17px; }
 .yt-nav-links .yt-contact-link:hover { background: var(--yt-green); color: white !important; }
 
+/* Submenu (ví dụ: Khám phá → Tủ sách, Sản phẩm số, Sự kiện, Học AI, Blog Công nghệ) */
+.yt-nav-group { position: relative; display: flex; align-items: center; }
+.yt-nav-group > a { padding-right: 4px; }
+.yt-subnav-toggle {
+  width: 26px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #53615b;
+  font-size: .8rem;
+  cursor: pointer;
+}
+.yt-subnav-toggle span { display: inline-block; transition: transform .18s ease; }
+.yt-nav-group[data-sub-open='true'] .yt-subnav-toggle span { transform: rotate(180deg); }
+.yt-subnav-toggle:hover { background: var(--yt-green-soft); color: var(--yt-forest); }
+.yt-subnav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 2;
+  display: none;
+  min-width: 220px;
+  margin-top: 8px;
+  padding: 8px;
+  border: 1px solid var(--yt-line);
+  border-radius: 10px;
+  background: var(--yt-paper);
+  box-shadow: var(--yt-shadow);
+}
+.yt-subnav::before { content: ''; position: absolute; top: -10px; left: 0; right: 0; height: 10px; }
+.yt-subnav a { display: block; border-radius: 6px !important; }
+.yt-nav-group[data-sub-open='true'] .yt-subnav { display: block; }
+@media (min-width: 861px) and (hover: hover) {
+  .yt-nav-group:hover .yt-subnav { display: block; }
+}
+
 .yt-group-return {
   width: min(1160px, calc(100% - 36px));
   min-height: 48px;
@@ -241,6 +279,12 @@ body.yt-unified .yt-content-card:hover {
   }
   .yt-site-header[data-open='true'] .yt-nav-links { display: grid; }
   .yt-nav-links a { min-height: 44px; display: flex; align-items: center; border-radius: 3px; padding-inline: 14px; }
+  .yt-nav-links { max-height: calc(100vh - 64px); overflow-y: auto; }
+  .yt-nav-group { display: grid; grid-template-columns: 1fr 44px; }
+  .yt-nav-group > a { padding-right: 14px; }
+  .yt-subnav-toggle { width: 44px; height: 44px; border-radius: 3px; font-size: 1rem; }
+  .yt-subnav { position: static; grid-column: 1 / -1; min-width: 0; margin: 0 0 6px 14px; padding: 2px 0 2px 10px; border: 0; border-left: 2px solid var(--yt-green-soft); border-radius: 0; background: transparent; box-shadow: none; }
+  .yt-subnav::before { display: none; }
   .yt-contact-strip { grid-template-columns: 1fr; gap: 22px; margin-top: 52px; }
   .yt-contact-strip .yt-zalo-button { justify-self: start; }
   .yt-footer-inner { padding: 25px 0; flex-direction: column; align-items: flex-start; }
