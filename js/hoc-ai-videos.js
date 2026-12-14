@@ -30,4 +30,76 @@
  * },
  */
 window.YEN_AI_VIDEOS = [
+  {
+    link: "https://www.youtube.com/watch?v=fgTrbjoXvN0",
+    title: "Vòng lặp Agent & Stop Reason",
+    channel: "MoMoShare Wellness",
+    topic: "AI là gì",
+    note: "",
+    added: "2026-12-14",
+    playlist: "PLLsJ8gvCz8e0"
+  },
+  {
+    link: "https://www.youtube.com/watch?v=dSgZYFWtUoA",
+    title: "Cách Giao Thức tool result Giữ Nhịp Cho AI",
+    channel: "MoMoShare Wellness",
+    topic: "AI là gì",
+    note: "",
+    added: "2026-12-14",
+    playlist: "PLLsJ8gvCz8e0"
+  },
+  {
+    link: "https://www.youtube.com/watch?v=FuitHZRKcp4",
+    title: "Vòng lặp agent",
+    channel: "MoMoShare Wellness",
+    topic: "AI là gì",
+    note: "",
+    added: "2026-12-14",
+    playlist: "PLLsJ8gvCz8e0"
+  },
+  {
+    link: "https://www.youtube.com/watch?v=Zgt68PbJ0mg",
+    title: "Tại Sao Vòng Lặp Agent Gửi Tin Nhắn Lỗi",
+    channel: "MoMoShare Wellness",
+    topic: "AI là gì",
+    note: "",
+    added: "2026-12-14",
+    playlist: "PLLsJ8gvCz8e0"
+  },
+  {
+    link: "https://www.youtube.com/watch?v=stAHRiy_uTU",
+    title: "3 Lỗi Ngớ Ngẩn Khiến Bot AI Bỏ Cuộc Giữa Chừng",
+    channel: "MoMoShare Wellness",
+    topic: "AI là gì",
+    note: "",
+    added: "2026-12-14",
+    playlist: "PLLsJ8gvCz8e0"
+  },
+  {
+    link: "https://www.youtube.com/watch?v=_lOrBWcXyQw",
+    title: "Làm Sao Vòng Lặp Agent Biết Khi Nào Xong Việc",
+    channel: "MoMoShare Wellness",
+    topic: "AI là gì",
+    note: "",
+    added: "2026-12-14",
+    playlist: "PLLsJ8gvCz8e0"
+  },
+  {
+    link: "https://www.youtube.com/watch?v=4txdveEZQc8",
+    title: "3 Cái Bẫy Giết Chết Vòng Lặp AI Agent",
+    channel: "MoMoShare Wellness",
+    topic: "AI là gì",
+    note: "",
+    added: "2026-12-14",
+    playlist: "PLLsJ8gvCz8e0"
+  },
+  {
+    link: "https://www.youtube.com/watch?v=NH0H6JQxquQ",
+    title: "Cách AI Biết Khi Nào Đã Làm Xong Việc",
+    channel: "MoMoShare Wellness",
+    topic: "AI là gì",
+    note: "",
+    added: "2026-12-14",
+    playlist: "PLLsJ8gvCz8e0"
+  }
 ];
