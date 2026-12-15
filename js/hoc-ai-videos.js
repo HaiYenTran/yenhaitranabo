@@ -31,6 +31,78 @@
  */
 window.YEN_AI_VIDEOS = [
   {
+    link: "https://www.youtube.com/watch?v=GI8P8HjWHts",
+    title: "2.0 - Thiết Kế Tool & Tích Hợp MCP Server Chuẩn Anthropic",
+    channel: "MoMoShare Wellness",
+    topic: "AI là gì",
+    note: "",
+    added: "2026-12-15",
+    playlist: "PLLsJ8gvCz8e0"
+  },
+  {
+    link: "https://www.youtube.com/watch?v=toToxdnG0Ao",
+    title: "1.7 - Đừng Nối Tiếp Session Agent Mù Quáng",
+    channel: "MoMoShare Wellness",
+    topic: "AI là gì",
+    note: "",
+    added: "2026-12-15",
+    playlist: "PLLsJ8gvCz8e0"
+  },
+  {
+    link: "https://www.youtube.com/watch?v=gTADyhYh5d4",
+    title: "1.6 - Khắc Phục Lỗi AI Quá Tải Nhờ Chiến Thuật Chia Việc",
+    channel: "MoMoShare Wellness",
+    topic: "AI là gì",
+    note: "",
+    added: "2026-12-15",
+    playlist: "PLLsJ8gvCz8e0"
+  },
+  {
+    link: "https://www.youtube.com/watch?v=cCN5LBXLHi0",
+    title: "1.5 - Cách Dùng Hook Khóa Chặt Quy Trình Của AI Agent",
+    channel: "MoMoShare Wellness",
+    topic: "AI là gì",
+    note: "",
+    added: "2026-12-15",
+    playlist: "PLLsJ8gvCz8e0"
+  },
+  {
+    link: "https://www.youtube.com/watch?v=GyQC7gD7Jyk",
+    title: "1.4 - Cách Kiểm Soát AI Agent Khi Xử Lý Tác Vụ Thực Tế",
+    channel: "MoMoShare Wellness",
+    topic: "AI là gì",
+    note: "",
+    added: "2026-12-15",
+    playlist: "PLLsJ8gvCz8e0"
+  },
+  {
+    link: "https://www.youtube.com/watch?v=93A_1f37ges",
+    title: "1.3 - Khắc Phục Lỗi AI Quá Tải Nhờ Chiến Thuật Chia Việc",
+    channel: "MoMoShare Wellness",
+    topic: "AI là gì",
+    note: "",
+    added: "2026-12-15",
+    playlist: "PLLsJ8gvCz8e0"
+  },
+  {
+    link: "https://www.youtube.com/watch?v=21upkMKMzi4",
+    title: "1.2 - Cách Hệ Thống Nhiều AI Agent Làm Việc Không Đụng Nhau",
+    channel: "MoMoShare Wellness",
+    topic: "AI là gì",
+    note: "",
+    added: "2026-12-15",
+    playlist: "PLLsJ8gvCz8e0"
+  },
+  {
+    link: "https://www.youtube.com/watch?v=jJ4hlN8nKSg",
+    title: "Kiến trúc Multi Agent",
+    channel: "MoMoShare Wellness",
+    topic: "AI là gì",
+    note: "",
+    added: "2026-12-15",
+    playlist: "PLLsJ8gvCz8e0"
+  },
+  {
     link: "https://www.youtube.com/watch?v=fgTrbjoXvN0",
     title: "Vòng lặp Agent & Stop Reason",
     channel: "MoMoShare Wellness",
