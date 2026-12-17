@@ -183,11 +183,12 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
 chips.forEach(function(c){c.addEventListener('click',function(){var f=c.getAttribute('data-filter');chips.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')});cards.forEach(function(r){r.hidden=!(f==='all'||r.getAttribute('data-group')===f)});if(window.YenAnalytics)window.YenAnalytics.track('smoothie_filter',{group:f})})});
 document.querySelectorAll('[data-smoothie-pdf]').forEach(function(a){a.addEventListener('click',function(){if(window.YenAnalytics)window.YenAnalytics.track('digital_resource_open',{resource:'cam-nang-cong-thuc-smoothie'})})});})();
 </script>
-<script src="/js/access-gate.js"></script>
 <script>
-(function(){var K='yen-smoothie-access-v1',gate=document.getElementById('mo-khoa'),box=document.getElementById('locked');
+(function(){var K='yen-smoothie-access-v2',DIGEST='92db51137e74c1f65f06706acbb97e829b40b9efd9f83d1ec81630983182a78d';
+async function verify(v){if(!window.crypto||!crypto.subtle)return false;var d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('yenhaitran-access:'+String(v||'').trim().toLowerCase()));return Array.from(new Uint8Array(d)).map(function(b){return b.toString(16).padStart(2,'0')}).join('')===DIGEST}
+var gate=document.getElementById('mo-khoa'),box=document.getElementById('locked');
 function unlock(){try{sessionStorage.setItem(K,'yes')}catch(e){}gate.hidden=true;box.hidden=false;document.querySelectorAll('[data-locked-only]').forEach(function(a){a.hidden=false})}
-document.getElementById('gateForm').addEventListener('submit',async function(ev){ev.preventDefault();var i=document.getElementById('gatePass');if(window.YenAccessGate&&await window.YenAccessGate.verify(i.value)){unlock();if(window.YenAnalytics)window.YenAnalytics.track('digital_resource_unlock',{resource:'cam-nang-cong-thuc-smoothie'})}else{document.getElementById('gateErr').textContent='Mật khẩu chưa đúng, bạn thử lại nha.';i.select()}});
+document.getElementById('gateForm').addEventListener('submit',async function(ev){ev.preventDefault();var i=document.getElementById('gatePass');if(await verify(i.value)){unlock();if(window.YenAnalytics)window.YenAnalytics.track('digital_resource_unlock',{resource:'cam-nang-cong-thuc-smoothie'})}else{document.getElementById('gateErr').textContent='Mật khẩu chưa đúng, bạn thử lại nha.';i.select()}});
 try{if(sessionStorage.getItem(K)==='yes')unlock()}catch(e){}})();
 </script>
 <script src="/js/yen-site-system.js?v=20261212b" defer></script>
