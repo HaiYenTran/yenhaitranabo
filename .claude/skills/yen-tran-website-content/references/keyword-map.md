@@ -9,6 +9,7 @@ This is a maintained editorial registry, not a list of words to repeat. Before p
 | Sống khỏe | `/kiem-soat-can-nang.html` | kiểm soát cân nặng lành mạnh | Understand Yến's weight-management approach | Open the consultation form |
 | Sống khỏe | `/pages/digital/bi-quyet-giam-can-lanh-manh.html` | bí quyết giảm cân lành mạnh | Read a practical weight-loss resource | Continue to weight-management support |
 | Sống khỏe | `/omega-3-hap-thu-epa-dha.html` | hấp thụ EPA DHA; omega-3 EPA DHA | Understand EPA/DHA absorption | Read the related health pillar |
+| Sống khỏe | `/nutrilite-double-x.html` | nutrilite double x thành phần; đọc nhãn double x | Understand Double X label, %DV and stacking with other supplements | Read the supplement series hub |
 | Khám phá · sản phẩm số | `/pages/digital/digital_index.html` | sản phẩm số Yến Trần | Browse digital tools and resources | Choose one resource |
 | Khám phá · sản phẩm số | `/pages/digital/banh-xe-cuoc-doi.html` | bài trắc nghiệm bánh xe cuộc đời online | Complete a self-assessment | Send the result to Yến |
 | Khám phá · sản phẩm số | `/pages/digital/so-tay-buoi-sang-dinh-duong.html` | sổ tay buổi sáng dinh dưỡng; 10 lời khuyên buổi sáng | Read the Nutrilite–Viện Dinh dưỡng breakfast handbook | Open the PDF |
