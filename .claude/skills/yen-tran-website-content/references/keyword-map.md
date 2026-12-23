@@ -16,6 +16,7 @@ This is a maintained editorial registry, not a list of words to repeat. Before p
 | Khám phá · sản phẩm số | `/pages/digital/bang-theo-doi-buoi-sang-21-ngay.html` | bảng theo dõi thói quen buổi sáng 21 ngày | Download a printable/phone habit tracker | Download the tracker |
 | Khám phá · sản phẩm số | `/pages/digital/cam-nang-suc-khoe-duong-ruot.html` | cẩm nang sức khỏe đường ruột; hệ vi sinh đường ruột cân bằng | Read the gut-health handbook (protein, prebiotic, probiotic) | Open the PDF |
 | Khám phá · sản phẩm số | `/pages/digital/cam-nang-cong-thuc-smoothie.html` | cẩm nang công thức smoothie; công thức smoothie bữa sáng (teaser công khai, chi tiết có mật khẩu) | See the recipe list, unlock for full recipes | Contact Yến for the password via Zalo |
+| Khám phá · sản phẩm số | `/pages/digital/bang-kiem-giac-ngu.html` | bảng kiểm giấc ngủ; checklist vệ sinh giấc ngủ | Check 10 sleep habits over the past 7 days and track weekly | Message Yến on Zalo |
 | Khám phá · sản phẩm số | `/khao-sat-co-hoi.html` | khảo sát định hướng cá nhân | Reflect on personal direction | Send or discuss the result |
 | Khám phá · sách | `/pages/books/tu-sach.html` | tủ sách phát triển bản thân | Browse the book collection | Open one book review |
 | Khám phá · sách | `/pages/books/hanh-trinh-ve-phuong-dong.html` | review Hành trình về phương Đông | Understand the book before reading | Return to the bookshelf or read the resource |
