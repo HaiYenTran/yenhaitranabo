@@ -27,7 +27,7 @@ html{scroll-padding:80px 0 100px}*{box-sizing:border-box}body{margin:0;backgroun
 h1,h2,h3{font-family:Georgia,serif;color:var(--green);line-height:1.18}h1{font-size:clamp(2.1rem,5.4vw,3.5rem);margin:12px 0 16px}h2{font-size:clamp(1.55rem,3.6vw,2.2rem);margin:6px 0 12px}h3{font-size:1.2rem;margin:0 0 6px}
 .hero{padding:40px 0 44px;background:radial-gradient(circle at 80% 0,#e0ede3 0,transparent 48%)}.lead{font-size:1.08rem;color:var(--muted);margin:0 0 14px;max-width:680px}.facts{color:var(--muted);font-size:.9rem;margin:0}
 .section{padding:44px 0;border-top:1px solid var(--line)}.intro{color:var(--muted);margin:0 0 22px;max-width:700px}
-.date-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 18px;font-weight:700}.date-row input{min-height:46px;padding:8px 12px;border:1px solid #87958e;border-radius:12px;background:var(--paper);color:var(--ink)}
+.date-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 18px;font-weight:700}.date-row input,.who select{min-height:46px;padding:8px 12px;border:1px solid #87958e;border-radius:12px;background:var(--paper);color:var(--ink)}
 .habits{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .habit{margin:0;padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:var(--paper);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 22px;align-items:center;min-width:0}
 .habit.missing{border-color:var(--coral);box-shadow:0 0 0 1px var(--coral)}
@@ -45,13 +45,18 @@ h1,h2,h3{font-family:Georgia,serif;color:var(--green);line-height:1.18}h1{font-s
 .first{margin-top:16px;padding:22px 24px;border:1px solid var(--line);border-radius:18px;background:var(--paper)}.first p{margin:0}.first .why{color:var(--muted);margin-top:8px}
 details{margin-top:12px;border:1px solid var(--line);border-radius:18px;background:var(--paper);padding:0 20px}summary{cursor:pointer;padding:15px 0;font-weight:800;color:var(--green)}details ul{margin:0;padding:0 0 18px 20px}details li{margin-top:10px}
 .tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}.status{color:var(--muted);margin:10px 0 0;min-height:1.7em}
-.chart{position:relative;margin-top:8px;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--paper)}.chart svg{display:block;width:100%;height:240px;overflow:visible}.chart text{font:12px Inter,system-ui,sans-serif;fill:var(--muted)}.chart .value{font-weight:800;fill:var(--ink)}
+.chart{position:relative;margin-top:8px;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--paper)}.chart svg{display:block;width:100%;height:300px;overflow:visible}.chart text{font:12px Inter,system-ui,sans-serif;fill:var(--muted)}.chart .value{font-weight:800;fill:var(--ink)}
 .tip{position:absolute;pointer-events:none;padding:6px 10px;border-radius:9px;background:var(--ink);color:#fff;font-size:.84rem;line-height:1.4;white-space:nowrap;transform:translate(-50%,-100%)}
 table{width:100%;border-collapse:collapse;margin-top:18px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{font-size:.86rem;color:var(--muted)}td{font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 12px;padding:0;list-style:none;font-size:.9rem;color:var(--muted)}.legend li{display:flex;align-items:center;gap:7px}.legend i{width:16px;height:16px;border-radius:4px;border:1px solid}
+.lv-2{background:#d5eedd;color:#1c5636;border-color:#5da67c}.lv-1{background:#fbecc4;color:#704a0c;border-color:#cf9f3c}.lv-0{background:#f9dcd8;color:#8a2c22;border-color:#d1786d}
+.badge{display:inline-block;padding:3px 12px;border-radius:999px;font-weight:800;font-size:.88rem;white-space:nowrap}
+.table-box{margin-top:18px;border:1px solid var(--line);border-radius:18px;background:var(--paper);padding:4px 14px}.table-box table{margin:0}.table-box tbody tr:last-child td{border-bottom:0}td.name{overflow-wrap:anywhere}td:last-child,th:last-child{text-align:right}
+.link{min-height:44px;padding:0 6px;border:0;background:none;color:#9b3420;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.who{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 16px;font-weight:700}
 .confirm{margin-top:14px;padding:16px 18px;border:1px solid var(--coral);border-radius:14px;background:var(--paper)}.confirm p{margin:0 0 10px}
 .note{padding:18px 22px;background:#fff4e4;border-radius:14px;color:#4b4034;margin:0 0 18px}.sources{color:var(--muted);font-size:.92rem;padding-left:20px}.sources li{margin-top:6px}.sources a{color:var(--green);overflow-wrap:anywhere}
 .related{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0;margin:0;list-style:none}.related a{display:block;height:100%;padding:18px 20px;background:var(--paper);border:1px solid var(--line);border-radius:16px;text-decoration:none;font-weight:800;color:var(--green)}.related span{display:block;font-weight:400;color:var(--muted);font-size:.92rem;margin-top:4px}
-@media(max-width:640px){.habit{grid-template-columns:minmax(0,1fr);gap:14px;padding:17px}.choice label{flex:1}.submit-row .btn{width:100%}.result-top{grid-template-columns:minmax(0,1fr);gap:12px;padding:22px}.related{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.habit{grid-template-columns:minmax(0,1fr);gap:14px;padding:17px}.choice label{flex:1}.submit-row .btn{width:100%}.result-top{grid-template-columns:minmax(0,1fr);gap:12px;padding:22px}.related{grid-template-columns:minmax(0,1fr)}.date-row input{flex:1 1 180px;min-width:0}.table-box{padding:4px 12px}.table-box thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.table-box tr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.table-box tr:last-child{border-bottom:0}.table-box td{padding:2px 0;border:0}.table-box td.name{grid-row:2;grid-column:1;color:var(--muted)}.table-box td.name:empty{display:none}.table-box td.lv{grid-row:1;grid-column:3}.table-box td.del{grid-row:2;grid-column:3}}
 </style>
 <link rel="stylesheet" href="/css/yen-site-system.css?v=20261212">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Bảng kiểm giấc ngủ","applicationCategory":"HealthApplication","operatingSystem":"Trình duyệt web","inLanguage":"vi","isAccessibleForFree":true,"url":"https://yenhaitran.com/pages/digital/bang-kiem-giac-ngu.html","image":"https://yenhaitran.com/assets/img/digital/bang-kiem-giac-ngu-og.jpg","description":"Bảng kiểm giấc ngủ miễn phí: nhìn lại 7 ngày qua với 10 thói quen, xem điểm ngay, nhận gợi ý một việc nên thử trước và theo dõi thay đổi theo tuần."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://yenhaitran.com/"},{"@type":"ListItem","position":2,"name":"Sản phẩm số","item":"https://yenhaitran.com/pages/digital/digital_index.html"},{"@type":"ListItem","position":3,"name":"Bảng kiểm giấc ngủ","item":"https://yenhaitran.com/pages/digital/bang-kiem-giac-ngu.html"}]}]}</script>
@@ -70,11 +75,12 @@ table{width:100%;border-collapse:collapse;margin-top:18px}th,td{text-align:left;
 <h2 id="bang-kiem-title">7 ngày qua của bạn thế nào?</h2>
 <p class="intro">Chọn <strong>Có</strong> nếu bạn làm được từ 4 ngày trở lên, chọn <strong>Chưa</strong> nếu ít hơn. Cứ trả lời đúng thực tế, tuần nào cũng có thể làm lại.</p>
 <form id="sleep-form" novalidate>
+<div class="date-row"><label for="check-name">Tên (không bắt buộc)</label><input id="check-name" type="text" maxlength="40" autocomplete="name"></div>
 <div class="date-row"><label for="check-date">Ngày làm bảng kiểm</label><input id="check-date" type="date" required></div>
 <ol class="habits" id="habits"></ol>
 <p class="error" id="form-error" role="alert"></p>
 <div class="submit-row"><button class="btn" type="submit">Xem kết quả và lưu tuần này</button><p class="progress" id="progress" aria-live="polite"></p></div>
-<p class="privacy">Câu trả lời chỉ lưu trên trình duyệt của máy này, không gửi cho Yến hay cho ai. Nếu bạn dùng máy chung, nhớ bấm xóa lịch sử khi xong.</p>
+<p class="privacy">Tên và câu trả lời chỉ lưu trên trình duyệt của máy này, không gửi cho Yến hay cho ai. Nếu bạn dùng máy chung, nhớ bấm xóa lịch sử khi xong.</p>
 </form>
 <noscript><p class="note">Bảng kiểm cần JavaScript để tính điểm. Bạn bật JavaScript trong trình duyệt rồi tải lại trang nhé.</p></noscript>
 </div></section>
@@ -91,13 +97,15 @@ table{width:100%;border-collapse:collapse;margin-top:18px}th,td{text-align:left;
 <h2 id="history-title">Theo dõi theo tuần</h2>
 <p class="intro" id="history-empty">Chưa có lần nào được lưu. Bạn làm bảng kiểm lần đầu ở trên, tuần sau quay lại làm tiếp trên cùng máy và trình duyệt này để thấy thay đổi.</p>
 <div id="history" hidden>
+<div class="who" id="who" hidden><label for="who-select">Xem lịch sử của</label><select id="who-select"></select></div>
 <p class="intro" id="history-copy"></p>
+<ul class="legend"><li><i class="lv-2"></i>8–10 Tốt</li><li><i class="lv-1"></i>5–7 Khá</li><li><i class="lv-0"></i>0–4 Cần cải thiện</li></ul>
 <div class="chart" id="chart"></div>
-<table><thead><tr><th scope="col">Ngày</th><th scope="col">Điểm</th><th scope="col">Mức</th></tr></thead><tbody id="rows"></tbody></table>
-<div class="tools"><button class="btn secondary ghost small" type="button" id="csv">Tải lịch sử (CSV)</button><button class="btn secondary ghost small" type="button" id="clear">Xóa lịch sử</button></div>
-<div class="confirm" id="confirm" hidden><p>Xóa hết các lần đã lưu trên máy này? Xóa rồi không lấy lại được.</p><div class="tools" style="margin:0"><button class="btn small" type="button" id="clear-yes">Xóa hết</button><button class="btn secondary ghost small" type="button" id="clear-no">Giữ lại</button></div></div>
+<div class="table-box"><table><thead><tr><th scope="col">Ngày</th><th scope="col">Tên</th><th scope="col">Điểm</th><th scope="col">Mức</th><th scope="col">Thao tác</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="tools"><button class="btn secondary ghost small" type="button" id="csv">Tải lịch sử (CSV)</button><button class="btn secondary ghost small" type="button" id="clear">Xóa tất cả</button></div>
+<div class="confirm" id="confirm" hidden><p>Xóa hết các lần đã lưu trên máy này, của tất cả mọi người? Xóa rồi không lấy lại được.</p><div class="tools" style="margin:0"><button class="btn small" type="button" id="clear-yes">Xóa hết</button><button class="btn secondary ghost small" type="button" id="clear-no">Giữ lại</button></div></div>
 </div>
-<p class="status" id="history-status" role="status"></p>
+<p class="status"><span id="history-status" role="status"></span> <button class="link" type="button" id="undo" hidden>Hoàn tác</button></p>
 </div></section>
 
 <section class="section" aria-labelledby="note-title"><div class="wrap">
@@ -140,13 +148,15 @@ table{width:100%;border-collapse:collapse;margin-top:18px}th,td{text-align:left;
     { t: 'Ngủ trưa không quá 30 phút', d: 'Không ngủ trưa cũng chọn Có.', a: 'Đặt báo thức 25 phút trước khi chợp mắt, và tránh ngủ bù vào cuối chiều.', w: 'Ngủ trưa quá dài hoặc quá muộn có thể làm bạn khó ngủ buổi tối.' }
   ];
   var LEVELS = [
-    { min: 8, name: 'Khá đều', copy: 'Phần lớn thói quen của bạn đang hỗ trợ giấc ngủ. Giữ nhịp này, và nếu vẫn ngủ không ngon thì đọc phần khi nào nên đi khám bên dưới.' },
-    { min: 5, name: 'Đang có nền', copy: 'Bạn đã có vài thói quen tốt để dựa vào. Tuần này thêm một việc là đủ.' },
-    { min: 0, name: 'Nên bắt đầu nhỏ', copy: 'Điểm này chỉ nói về thói quen của tuần vừa rồi. Đừng sửa hết một lượt, chọn một việc dễ nhất để thử trước.' }
+    { min: 8, tone: 2, name: 'Tốt', copy: 'Phần lớn thói quen của bạn đang hỗ trợ giấc ngủ. Giữ nhịp này, và nếu vẫn ngủ không ngon thì đọc phần khi nào nên đi khám bên dưới.' },
+    { min: 5, tone: 1, name: 'Khá', copy: 'Bạn đã có vài thói quen tốt để dựa vào. Tuần này thêm một việc là đủ.' },
+    { min: 0, tone: 0, name: 'Cần cải thiện', copy: 'Điểm này chỉ nói về thói quen của tuần vừa rồi. Đừng sửa hết một lượt, chọn một việc dễ nhất để thử trước.' }
   ];
   var $ = function (id) { return document.getElementById(id); };
-  var form = $('sleep-form'), current = null, memory = [], storageOk = true;
+  var form = $('sleep-form'), current = null, person = null, removed = null, memory = [], storageOk = true;
 
+  function nameOf(r) { return typeof r.name === 'string' ? r.name : ''; }
+  function say(text, undo) { $('history-status').textContent = text; $('undo').hidden = !undo; if (!undo) removed = null; }
   function level(score) { return LEVELS.filter(function (l) { return score >= l.min; })[0]; }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function today() { var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
@@ -174,7 +184,7 @@ table{width:100%;border-collapse:collapse;margin-top:18px}th,td{text-align:left;
     $('progress').textContent = 'Đã trả lời ' + done + '/' + HABITS.length;
   }
   function resetForm() {
-    form.reset(); $('check-date').max = today(); $('check-date').value = today(); $('form-error').textContent = '';
+    var name = $('check-name').value; form.reset(); $('check-name').value = name; $('check-date').max = today(); $('check-date').value = today(); $('form-error').textContent = '';
     form.querySelectorAll('.missing').forEach(function (n) { n.classList.remove('missing'); });
     updateProgress();
   }
@@ -192,10 +202,9 @@ table{width:100%;border-collapse:collapse;margin-top:18px}th,td{text-align:left;
       boxes[missing[0]].querySelector('input').focus(); return;
     }
     if (!date || date > today()) { $('form-error').textContent = 'Bạn chọn ngày hôm nay hoặc một ngày đã qua nhé.'; $('check-date').focus(); return; }
-    current = { date: date, answers: list, score: list.reduce(function (a, b) { return a + b; }, 0) };
-    var all = load().filter(function (r) { return r.date !== date; }).concat(current).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
-    store(all); showResult(); renderHistory(all);
-    $('history-status').textContent = '';
+    current = { date: date, name: $('check-name').value.trim(), answers: list, score: list.reduce(function (a, b) { return a + b; }, 0) };
+    var all = load().filter(function (r) { return r.date !== date || nameOf(r) !== current.name; }).concat(current).sort(byDate);
+    store(all); person = current.name; showResult(); renderHistory(all); say('');
     if (window.YenAnalytics) window.YenAnalytics.track('digital_tool_complete', { resource: 'bang-kiem-giac-ngu' });
     $('result').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     $('result').focus({ preventScroll: true });
@@ -232,31 +241,59 @@ table{width:100%;border-collapse:collapse;margin-top:18px}th,td{text-align:left;
   function renderHistory(list) {
     $('history').hidden = !list.length; $('history-empty').hidden = !!list.length; $('confirm').hidden = true;
     if (!list.length) return;
-    var last = list[list.length - 1], prev = list[list.length - 2], copy = 'Lần gần nhất, ngày ' + viDate(last.date) + ': ' + last.score + '/10.';
+    var names = list.map(nameOf).filter(function (n, i, a) { return a.indexOf(n) === i; });
+    if (names.indexOf(person) < 0) person = nameOf(list[list.length - 1]);
+    $('who').hidden = names.length < 2; $('who-select').textContent = '';
+    names.forEach(function (n) { var o = el('option', n || 'Không ghi tên'); o.value = n; o.selected = n === person; $('who-select').append(o); });
+    var mine = list.filter(function (r) { return nameOf(r) === person; });
+    var last = mine[mine.length - 1], prev = mine[mine.length - 2], copy = 'Lần gần nhất, ngày ' + viDate(last.date) + ': ' + last.score + '/10.';
     if (!prev) copy += ' Tuần sau làm lại để có điểm so sánh.';
     else if (last.score === prev.score) copy += ' Bằng lần trước đó.';
     else copy += ' ' + (last.score > prev.score ? 'Tăng ' : 'Giảm ') + Math.abs(last.score - prev.score) + ' điểm so với lần trước đó.';
     $('history-copy').textContent = copy;
     var body = $('rows'); body.textContent = '';
-    list.slice().reverse().forEach(function (r) { var tr = el('tr'); tr.append(el('td', viDate(r.date)), el('td', r.score + '/10'), el('td', level(r.score).name)); body.append(tr); });
-    drawChart(list.slice(-12));
+    mine.slice().reverse().forEach(function (r) {
+      var tr = el('tr'), lv = el('td', null, 'lv'), del = el('td', null, 'del'), btn = el('button', 'Xóa', 'link'), l = level(r.score);
+      btn.type = 'button'; btn.setAttribute('aria-label', 'Xóa lần ngày ' + viDate(r.date));
+      btn.addEventListener('click', function () { removeOne(r); });
+      lv.append(el('span', l.name, 'badge lv-' + l.tone)); del.append(btn);
+      tr.append(el('td', viDate(r.date)), el('td', nameOf(r), 'name'), el('td', r.score + '/10'), lv, del); body.append(tr);
+    });
+    drawChart(mine.slice(-12));
   }
+  function same(a, b) { return a.date === b.date && nameOf(a) === nameOf(b); }
+  function byDate(a, b) { return a.date < b.date ? -1 : 1; }
+  function removeOne(r) {
+    var rest = load().filter(function (x) { return !same(x, r); });
+    store(rest); renderHistory(rest); removed = r; say('Đã xóa lần ngày ' + viDate(r.date) + '.', true); $('undo').focus();
+  }
+  $('undo').addEventListener('click', function () {
+    if (!removed) return;
+    var r = removed, all = load().filter(function (x) { return !same(x, r); }).concat(r).sort(byDate);
+    person = nameOf(r); store(all); renderHistory(all); say('Đã khôi phục lần ngày ' + viDate(r.date) + '.');
+  });
+  $('who-select').addEventListener('change', function () { person = this.value; renderHistory(load()); });
 
   function drawChart(list) {
-    var box = $('chart'), W = Math.max(240, box.clientWidth - 34), H = 240, L = 26, R = 14, T = 18, B = 28;
+    var box = $('chart'), W = Math.max(240, box.clientWidth - 34), H = 300, L = 28, R = 14, T = 18, B = 28;
     var d0 = dayNumber(list[0].date), span = dayNumber(list[list.length - 1].date) - d0;
     var y = function (v) { return T + (10 - v) * (H - T - B) / 10; };
     var pts = list.map(function (r) { return { r: r, x: span ? L + 12 + (dayNumber(r.date) - d0) / span * (W - L - R - 24) : (L + W - R) / 2, y: y(r.score) }; });
     var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Biểu đồ điểm thói quen ngủ của ' + list.length + ' lần gần nhất, số liệu có trong bảng bên dưới">';
-    s += '<rect x="' + L + '" y="' + y(10) + '" width="' + (W - L - R) + '" height="' + (y(8) - y(10)) + '" fill="#dfece4"/>';
-    [0, 5, 8, 10].forEach(function (v) { s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#d9ddd3"/><text x="' + (L - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + v + '</text>'; });
-    s += '<text x="' + (L + 6) + '" y="' + (y(9) + 4) + '">Mức khá đều</text>';
+    [[10, 7.5, '#e3f4e8'], [7.5, 4.5, '#fdf4dc'], [4.5, 0, '#fcebe8']].forEach(function (z) { s += '<rect x="' + L + '" y="' + y(z[0]) + '" width="' + (W - L - R) + '" height="' + (y(z[1]) - y(z[0])) + '" fill="' + z[2] + '"/>'; });
+    for (var v = 0; v <= 10; v++) s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#21342d" stroke-opacity=".1"/><text x="' + (L - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + v + '</text>';
+    if (pts.length > 1) s += '<polygon fill="#20483a" fill-opacity=".1" points="' + pts[0].x + ',' + y(0) + ' ' + pts.map(function (p) { return p.x + ',' + p.y; }).join(' ') + ' ' + pts[pts.length - 1].x + ',' + y(0) + '"/>';
     if (pts.length > 1) s += '<polyline fill="none" stroke="#20483a" stroke-width="2" stroke-linejoin="round" points="' + pts.map(function (p) { return p.x + ',' + p.y; }).join(' ') + '"/>';
     pts.forEach(function (p) { s += '<circle cx="' + p.x + '" cy="' + p.y + '" r="5" fill="#20483a" stroke="#fffdf8" stroke-width="2"/>'; });
     var end = pts[pts.length - 1], short = function (d) { return viDate(d).slice(0, 5); };
     s += '<text class="value" x="' + end.x + '" y="' + (end.r.score > 1 ? end.y + 20 : end.y - 12) + '" text-anchor="middle">' + end.r.score + '</text>';
-    s += '<text x="' + end.x + '" y="' + (H - 6) + '" text-anchor="' + (span ? 'end' : 'middle') + '">' + short(end.r.date) + '</text>';
-    if (span) s += '<text x="' + pts[0].x + '" y="' + (H - 6) + '" text-anchor="start">' + short(pts[0].r.date) + '</text>';
+    // Ghi ngày từ mới về cũ, bỏ nhãn nào sát nhãn đã ghi.
+    var used = Infinity, full = W > 520, need = full ? 86 : 46;
+    pts.slice().reverse().forEach(function (p) {
+      var x = Math.min(Math.max(p.x, need / 2 - 4), W - need / 2 + 4);
+      if (used - x < need) return;
+      used = x; s += '<text x="' + x + '" y="' + (H - 6) + '" text-anchor="middle">' + (full ? viDate(p.r.date) : short(p.r.date)) + '</text>';
+    });
     box.innerHTML = s + '</svg><div class="tip" hidden></div>';
     var tip = box.querySelector('.tip'), svg = box.querySelector('svg');
     svg.onpointermove = svg.onpointerdown = function (e) {
@@ -271,8 +308,9 @@ table{width:100%;border-collapse:collapse;margin-top:18px}th,td{text-align:left;
 
   $('csv').addEventListener('click', function () {
     var q = function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; };
-    var lines = [['Ngày', 'Điểm (trên 10)', 'Mức'].concat(HABITS.map(function (h) { return h.t; })).map(q).join(',')];
-    load().forEach(function (r) { lines.push([r.date, r.score, level(r.score).name].concat(r.answers.map(function (a) { return a ? 'Có' : 'Chưa'; })).map(q).join(',')); });
+    var safe = function (v) { return /^[=+\-@\t\r]/.test(v) ? "'" + v : v; };
+    var lines = [['Ngày', 'Tên', 'Điểm (trên 10)', 'Mức'].concat(HABITS.map(function (h) { return h.t; })).map(q).join(',')];
+    load().forEach(function (r) { lines.push([r.date, safe(nameOf(r)), r.score, level(r.score).name].concat(r.answers.map(function (a) { return a ? 'Có' : 'Chưa'; })).map(q).join(',')); });
     var a = el('a'), url = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
     a.href = url; a.download = 'bang-kiem-giac-ngu.csv'; document.body.append(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   });
@@ -280,9 +318,9 @@ table{width:100%;border-collapse:collapse;margin-top:18px}th,td{text-align:left;
   $('clear-no').addEventListener('click', function () { $('confirm').hidden = true; $('clear').focus(); });
   $('clear-yes').addEventListener('click', function () {
     memory = []; try { localStorage.removeItem(KEY); } catch (e) {}
-    renderHistory([]); $('result-status').textContent = ''; $('history-status').textContent = 'Đã xóa lịch sử trên máy này.';
+    renderHistory([]); $('result-status').textContent = ''; say('Đã xóa lịch sử trên máy này.');
   });
-  var timer; addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(function () { var l = load(); if (l.length) drawChart(l.slice(-12)); }, 150); });
+  var timer; addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(function () { var l = load(); if (l.length) drawChart(l.filter(function (r) { return nameOf(r) === person; }).slice(-12)); }, 150); });
   resetForm(); renderHistory(load());
 })();
 </script>
