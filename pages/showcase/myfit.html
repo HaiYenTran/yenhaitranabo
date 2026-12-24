@@ -243,7 +243,7 @@
 <body>
     <!-- Password Overlay -->
     <div id="passwordOverlay">
-        <form id="passwordBox" onsubmit="return false;">
+        <form id="passwordBox">
             <a class="gate-exit" id="gateExit" href="pages/showcase/ffit_gallery.html" aria-label="Đóng và quay lại thư viện ảnh F.FIT" title="Đóng">&times;</a>
             <h1>Bảo mật: Nhập mật khẩu để truy cập</h1>
             <input type="password" id="passwordInput" placeholder="Nhập mật khẩu..." aria-label="Mật khẩu truy cập" autofocus />
@@ -310,7 +310,7 @@
         <img id="modalImg" src="" alt="Ảnh lớn" decoding="async">
     </div>
 
-    <script src="/js/access-gate.js"></script>
+    <script src="/js/photo-vault.js?v=20261224"></script>
     <script>
         // Kiểm tra quyền truy cập
         const overlay = document.getElementById('passwordOverlay');
@@ -320,28 +320,16 @@
             window.location.href = document.getElementById('gateExit').href;
         }
     });
-        const mainContent = document.getElementById('mainContent');
-        const input = document.getElementById('passwordInput');
-        const submitBtn = document.getElementById('submitBtn');
-        const wrong = document.getElementById('wrongPwd');
-        function unlockPage() {
-            overlay.style.display = "none";
-            mainContent.style.display = "block";
-            document.body.style.overflow = "";
-        }
-        submitBtn.onclick = async function() {
-            if (await window.YenAccessGate.verify(input.value)) {
-                unlockPage();
-            } else {
-                wrong.style.display = "block";
-                input.value = "";
-                input.focus();
+        window.YenPhotoVault.bindForm({
+            form: document.getElementById('passwordBox'),
+            input: document.getElementById('passwordInput'),
+            error: document.getElementById('wrongPwd'),
+            done: function () {
+                overlay.style.display = "none";
+                document.getElementById('mainContent').style.display = "block";
+                renderGallery();
             }
-        };
-        input.addEventListener('keyup', function(e) {
-            if(e.key === "Enter") submitBtn.click();
         });
-        input.oninput = function() { wrong.style.display = "none"; };
 
         // Hiển thị ảnh hệ thống 1.jpg --> 14.jpg, 2 hình trên 1 hàng, từ nhỏ tới lớn
         function renderGallery() {
@@ -351,13 +339,11 @@
                 let wrap = document.createElement('div');
                 wrap.className = 'gallery-item';
                 let img = document.createElement('img');
-                img.src = [6, 7].includes(i) ? 'assets/img/MyF.FIT/' + i + '.jpg' : 'assets/img/myffit-web/' + i + '.webp';
                 img.alt = 'F.FIT progress ' + i;
-                img.loading = 'lazy';
                 img.decoding = 'async';
                 img.width = 720;
-                img.onerror = function(){ this.parentElement.style.display='none'; };
                 img.onclick = function(ev){
+                    if (!this.src) return;
                     document.getElementById('modalImg').src = this.src;
                     document.getElementById('imgModal').style.display = 'flex';
                     document.querySelector('#imgModal .close-modal').focus();
@@ -365,15 +351,9 @@
                 }
                 wrap.appendChild(img);
                 g.appendChild(wrap);
+                window.YenPhotoVault.lazy(img, 'my-' + i);
             }
         }
-        // Sau khi unlock mới render gallery
-        submitBtn.addEventListener('click', async function() {
-            if (await window.YenAccessGate.verify(input.value)) {
-                setTimeout(renderGallery, 10);
-            }
-        });
-
         document.getElementById('imgModal').onclick = function(){ this.style.display='none'; };
         document.getElementById('modalImg').onclick = function(ev){ ev.stopPropagation(); }
         document.addEventListener('keydown', function (e) {
