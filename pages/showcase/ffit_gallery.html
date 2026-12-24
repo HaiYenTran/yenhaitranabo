@@ -172,6 +172,14 @@
             background: linear-gradient(90deg,#ff5858,#f857a6);
             color: #fff;
         }
+        .photo-gate{max-width:420px;margin:0 auto 24px;padding:22px 20px;border-radius:14px;background:#eafcf5;text-align:center;color:#206450}
+        .photo-gate p{margin:0 0 14px}
+        .photo-gate label{display:block;margin-bottom:6px;font-weight:600}
+        .photo-gate input{box-sizing:border-box;width:100%;padding:11px 14px;border:1.4px solid #0c7f6b;border-radius:8px;font-size:1rem}
+        .photo-gate button{margin-top:12px;padding:11px 28px;border:0;border-radius:22px;background:#0c6b5a;color:#fff;font-weight:600;font-size:1rem;cursor:pointer}
+        .photo-gate button:disabled{opacity:.6}
+        .photo-gate #photoError{display:none;margin-top:12px;color:#b3261e}
+        .photo-gate[hidden],.gallery[hidden]{display:none}
         .choose {
             text-align: center;
             margin-bottom: 25px;
@@ -261,7 +269,14 @@
             <a href="myfit.html" class="btn">Xem hành trình My F.FIT cá nhân →</a>
         </div>
         <div class="gallery-title">Thư viện hình ảnh F.FIT (slide minh họa – tài liệu chia sẻ)</div>
-        <div class="gallery" id="ffitGallery">
+        <form class="photo-gate" id="photoGate">
+            <p>Ảnh học viên chỉ mở cho người có mật khẩu. Bạn chưa có thì nhắn Yến nha.</p>
+            <label for="photoPass">Mật khẩu xem ảnh</label>
+            <input type="password" id="photoPass" autocomplete="current-password" required>
+            <button type="submit">Xem ảnh</button>
+            <div id="photoError" role="alert"></div>
+        </form>
+        <div class="gallery" id="ffitGallery" hidden>
             <!-- Ảnh sẽ được load bằng JS bên dưới -->
         </div>
     </div>
@@ -278,6 +293,7 @@
     </div>
     <!-- FontAwesome for icon -->
     <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js"></script>
+    <script src="/js/photo-vault.js?v=20261224"></script>
     <script>
         // Danh sách các file ảnh cần hiển thị
         const imgList = [
@@ -285,11 +301,9 @@
         ];
         // Tạo HTML cho gallery
         const gallery = document.getElementById('ffitGallery');
-        imgList.forEach(function(num, idx) {
+        function renderGallery() { imgList.forEach(function(num, idx) {
             let img = document.createElement('img');
-            img.src = `assets/img/ffit-web/${num}.webp`;
             img.alt = `F.FIT Slide #${num}`;
-            img.loading = "lazy";
             img.decoding = "async";
             img.width = 720;
             img.style.background = "#eafcf5";
@@ -301,6 +315,17 @@
                 if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openLightbox(idx); }
             };
             gallery.appendChild(img);
+            window.YenPhotoVault.lazy(img, `kho-${num}`);
+        }); }
+        window.YenPhotoVault.bindForm({
+            form: document.getElementById('photoGate'),
+            input: document.getElementById('photoPass'),
+            error: document.getElementById('photoError'),
+            done: function () {
+                document.getElementById('photoGate').hidden = true;
+                gallery.hidden = false;
+                renderGallery();
+            }
         });
 
         // Lightbox
@@ -314,12 +339,12 @@
 
         function renderLightbox() {
             const num = imgList[currentIndex];
-            lightboxImg.src = `assets/img/ffit-web/${num}.webp`;
+            window.YenPhotoVault.show(lightboxImg, `kho-${num}`);
             lightboxImg.alt = `Hình minh họa F.FIT #${num}`;
             lightboxCaption.innerText = `Hình minh họa #${num}`;
             lightboxPosition.innerText = `${currentIndex + 1} / ${imgList.length}`;
             [imgList[(currentIndex + 1) % imgList.length], imgList[(currentIndex - 1 + imgList.length) % imgList.length]].forEach(function(adjacent){
-                const preload = new Image(); preload.src = `assets/img/ffit-web/${adjacent}.webp`;
+                window.YenPhotoVault.show(new Image(), `kho-${adjacent}`);
             });
         }
         function openLightbox(index) {
