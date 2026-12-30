@@ -76,7 +76,7 @@ Các cụm từ khóa nền từ quy chuẩn đã có (cần đối chiếu tran
 | `/events.html` | sự kiện Yến Trần |
 | `/passiveincome.html` | sống chủ động; tạo thêm nguồn thu |
 | `/pages/stories/nhung-cau-chuyen.html` | câu chuyện truyền cảm hứng thực tế |
-| `/gioi-thieu-yen-tran.html` | Yến Trần là ai |
+| `/tim-hieu-thu-nhap-thu-hai.html` | tìm hiểu thu nhập thứ hai; đặt lịch trò chuyện 1 giờ |
 | `/contact.html` | tư vấn cùng Yến; tư vấn dinh dưỡng |
 
 Hai dòng sách mới là định hướng nội dung từ trang đã tạo, chưa phải kết quả đo từ Search Console. Không tự xóa/đổi URL để xử lý trùng từ khóa mà thiếu kế hoạch redirect.
