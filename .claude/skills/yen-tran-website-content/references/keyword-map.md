@@ -28,7 +28,7 @@ This is a maintained editorial registry, not a list of words to repeat. Before p
 | Khám phá · Blog Công nghệ | `/pages/tech/tu-ky-su-phan-mem-den-suc-khoe-va-con-nguoi.html` | dân IT và sức khỏe; kỹ sư phần mềm chuyển hướng; ngồi máy tính nhiều | Yến's story of moving from software toward health and people (supports the kế hoạch B article) | Nhìn lại định hướng cá nhân (`/khao-sat-co-hoi.html`) |
 | Góc chủ động & câu chuyện | `/passiveincome.html` | sống chủ động; tạo thêm nguồn thu | Explore choices for greater autonomy | Read a relevant story/resource |
 | Góc chủ động & câu chuyện | `/pages/stories/nhung-cau-chuyen.html` | câu chuyện truyền cảm hứng thực tế | Browse stories and interviews | Open one story |
-| Giới thiệu | `/gioi-thieu-yen-tran.html` | Yến Trần là ai | Learn about Yến | Continue to a relevant pillar |
+| Trò chuyện 1 giờ | `/tim-hieu-thu-nhap-thu-hai.html` | tìm hiểu thu nhập thứ hai | Understand the model and risks before deciding | Book a free 1-hour talk |
 | Liên hệ | `/contact.html` | tư vấn cùng Yến; tư vấn dinh dưỡng | Contact or register for consultation | Submit the appropriate form |
 
 ## Book pages added in November 2026

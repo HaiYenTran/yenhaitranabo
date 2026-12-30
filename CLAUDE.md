@@ -20,7 +20,7 @@ Dùng `.claude/skills/yen-tran-website-content/SKILL.md` cho yêu cầu viết, 
 - Không bịa tác giả, người dịch, trích dẫn, lời chứng thực, bằng cấp, số liệu, kết quả sức khỏe hay thu nhập.
 - Nội dung sức khỏe/tài chính cần nguồn đáng tin và phân biệt kiến thức chung, quan điểm tác giả, trải nghiệm cá nhân. Không biến tóm tắt sách thành cam kết kết quả.
 - Xác định một nhóm nội dung, một ý định tìm kiếm, một cụm từ khóa chính và một bước tiếp theo rõ ràng. Không tạo trang chỉ để nhắm biến thể từ khóa.
-- Dùng lại `css/yen-site-system.css`, `js/yen-site-system.js`, hệ thống nút, header, form và analytics hiện có. Giữ các ngoại lệ có chủ ý như `gioi-thieu-yen-tran.html`, `kiem-soat-can-nang.html`.
+- Dùng lại `css/yen-site-system.css`, `js/yen-site-system.js`, hệ thống nút, header, form và analytics hiện có. Giữ các ngoại lệ có chủ ý như `tim-hieu-thu-nhap-thu-hai.html`, `kiem-soat-can-nang.html`.
 - Mỗi trang có title/description riêng, canonical đúng URL HTTPS, Open Graph đồng nhất, một H1, heading có thứ bậc, alt ảnh đúng và schema phản ánh nội dung thật.
 - Ảnh ưu tiên WebP/AVIF vừa kích thước, khai báo width/height, lazy-load dưới màn hình đầu. Không phóng lớn ảnh kém chất lượng.
 - Giữ URL cũ; nếu đổi phải có ánh xạ và redirect đã kiểm tra. Không đưa trang đăng nhập/trình đọc tiện ích vào sitemap.

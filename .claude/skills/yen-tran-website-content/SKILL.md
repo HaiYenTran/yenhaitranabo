@@ -13,7 +13,7 @@ Produce useful, grounded Vietnamese content that fits the existing site rather t
 2. Read [references/editorial-standard.md](references/editorial-standard.md).
 3. Read [references/keyword-map.md](references/keyword-map.md). Inspect current pages, sitemap, and internal links before assigning a primary keyword. Update the map when a published page changes keyword ownership.
 4. Determine the page's single primary group: Trang chủ; Sống khỏe; Góc chủ động & câu chuyện; Khám phá (sách, sản phẩm số, sự kiện); or Liên hệ.
-5. Reuse the site's shared header, button, card, popup, tracking, and CTA systems. Preserve deliberate exceptions such as `gioi-thieu-yen-tran.html` and `kiem-soat-can-nang.html` unless the user asks otherwise.
+5. Reuse the site's shared header, button, card, popup, tracking, and CTA systems. Preserve deliberate exceptions such as `tim-hieu-thu-nhap-thu-hai.html` and `kiem-soat-can-nang.html` unless the user asks otherwise.
 
 ## Research and accuracy
 

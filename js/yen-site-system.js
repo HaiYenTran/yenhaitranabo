@@ -67,9 +67,9 @@
     trackAnalyticsEvent('article_view');
   }
 
-  if (path.endsWith('/gioi-thieu-yen-tran.html') || path.endsWith('/pages/books/doc-sach.html')) {
+  if (path.endsWith('/tim-hieu-thu-nhap-thu-hai.html') || path.endsWith('/pages/books/doc-sach.html')) {
     if (document.querySelector('[data-yt-zalo]')) buildZaloModal();
-    if (path.endsWith('/gioi-thieu-yen-tran.html')) buildContactDock();
+    if (path.endsWith('/tim-hieu-thu-nhap-thu-hai.html')) buildContactDock();
     return;
   }
 
