@@ -100,7 +100,7 @@ dialog form{padding:8px 18px 0}
 .cats button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:62px;border-radius:14px;font-size:13px;line-height:1.15;background:var(--tint)}
 .cats [aria-pressed=true]{background:var(--field);color:var(--on)}
 .cats button:disabled{opacity:.45}
-#tiles button{height:68px}#tiles svg{color:var(--hottext)}
+#tiles button,#tin button{height:68px}#tiles svg{color:var(--hottext)}#tin{grid-template-columns:repeat(3,minmax(0,1fr))}#tin button{background:var(--field);color:var(--on)}#tin svg{color:#7fd6c6}
 #cc{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 14px;margin:8px 0;border-radius:14px;background:var(--field);color:var(--on);font-weight:600}
 #cc u{margin-left:auto;font-weight:500;font-size:15px}
 #pays{display:flex;gap:6px;overflow-x:auto;margin:8px -18px;padding:0 18px;scrollbar-width:none}
@@ -143,7 +143,7 @@ details summary{min-height:44px;display:flex;align-items:center;color:var(--hott
   <div class="mon"><button id="prev" aria-label="Tháng trước"><svg class="i"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="month"></h1><button id="next" aria-label="Tháng sau"><svg class="i"><path d="M9 5l7 7-7 7"/></svg></button></div>
   <div class="sum"><div><p class="lab" id="lab">Đã chi</p>
   <p id="total">…</p></div><img src="icon-yen.png" width="64" height="64" alt="Yến Trần"></div>
-  <div class="io" id="io"><span class="ri">Thu nhập</span><i class="ri"><u id="bi"></u></i><b class="ri" id="ti"></b><span>Đã chi</span><i><u id="bo"></u></i><b id="to"></b><span class="rp">Gồm trả thẻ</span><i class="rp"><u id="bp"></u></i><b class="rp" id="tp"></b></div>
+  <div class="io" id="io"><span>Thu nhập</span><i><u id="bi"></u></i><b id="ti"></b><span>Đã chi</span><i><u id="bo"></u></i><b id="to"></b><span class="rp">Gồm trả thẻ</span><i class="rp"><u id="bp"></u></i><b class="rp" id="tp"></b></div>
   <div class="road" id="road" aria-hidden="true"><div class="t"></div><div class="f" id="fill"></div><div class="day" id="day"><b>hôm nay</b></div>
     <svg class="tur" id="tur" viewBox="0 0 58 42"><path d="M5 31q-5 0-4 4l8-1z" fill="#8fc39a"/><rect x="11" y="29" width="9" height="12" rx="4" fill="#6ea97c"/><rect x="31" y="29" width="9" height="12" rx="4" fill="#6ea97c"/><path d="M40 30c3-3 2-13 9-14 6-1 9 4 8 8-1 5-6 5-8 8-2 2-6 3-9 2z" fill="#8fc39a"/><circle cx="51.500" cy="21" r="1.700" fill="#0e2a2c"/><path d="M53 26q2 0 3-2" stroke="#0e2a2c" stroke-width="1.300" fill="none" stroke-linecap="round"/><path d="M4 31C4 14 14 5 25 5s20 9 20 26z" fill="#e9b25b"/><path d="M4 31c0-4 .6-7.500 1.700-10.500C12 27 32 28 44 24q1 3 1 7z" fill="#c98a35"/><path d="M19 10h11l5 8-5 8H19l-5-8z" fill="#f4cf8b"/><rect x="2" y="29" width="45" height="5" rx="2.500" fill="#f7e3bb"/></svg>
   </div>
@@ -154,7 +154,8 @@ details summary{min-height:44px;display:flex;align-items:center;color:var(--hott
   <div id="news" role="status" hidden><h2 id="nh"></h2><p id="nt"></p><div><button id="npdf">Tải PDF</button><button id="nx">Để sau</button></div></div>
   <div id="bkn" role="status" hidden><h2>Sao lưu sổ đi nha</h2><p id="bknt"></p><div><button id="bkgo">Sao lưu</button><button id="bkx">Nhắc lại tuần sau</button></div></div>
   <div id="alert" role="status" hidden><span id="atx"></span><button id="apay">Trả thẻ</button></div>
-  <section><div class="hd"><h2>Ghi khoản chi</h2><button id="addi">Ghi thu nhập</button></div><p class="empty" id="stat" hidden></p><div class="cats" id="tiles" style="margin:4px 0 0"></div></section>
+  <section><h2 style="margin:0">Ghi khoản chi</h2><p class="empty" id="stat" hidden></p><div class="cats" id="tiles" style="margin:10px 0 0"></div></section>
+  <section id="sti"><h2 style="margin:0">Ghi thu nhập</h2><div class="cats" id="tin" style="margin:10px 0 0"></div></section>
   <section><div class="hd"><h2 id="dh">Nợ thẻ</h2><button id="addc">Thêm thẻ</button></div><div id="cards"></div><details id="payd" hidden><summary>Các lần trả và chỉnh nợ</summary><div id="payl"></div></details></section>
   <section><div class="hd"><h2 id="fh">Khoản cố định</h2><button id="addf">Thêm</button></div><div id="fixl"></div></section>
   <section id="si"><h2>Tiền vào</h2><div id="bysrc"></div></section>
@@ -320,12 +321,11 @@ function render(){
   const all=spent(view),sw=swiped(view),ok=ready(view)&&paysOk,t=sum(all),cur=view===nowM(),[y,mo]=view.split('-').map(Number);
   $('month').textContent='Tháng '+mo+'/'+y;$('next').disabled=cur;
   const ins=inc(view),ti=sum(ins),both=ok&&incOk(view),net=ti-t,tp=sum(cardPaid(view)),mm=Math.max(1,ti,t,tp);
-  for(const x of document.querySelectorAll('.ri'))x.hidden=!ti;for(const x of document.querySelectorAll('.rp'))x.hidden=!tp;
+  for(const x of document.querySelectorAll('.rp'))x.hidden=!tp;
   $('tp').textContent=vnd(tp);$('bp').style.width=tp/mm*100+'%';
   $('lab').textContent=!ti?'Đã chi':net<0?'Chi nhiều hơn thu':'Thu trừ chi, còn lại';
   $('total').textContent=both?vnd(ti?Math.abs(net):t):'…';
-  $('io').hidden=!both||(!ti&&!tp);$('ti').textContent=vnd(ti);$('to').textContent=vnd(t);$('bi').style.width=ti/mm*100+'%';$('bo').style.width=t/mm*100+'%';
-  $('addi').disabled=!db;
+  $('io').hidden=!both;$('ti').textContent=vnd(ti);$('to').textContent=vnd(t);$('bi').style.width=ti/mm*100+'%';$('bo').style.width=t/mm*100+'%';
   const dim=new Date(y,mo,0).getDate(),td=new Date().getDate(),r=budget?Math.min(1,t/budget):0;
   $('fill').style.width=r*100+'%';$('tur').style.left=`calc((100% - 58px)*${r})`;
   const dp=(td-.5)/dim;$('day').hidden=!cur||!budget||Math.abs(dp-r)<.24;$('day').style.left=dp*100+'%';
@@ -339,7 +339,7 @@ function render(){
   else if(cur)line('Ngân sách còn '+vnd(rem),'khoảng '+vnd(Math.floor(rem/(dim-td+1)/1000)*1000)+' mỗi ngày tới hết tháng');
   else line('Dư '+vnd(rem),'so với ngân sách '+vnd(budget));
   $('setb').textContent=budget?'Sửa ngân sách':'Đặt ngân sách';$('setb').hidden=!cfgOk;
-  $('stat').hidden=!!db;$('stat').textContent=down||'Đang mở sổ…';for(const b of $('tiles').children)b.disabled=!db;
+  $('stat').hidden=!!db;$('stat').textContent=down||'Đang mở sổ…';for(const b of [...$('tiles').children,...$('tin').children])b.disabled=!db;
   drawCards();drawFixed();
   const bars=(a,cls,pre='')=>{const by={},tt=sum(a);for(const x of a){const k=cat(x.cat)[0];by[k]=(by[k]||0)+x.amt}
     const o=Object.entries(by).sort((a,b)=>b[1]-a[1]);
@@ -391,7 +391,7 @@ $('pdf').onclick=()=>pdf(view,$('pdf'));
 // ---- tờ nhập số tiền, dùng chung cho khoản chi và ngân sách
 $('due').innerHTML='<option value="0">Chọn ngày</option>'+Array.from({length:31},(_,i)=>`<option value="${i+1}">Ngày ${i+1}</option>`).join('');
 const grid=a=>a.map(c=>`<button type="button" data-c="${c[0]}">${ic(c[0])}${c[1]}</button>`).join('');
-$('tiles').innerHTML=grid(CATS);
+$('tiles').innerHTML=grid(CATS);$('tin').innerHTML=grid(SRCS);
 $('keys').innerHTML=['1','2','3','4','5','6','7','8','9','000','0','⌫'].map(k=>`<button type="button" data-k="${k}"${k==='⌫'?' aria-label="Xoá một số"':''}>${k}</button>`).join('');
 function open(e){ed=e;drawSheet();$('note').value=e.note||'';$('date').max=iso();$('date').value=e.date||iso();$('due').value=e.due||0;$('rep').checked=!!e.rep;$('err').hidden=true;$('save').disabled=false;if(!$('sheet').open){$('sheet').showModal();$('close').focus()}}
 function drawSheet(){
@@ -486,7 +486,7 @@ $('date').onchange=e=>ed.date=e.target.value===iso()?'':e.target.value;
 $('sheet').onkeydown=e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;if(/^\d$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('⌫')};
 const day0=()=>view===nowM()?'':iso(new Date(+view.slice(0,4),+view.slice(5),0));
 $('tiles').onclick=e=>{const b=e.target.closest('[data-c]');if(b)open({kind:'e',s:'',cat:b.dataset.c,pay:'tm',date:day0()})};
-$('addi').onclick=()=>open({kind:'t',s:'',cat:'luong',pick:true,date:day0()});
+$('tin').onclick=e=>{const b=e.target.closest('[data-c]');if(b)open({kind:'t',s:'',cat:b.dataset.c,date:day0()})};
 $('addf').onclick=()=>open({kind:'d',s:'',cat:'nha',pick:true,pay:'tm'});
 $('fixl').onclick=e=>{const b=e.target.closest('[data-id]'),t=b&&fixed.find(t=>t.id===b.dataset.id);if(t)open({kind:'d',old:t,id:t.id,s:String(t.amt),fresh:true,cat:t.cat,note:t.note,due:t.day,pay:t.pay,inc:t.inc})};
 let fixBusy=false;
