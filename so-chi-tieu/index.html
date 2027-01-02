@@ -41,7 +41,7 @@ h1{font-size:18px;font-weight:600;margin:0}
 #total{font-size:clamp(28px,9.6vw,44px);line-height:1.1;font-weight:700;letter-spacing:-.02em;margin:2px 0 0;font-variant-numeric:tabular-nums}
 .io{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center;margin:12px 0 0;font-size:15px}
 .io b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}.io i{height:10px;border-radius:5px;background:#ffffff1f}
-.io u{display:block;height:100%;border-radius:5px;transition:width .5s}#bi{background:#7fd6c6}#bo{background:#f58a55}
+.io u{display:block;height:100%;border-radius:5px;transition:width .5s}#bi{background:#7fd6c6}#bo{background:#f58a55}#bp{background:#f0d68a}
 .road{position:relative;height:58px;margin:8px 0 6px}
 .road .t,.road .f{position:absolute;left:0;bottom:6px;height:10px;border-radius:5px}
 .road .t{right:0;background:#ffffff2e}.road .f{background:var(--hot);width:0;transition:width .5s}
@@ -136,7 +136,7 @@ details summary{min-height:44px;display:flex;align-items:center;color:var(--hott
   <div class="mon"><button id="prev" aria-label="Tháng trước"><svg class="i"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="month"></h1><button id="next" aria-label="Tháng sau"><svg class="i"><path d="M9 5l7 7-7 7"/></svg></button></div>
   <div class="sum"><div><p class="lab" id="lab">Đã chi</p>
   <p id="total">…</p></div><img src="icon-yen.png" width="64" height="64" alt="Yến Trần"></div>
-  <div class="io" id="io"><span>Thu nhập</span><i><u id="bi"></u></i><b id="ti"></b><span>Đã chi</span><i><u id="bo"></u></i><b id="to"></b></div>
+  <div class="io" id="io"><span class="ri">Thu nhập</span><i class="ri"><u id="bi"></u></i><b class="ri" id="ti"></b><span>Đã chi</span><i><u id="bo"></u></i><b id="to"></b><span class="rp">Đã trả thẻ</span><i class="rp"><u id="bp"></u></i><b class="rp" id="tp"></b></div>
   <div class="road" id="road" aria-hidden="true"><div class="t"></div><div class="f" id="fill"></div><div class="day" id="day"><b>hôm nay</b></div>
     <svg class="tur" id="tur" viewBox="0 0 58 42"><path d="M5 31q-5 0-4 4l8-1z" fill="#8fc39a"/><rect x="11" y="29" width="9" height="12" rx="4" fill="#6ea97c"/><rect x="31" y="29" width="9" height="12" rx="4" fill="#6ea97c"/><path d="M40 30c3-3 2-13 9-14 6-1 9 4 8 8-1 5-6 5-8 8-2 2-6 3-9 2z" fill="#8fc39a"/><circle cx="51.500" cy="21" r="1.700" fill="#0e2a2c"/><path d="M53 26q2 0 3-2" stroke="#0e2a2c" stroke-width="1.300" fill="none" stroke-linecap="round"/><path d="M4 31C4 14 14 5 25 5s20 9 20 26z" fill="#e9b25b"/><path d="M4 31c0-4 .6-7.500 1.700-10.500C12 27 32 28 44 24q1 3 1 7z" fill="#c98a35"/><path d="M19 10h11l5 8-5 8H19l-5-8z" fill="#f4cf8b"/><rect x="2" y="29" width="45" height="5" rx="2.500" fill="#f7e3bb"/></svg>
   </div>
@@ -285,10 +285,12 @@ function go(m){if(m>nowM())return;view=m;filter='';watch();render()}
 function render(){
   const all=rows(view),ok=ready(view),t=sum(all),cur=view===nowM(),[y,mo]=view.split('-').map(Number);
   $('month').textContent='Tháng '+mo+'/'+y;$('next').disabled=cur;
-  const ins=inc(view),ti=sum(ins),both=ok&&incOk(view),net=ti-t,mm=Math.max(1,ti,t);
+  const ins=inc(view),ti=sum(ins),both=ok&&incOk(view),net=ti-t,tp=sum(pays.filter(x=>!x.adj&&x.date.slice(0,7)===view)),mm=Math.max(1,ti,t,tp);
+  for(const x of document.querySelectorAll('.ri'))x.hidden=!ti;for(const x of document.querySelectorAll('.rp'))x.hidden=!tp;
+  $('tp').textContent=vnd(tp);$('bp').style.width=tp/mm*100+'%';
   $('lab').textContent=!ti?'Đã chi':net<0?'Chi nhiều hơn thu':'Thu trừ chi, còn lại';
   $('total').textContent=both?vnd(ti?Math.abs(net):t):'…';
-  $('io').hidden=!both||!ti;$('ti').textContent=vnd(ti);$('to').textContent=vnd(t);$('bi').style.width=ti/mm*100+'%';$('bo').style.width=t/mm*100+'%';
+  $('io').hidden=!both||(!ti&&!tp);$('ti').textContent=vnd(ti);$('to').textContent=vnd(t);$('bi').style.width=ti/mm*100+'%';$('bo').style.width=t/mm*100+'%';
   $('addi').disabled=!db;
   const dim=new Date(y,mo,0).getDate(),td=new Date().getDate(),r=budget?Math.min(1,t/budget):0;
   $('fill').style.width=r*100+'%';$('tur').style.left=`calc((100% - 58px)*${r})`;
