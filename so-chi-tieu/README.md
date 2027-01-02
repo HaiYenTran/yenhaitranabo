@@ -6,3 +6,4 @@ App ghi thu nhập, chi tiêu, nợ thẻ. Chạy độc lập tại https://yen
 - Khi sửa: giữ nguyên tên kho `so-chi-tieu`, đường dẫn `data/users/toi/...`, mã nhóm chi và nguồn thu, nếu không sổ cũ sẽ không mở được.
 - Sửa `luu-tru.js` hoặc `bao-cao.js` thì tăng `?v=` ở cả `index.html` và `sw.js`, rồi tăng số trong tên bộ nhớ `so-chi-tieu-N` ở `sw.js`.
 - Trang để `noindex`, không đưa vào sitemap.
+- Chi của tháng = khoản trả tiền mặt, chuyển khoản + tiền trả thẻ (Yến chốt 2/1/2027). Khoản quẹt thẻ chỉ cộng vào nợ, không tính vào chi lúc quẹt.

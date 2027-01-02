@@ -1,5 +1,5 @@
 // Dựng báo cáo tháng thành file PDF khổ A4. Trả về Blob.
-// d = {m:'2026-12', rows, prev (khoản của tháng trước, có thể rỗng), budget, income (khoản thu), wasIncome, cards:[{name,charged,paid,debt}], name(mã nhóm), sample}
+// d = {m:'2026-12', rows, prev (khoản của tháng trước, có thể rỗng), budget, swiped (khoản quẹt thẻ), income (khoản thu), wasIncome, cards:[{name,charged,paid,debt}], name(mã nhóm), sample}
 window.baoCao = (() => {
   const need = (src) => new Promise((ok, no) => {
     const s = document.createElement('script'); s.src = src; s.onload = ok;
@@ -96,6 +96,11 @@ window.baoCao = (() => {
     if (got) { y += 8; room(26); tx('Thu nhập', L, y, 14, INK, true); y += 9; for (const x of [...d.income].sort((a, b) => a.date.localeCompare(b.date) || a.at - b.at)) { room(6); row(x) } }
     y += 8; room(26); tx(got ? 'Tất cả các khoản chi' : 'Tất cả các khoản', L, y, 14, INK, true); y += 9;
     for (const x of [...d.rows].sort((a, b) => a.date.localeCompare(b.date) || a.at - b.at)) { room(6); row(x) }
+
+    if (d.swiped?.length) {
+      y += 8; room(32); tx('Khoản quẹt thẻ', L, y, 14, INK, true); tx('chưa tính vào chi, tính khi trả thẻ', R, y, 9.5, SOFT, false, 'right'); y += 9;
+      for (const x of [...d.swiped].sort((a, b) => a.date.localeCompare(b.date) || a.at - b.at)) { room(6); row(x) }
+    }
 
     const n = p.getNumberOfPages();
     for (let i = 1; i <= n; i++) { p.setPage(i); tx(`Sổ thu chi, tháng ${M}/${Y}`, L, 290, 9, SOFT); tx(`Trang ${i}/${n}`, R, 290, 9, SOFT, false, 'right') }
