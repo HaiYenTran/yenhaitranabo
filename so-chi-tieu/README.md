@@ -13,3 +13,4 @@ App ghi thu nhập, chi tiêu, nợ thẻ. Chạy độc lập tại https://yen
 - `lists/dinh`: {amt, cat, note, day, pay, last, at, inc}. `last` là tháng gần nhất đã ghi hoặc bỏ qua; app chờ tháng kế tiếp, ngày dài hơn tháng thì lấy ngày cuối tháng.
 - App không tự ghi: người dùng bấm Ghi mới tạo dòng, mã dòng là `<id>_<tháng>` nên không ghi trùng.
 - Nhắc sao lưu hiện khi chưa sao lưu lần nào sau 7 ngày hoặc 15 dòng, hoặc lần cuối đã quá 30 ngày. `bkz` trong `caidat` là lúc bấm nhắc lại (hoãn 7 ngày).
+- Sau khi push, đừng tải thử file có `?v=` mới trước khi deploy xong: Cloudflare sẽ giữ bản cũ dưới số mới tới 4 tiếng. Lỡ rồi thì tăng số lần nữa.
