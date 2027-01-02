@@ -68,13 +68,15 @@
   };
 
   // ---- sao lưu và khôi phục
-  const LISTS = ['chi', 'thu', 'the', 'tra'], DAY = /^\d{4}-\d\d-\d\d$/;
+  const LISTS = ['chi', 'thu', 'the', 'tra', 'dinh'], DAY = /^\d{4}-\d\d-\d\d$/;
   const good = (l, x) => x && typeof x === 'object' && !Array.isArray(x) && (l === 'the'
     ? DAY.test(x.od) && typeof x.name === 'string' && Number.isFinite(x.open)
+    : l === 'dinh' ? /^\d{4}-\d\d$/.test(x.last) && Number.isFinite(x.amt) && Number.isInteger(x.day)
     : DAY.test(x.date) && Number.isFinite(x.amt) && (l === 'tra' ? typeof x.card === 'string' : x.m === x.date.slice(0, 7)));
   const all = () => LISTS.reduce((n, l) => n + [...cache.keys()].filter((k) => k.startsWith(`${ROOT}/lists/${l}/`)).length, 0);
   const backup = {
     count: all,
+    first: () => { let m = Date.now(); for (const v of cache.values()) if (v.at && v.at < m) m = v.at; return m },
     dump: () => {
       const lists = {}; for (const l of LISTS) { const p = `${ROOT}/lists/${l}/`; lists[l] = [...cache].filter(([k]) => k.startsWith(p)).map(([k, v]) => [k.slice(p.length), v]) }
       return JSON.stringify({ app: 'so-chi-tieu', v: 1, at: Date.now(), caidat: cache.get(ROOT + '/caidat') || {}, lists });
