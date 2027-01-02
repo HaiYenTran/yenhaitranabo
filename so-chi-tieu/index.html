@@ -103,17 +103,17 @@ dialog form{padding:8px 18px 0}
 #tiles button,#tin button{height:68px}#tiles svg{color:var(--hottext)}#tin{grid-template-columns:repeat(3,minmax(0,1fr))}#tin button{background:var(--field);color:var(--on)}#tin svg{color:#7fd6c6}
 #cc{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 14px;margin:8px 0;border-radius:14px;background:var(--field);color:var(--on);font-weight:600}
 #cc u{margin-left:auto;font-weight:500;font-size:15px}
-#pays{display:flex;gap:6px;overflow-x:auto;margin:8px -18px;padding:0 18px;scrollbar-width:none}
-#pays button{flex:none;min-height:44px;padding:0 15px;border-radius:22px;background:var(--tint);font-size:15px;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pays{display:flex;flex-wrap:wrap;gap:6px;max-height:146px;overflow-y:auto;margin:8px 0}
+#pays button{flex:none;min-height:44px;padding:0 12px;border-radius:22px;background:var(--tint);font-size:15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #pays [aria-pressed=true]{background:var(--field);color:var(--on)}
 #hint{margin:0;text-align:center;color:var(--soft);font-size:14px}
 #due{height:46px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:0 12px;font:inherit}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:12px}.hd h2{margin:0}
 .hd button,.pill{min-height:44px;color:var(--hottext);font-weight:600;font-size:15px}
-.card{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.card{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0 14px;border-bottom:1px solid var(--line)}
 .card>button:first-child{flex:1;text-align:left;min-height:52px;overflow-wrap:anywhere}
 .card b{display:block;font-size:20px;line-height:1.3;font-weight:700;font-variant-numeric:tabular-nums}.card small{display:block;font-size:14px;color:var(--soft)}.card .hot{color:var(--hottext);font-weight:600}
-.card .pill{flex:none;padding:0 16px;border-radius:22px;background:var(--tint)}
+.card>button:first-child{flex-basis:100%}.card>div{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.card .pill{padding:0 12px;border-radius:22px;background:var(--tint)}
 details summary{min-height:44px;display:flex;align-items:center;color:var(--hottext);font-weight:600;font-size:15px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
 #alert{display:flex;align-items:center;gap:14px;background:var(--hotbtn);color:#fff;border-radius:18px;padding:12px 18px;margin-top:20px}
 #alert span{flex:1;font-weight:500;overflow-wrap:anywhere}#alert button{flex:none;min-height:44px;font-weight:700;text-decoration:underline}
@@ -241,7 +241,7 @@ function sub(m){
 // ---- thẻ: nợ = nợ lúc thêm thẻ + khoản quẹt từ lúc đó - khoản đã trả
 let cards=[],pays=[],cardsOk=false,paysOk=false;
 const led=new Map(),live=()=>cards.filter(c=>!c.gone);
-const payName=k=>k==='tm'?'Tiền mặt':k==='ck'?'Chuyển khoản':cards.find(c=>c.id===k)?.name||'Thẻ';
+const payName=k=>k==='tm'?'Tiền mặt':k==='ck'?'Thẻ ngân hàng':cards.find(c=>c.id===k)?.name||'Thẻ';
 function subCard(c){
   for(let y=+c.od.slice(0,4);y<=new Date().getFullYear();y++){
     const k=c.id+'_'+y;if(led.has(k))continue;const s={rows:[],ok:false,full:false};led.set(k,s);
@@ -295,8 +295,8 @@ function drawCards(){
   const a=live(),all=a.every(cOk);
   $('addc').disabled=!cardsOk;
   $('dh').textContent=a.length&&all?'Nợ thẻ '+vnd(sum(a.map(c=>({amt:Math.max(0,debt(c))})))):'Nợ thẻ';
-  $('cards').innerHTML=a.length?a.map(c=>{const ok=cOk(c),i=ok&&dueInfo(c),d=ok&&debt(c);return`<div class="card"><button data-c="${esc(c.id)}">${esc(c.name)}<b>${ok?(d<0?'Dư '+vnd(-d):vnd(d)):'…'}</b><small class="${i&&i.hot?'hot':''}">${ok?esc(i.text):''}${ledger(c).some(s=>s.full)?'. Quá nhiều khoản, số nợ có thể thiếu':''}</small></button><button class="pill" data-p="${esc(c.id)}"${ok?'':' disabled'}>Trả thẻ</button></div>`}).join('')
-    :`<p class="empty">${cardsOk?'Thêm thẻ tín dụng để biết đang nợ bao nhiêu và ngày nào phải trả.':''}</p>`;
+  $('cards').innerHTML=a.length?a.map(c=>{const ok=cOk(c),i=ok&&dueInfo(c),d=ok&&debt(c);return`<div class="card"><button data-c="${esc(c.id)}">${esc(c.name)}<b>${ok?(d<0?'Dư '+vnd(-d):vnd(d)):'…'}</b><small class="${i&&i.hot?'hot':''}">${ok?esc(i.text):''}${ledger(c).some(s=>s.full)?'. Quá nhiều khoản, số nợ có thể thiếu':''}</small></button><div><button class="pill" data-q="${esc(c.id)}">Ghi nợ thêm</button><button class="pill" data-p="${esc(c.id)}"${ok?'':' disabled'}>Trả thẻ</button></div></div>`}).join('')
+    :`<p class="empty">${cardsOk?'Thêm thẻ tín dụng, mỗi lần quẹt thì ghi vào thẻ để biết đang nợ bao nhiêu. Thẻ ngân hàng bình thường không cần thêm.':''}</p>`;
   const h=a.filter(cOk).map(c=>[c,dueInfo(c)]).filter(x=>x[1].hot).sort((x,y)=>x[0].due-y[0].due)[0];
   $('alert').hidden=!h;if(h){$('atx').textContent=h[0].name+': '+h[1].text[0].toLowerCase()+h[1].text.slice(1);$('apay').dataset.p=h[0].id}
   const ps=pays.filter(x=>a.some(c=>c.id===x.card)).sort((x,y)=>y.date.localeCompare(x.date)||y.at-x.at).slice(0,30);
@@ -396,8 +396,8 @@ $('keys').innerHTML=['1','2','3','4','5','6','7','8','9','000','0','⌫'].map(k=
 function open(e){ed=e;drawSheet();$('note').value=e.note||'';$('date').max=iso();$('date').value=e.date||iso();$('due').value=e.due||0;$('rep').checked=!!e.rep;$('err').hidden=true;$('save').disabled=false;if(!$('sheet').open){$('sheet').showModal();$('close').focus()}}
 function drawSheet(){
   const k=ed.kind,inn=k==='t'||(k==='d'&&ed.inc),e=k==='e'||k==='d'||inn,c=cards.find(x=>x.id===(ed.card||ed.old?.id));
-  $('st').textContent=k==='d'?(ed.old?'Sửa khoản cố định':'Khoản cố định mới'):k==='b'?'Ngân sách mỗi tháng':k==='c'?(ed.old?'Sửa thẻ':'Thêm thẻ'):k==='p'?(ed.old?.adj?'Lần chỉnh nợ':'Trả '+(c?.name||'thẻ')):inn?(ed.old?'Sửa thu nhập':'Thu nhập mới'):ed.old?'Sửa khoản chi':'Khoản chi mới';
-  $('hint').textContent=k==='c'?'Nợ hiện tại. Chỉ đặt tên gọi, đừng nhập số thẻ.':k==='p'&&!ed.old?'Số tiền này tính vào chi của tháng trả':'';if(k==='e'&&onCard(ed))$('hint').textContent='Quẹt thẻ thì cộng vào nợ, khi trả mới tính vào chi';$('hint').hidden=!$('hint').textContent;
+  $('st').textContent=k==='d'?(ed.old?'Sửa khoản cố định':'Khoản cố định mới'):k==='b'?'Ngân sách mỗi tháng':k==='c'?(ed.old?'Sửa thẻ':'Thêm thẻ tín dụng'):k==='p'?(ed.old?.adj?'Lần chỉnh nợ':'Trả '+(c?.name||'thẻ')):inn?(ed.old?'Sửa thu nhập':'Thu nhập mới'):ed.old?'Sửa khoản chi':'Khoản chi mới';
+  $('hint').textContent=k==='c'&&ed.mid?'Thẻ đang nợ sẵn bao nhiêu, chưa kể khoản đang ghi. Không nợ thì để 0.':k==='c'?'Nợ hiện tại. Chỉ đặt tên gọi, đừng nhập số thẻ.':k==='p'&&!ed.old?'Số tiền này tính vào chi của tháng trả':'';if(k==='e')$('hint').textContent=onCard(ed)?'Cộng thẳng vào nợ thẻ, khi trả mới tính vào chi':ed.pay==='ck'?'Quẹt thẻ hay chuyển khoản, tính vào chi luôn':'';$('hint').hidden=!$('hint').textContent;
   $('only').hidden=!e;$('two').hidden=k==='b'||!!ed.old?.adj;$('note').hidden=k==='p';$('date').hidden=k==='c'||k==='d';$('due').hidden=k!=='c'&&k!=='d';$('repl').hidden=!(k==='e'||k==='t')||!!ed.old||!!ed.fix;
   $('two').style.gridTemplateColumns=k==='p'?'minmax(0,1fr)':'';$('date').style.width=k==='p'?'100%':'';
   $('note').placeholder=k==='c'?'Tên gọi, ví dụ Thẻ đỏ':'Ghi chú';$('note').setAttribute('aria-label',k==='c'?'Tên gọi của thẻ':'Ghi chú');
@@ -409,7 +409,8 @@ function drawSheet(){
   for(const x of $('cats').children)x.setAttribute('aria-pressed',x.dataset.c===ed.cat);
   if(inn)return;
   const o=['tm','ck',...live().map(c=>c.id)];if(!o.includes(ed.pay))o.push(ed.pay);
-  const sx=$('pays').scrollLeft;$('pays').innerHTML=o.map(i=>`<button type="button" data-y="${esc(i)}" aria-pressed="${i===ed.pay}">${esc(payName(i))}</button>`).join('');$('pays').scrollLeft=sx;
+  const chip=i=>{const n=payName(i);return i==='tm'||i==='ck'||/tín dụng/i.test(n)?n:'Tín dụng: '+n};
+  $('pays').innerHTML=o.map(i=>`<button type="button" data-y="${esc(i)}" aria-pressed="${i===ed.pay}">${esc(chip(i))}</button>`).join('')+(live().length||!cardsOk?'':'<button type="button" data-new>Thẻ tín dụng</button>');
 }
 function key(k){
   if(k==='⌫')ed.s=ed.fresh?'':ed.s.slice(0,-1);else{const s=((ed.fresh?'':ed.s)+k).replace(/^0+/,'');if(s.length<=11)ed.s=s}
@@ -441,7 +442,7 @@ $('form').onsubmit=async e=>{
   ed.id=ed.id||col().doc().id;const id=ed.id,fix=ed.fix&&fixed.find(t=>t.id===ed.fix),fm=ed.fixm;
   ed.tid=ed.tid||L('dinh').doc().id;const tid=ed.tid,rep=!ed.old&&!ed.fix&&$('rep').checked;
   const after=async()=>{if(fix&&fix.last<fm)await setTpl(fix,{last:fm});if(rep)await L('dinh').doc(tid).set({amt,cat:x.cat,note:x.note,day:+date.slice(8),pay:x.pay||'tm',last:date.slice(0,7),at:x.at,inc:!!x.inc})};
-  if(await busy(async()=>{await home(x).doc(id).set(body(x));await after()})){const m=date.slice(0,7);if(m!==view)go(m);const c=cards.find(c=>c.id===x.pay);toast((x.inc?'Đã ghi thu nhập ':'Đã ghi ')+vnd(amt)+(c&&!counts(c,x)?', không cộng vào nợ vì trước lúc thêm thẻ':''))}
+  if(await busy(async()=>{await home(x).doc(id).set(body(x));await after()})){const m=date.slice(0,7);if(m!==view)go(m);const c=cards.find(c=>c.id===x.pay);toast((x.inc?'Đã ghi thu nhập ':'Đã ghi ')+vnd(amt)+(c&&!counts(c,x)?', không cộng vào nợ vì trước lúc thêm thẻ':c?', cộng vào nợ '+c.name:''))}
 };
 async function saveFixed(amt){
   const day=+$('due').value,o=ed.old;if(!day)return fail('Chọn ngày trong tháng nha.');
@@ -460,7 +461,7 @@ async function saveCard(amt){
   const name=$('note').value.trim(),due=+$('due').value,o=ed.old;
   if(!name)return fail('Đặt tên gọi cho thẻ nha.');
   if((name.match(/\d/g)||[]).length>=8)return fail('Chỉ đặt tên gọi thôi, đừng nhập số thẻ nha.');
-  if(!o){ed.id=ed.id||L('the').doc().id;const id=ed.id,x={name,due,open:amt,od:iso(),at:Date.now(),gone:false};if(await busy(()=>L('the').doc(id).set(x)))toast('Đã thêm '+name);return}
+  if(!o){ed.id=ed.id||L('the').doc().id;const id=ed.id,x={name,due,open:amt,od:iso(),at:Date.now(),gone:false};if(await busy(async()=>{await L('the').doc(id).set(x);if(back)back.pay=id}))toast('Đã thêm '+name);return}
   // đổi số nợ thì ghi thành một lần chỉnh, để các tháng cũ giữ nguyên
   const d=ed.fresh?0:debt(o)-amt;
   if(!ed.fresh&&!cOk(o))return fail('Đang tính nợ của thẻ, chờ chút nha.');
@@ -479,7 +480,7 @@ $('del').onclick=async()=>{
 };
 $('close').onclick=()=>$('sheet').close();
 $('sheet').onclick=e=>{if(e.target===$('sheet'))$('sheet').close()};
-$('sheet').onclose=()=>ed=null;
+$('sheet').onclose=()=>{ed=null;if(back){const b=back;back=null;open(b)}};
 $('keys').onclick=e=>{const b=e.target.closest('[data-k]');if(b)key(b.dataset.k)};
 $('cats').onclick=e=>{const b=e.target.closest('[data-c]');if(b){ed.cat=b.dataset.c;ed.pick=false;$('err').hidden=true;drawSheet()}};
 $('date').onchange=e=>ed.date=e.target.value===iso()?'':e.target.value;
@@ -504,12 +505,16 @@ $('fdl').onclick=async e=>{
 };
 $('rep').onchange=e=>ed.rep=e.target.checked;
 $('cc').onclick=()=>{ed.pick=true;drawSheet()};
-$('pays').onclick=e=>{const b=e.target.closest('[data-y]');if(b){ed.pay=b.dataset.y;drawSheet()}};
+// chưa có thẻ nào: giữ khoản đang ghi dở, thêm thẻ xong thì quay lại
+let back=null;
+$('pays').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if('new' in b.dataset){const d={...ed,note:$('note').value,due:+$('due').value,rep:$('rep').checked};open({kind:'c',s:'',mid:true});back=d;return}
+  ed.pay=b.dataset.y;drawSheet()};
 $('due').onchange=e=>ed.due=+e.target.value;
 const payCard=id=>{const c=cards.find(c=>c.id===id);if(c)open({kind:'p',card:id,s:String(Math.max(0,debt(c))||''),fresh:true})};
 $('addc').onclick=()=>open({kind:'c',s:''});
 $('apay').onclick=e=>payCard(e.target.dataset.p);
-$('cards').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p)return payCard(b.dataset.p);const c=cards.find(c=>c.id===b.dataset.c);if(c&&cOk(c))open({kind:'c',old:c,s:String(Math.max(0,debt(c))||''),fresh:true,note:c.name,due:c.due})};
+$('cards').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p)return payCard(b.dataset.p);if(b.dataset.q)return open({kind:'e',s:'',cat:'ms',pick:true,pay:b.dataset.q});const c=cards.find(c=>c.id===b.dataset.c);if(c&&cOk(c))open({kind:'c',old:c,s:String(Math.max(0,debt(c))||''),fresh:true,note:c.name,due:c.due})};
 const editPay=id=>{const x=pays.find(p=>p.id===id);if(x)open({kind:'p',old:x,id:x.id,card:x.card,s:String(Math.abs(x.amt)),fresh:true,date:x.date})};
 $('payl').onclick=e=>{const b=e.target.closest('[data-id]');if(b)editPay(b.dataset.id)};
 $('setb').onclick=()=>open({kind:'b',s:budget?String(budget):'',fresh:true});
