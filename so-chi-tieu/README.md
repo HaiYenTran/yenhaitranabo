@@ -1,0 +1,8 @@
+# Sổ chi tiêu
+
+App ghi thu nhập, chi tiêu, nợ thẻ. Chạy độc lập tại https://yenhaitran.com/so-chi-tieu/, thêm ra màn hình chính iPhone được. Sổ nằm trong máy người dùng (IndexedDB), không có máy chủ.
+
+- `index.html`: giao diện. `luu-tru.js`: lưu sổ, lưu file, sao lưu. `bao-cao.js`: báo cáo PDF (jsPDF 3.0.1). `sw.js`: chạy khi mất mạng.
+- Khi sửa: giữ nguyên tên kho `so-chi-tieu`, đường dẫn `data/users/toi/...`, mã nhóm chi và nguồn thu, nếu không sổ cũ sẽ không mở được.
+- Sửa `luu-tru.js` hoặc `bao-cao.js` thì tăng `?v=` ở cả `index.html` và `sw.js`, rồi tăng số trong tên bộ nhớ `so-chi-tieu-N` ở `sw.js`.
+- Trang để `noindex`, không đưa vào sitemap.
